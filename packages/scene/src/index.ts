@@ -233,7 +233,8 @@ const createPerson = (
     weatherHeadRoot,
     weatherBodyRoot,
     weatherCarryRoot,
-    // Keep the core rig's mutable profile visible through this composed wrapper.
+    // Spreading the frozen core rig copies accessor values. Retain its live
+    // profile getter so walking and ground clearance use the rebound identity.
     get profile(): CharacterProfile {
       return rig.profile;
     },
