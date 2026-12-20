@@ -75,12 +75,12 @@ const readStoredRun = async (page: Page, key: "current" | "recovery"): Promise<s
 
 test.use({ reducedMotion: "reduce" });
 
-
 test("schema 2 deciding storage migrates to an explicit v4 neutral-memory boundary", async ({
   page,
 }) => {
   await page.goto("./?play=1");
   await expect(page.getByRole("main")).toHaveAttribute("data-view", "planning");
+  await expect(page.locator("#run-status")).toHaveText("Run saved locally.");
 
   const current = await readStoredRun(page, "current");
   if (current === null) {
