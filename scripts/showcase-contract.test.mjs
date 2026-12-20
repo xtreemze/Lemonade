@@ -54,6 +54,8 @@ test("showcase specs capture dynamic 3D scenes directly and static states as scr
   assert.ok(!spec.includes("canvas.captureStream(requestedFps)"));
   assert.ok(spec.includes("new VideoEncoder"));
   assert.ok(spec.includes("new VideoFrame"));
+  assert.ok(spec.includes("preserveDrawingBuffer: true"));
+  assert.ok(spec.includes("!canvas.isConnected"));
   assert.ok(spec.includes("page.clock.install({ time: showcaseClockStart })"));
   assert.ok(spec.includes("page.clock.pauseAt"));
   assert.ok(spec.includes("measureCaptureProfile"));
@@ -109,6 +111,8 @@ test("renderer creates source-quality reels plus mixed PNG and animated WebP pre
   assert.ok(renderer.includes('"1:a:0"'));
   assert.ok(renderer.includes("anullsrc=channel_layout=stereo:sample_rate=48000"));
   assert.ok(renderer.includes("concat=n="));
+  assert.ok(renderer.includes("atrim=end_sample="));
+  assert.ok(renderer.includes("asetpts=PTS-STARTPTS"));
   assert.ok(renderer.includes(":v=1:a=1[outv][outa]"));
   assert.ok(renderer.includes('"aac"'));
   assert.ok(renderer.includes('"192k"'));

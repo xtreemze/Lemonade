@@ -234,13 +234,22 @@ for (const [formFactor, format] of Object.entries(formFactors)) {
   }
 
   const concatInputs = clips.flatMap((clip) => ["-i", clip]);
-  const concatPads = clips.map((_, index) => `[${String(index)}:v][${String(index)}:a]`).join("");
+  // AAC decodes in whole packets. Without trimming, concat extends each clip
+  // to the longer audio stream and inserts gaps into the video timeline.
+  const audioTrims = manifest.features
+    .map(({ durationSeconds }, index) => {
+      const id = String(index);
+      const samples = Math.round(Number(durationSeconds) * 48_000);
+      return `[${id}:a]atrim=end_sample=${String(samples)},asetpts=PTS-STARTPTS[a${id}]`;
+    })
+    .join(";");
+  const concatPads = clips.map((_, index) => `[${String(index)}:v][a${String(index)}]`).join("");
   const reel = path.join(reelDir, format.reelName);
   run([
     "-y",
     ...concatInputs,
     "-filter_complex",
-    `${concatPads}concat=n=${String(clips.length)}:v=1:a=1[outv][outa]`,
+    `${audioTrims};${concatPads}concat=n=${String(clips.length)}:v=1:a=1[outv][outa]`,
     "-map",
     "[outv]",
     "-map",
