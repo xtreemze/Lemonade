@@ -223,3 +223,13 @@ test("visibility diagnostics distinguish source and render failures", async (con
   const raw = fixture("broken.webm", blank);
   assert.throws(() => assertVisuallyPresent(broken, raw), /black_start:.*Raw capture.*black_start:/su);
 });
+
+test("failed diagnostics stay separate from the certified Pages artifact", async () => {
+  const workflow = await read(".github/workflows/showcase.yml");
+  const pages = await read(".github/workflows/pages.yml");
+  assert.ok(workflow.includes("failure() && steps.verify.outcome == 'failure'"));
+  assert.ok(workflow.includes("name: showcase-diagnostics-"));
+  assert.ok(workflow.includes("steps.verify.outcome == 'success'"));
+  assert.ok(pages.includes("--name lemonade-showcase-latest"));
+  assert.ok(!pages.includes("showcase-diagnostics-"));
+});
