@@ -1,6 +1,6 @@
 import type { AudienceSummary, DayEnvironment, DayResolution } from "@lemonade/simulation";
 import type { WeeklyReport } from "@lemonade/ui";
-import { html, LitElement } from "lit";
+import { html, LitElement, nothing } from "lit";
 
 export type RunToolsModel = Readonly<{
   statusMessage: string;
@@ -597,43 +597,41 @@ export class LemonadeDayReport extends LitElement {
       ></section>`;
     }
 
-    const entry = report.entry;
+    const { entry } = report;
     const net = Number(entry.net);
-    const funnel =
-      marketSummary === null
-        ? null
-        : html`Audience ${String(marketSummary.audience)} → ${String(marketSummary.aware)} aware
-            (${String(marketSummary.advertisingAware)} ads +
-            ${String(marketSummary.organicAware)} organic) → ${String(marketSummary.willing)}
-            willing → ${String(marketSummary.purchased)} served ·
-            ${String(marketSummary.priceRejected)} price rejects ·
-            ${String(marketSummary.stockout)} stockouts`;
+    let description: string | typeof nothing = nothing;
+    let funnel: ReturnType<typeof html> | typeof nothing = nothing;
+    if (marketSummary !== null) {
+      description = "report-funnel report-conditions";
+      let fatigue = "";
+      if (this.model.fatiguedAds) {
+        fatigue = "Repeated advertising reduced sign reach.";
+      }
+      funnel = html`
+        <p id="report-funnel" class="report-funnel" ?hidden=${weeklyReport !== null}>
+          Audience ${String(marketSummary.audience)} → ${String(marketSummary.aware)} aware
+          (${String(marketSummary.advertisingAware)} ads +
+          ${String(marketSummary.organicAware)} organic) → ${String(marketSummary.willing)}
+          willing → ${String(marketSummary.purchased)} served ·
+          ${String(marketSummary.priceRejected)} price rejects ·
+          ${String(marketSummary.stockout)} stockouts
+        </p>
+        <span id="report-conditions" hidden>
+          ${weatherExplanation[entry.environment.weather.kind]}
+          ${fatigue}
+        </span>
+      `;
+    }
 
     return html`
       <section id="report-panel" class="report-panel" aria-live="polite" aria-labelledby="report-title">
         <header class="panel-heading">
           <div>
             <p id="report-eyebrow" class="eyebrow">Day ${String(Number(entry.day))} report</p>
-            <h2
-              id="report-title"
-              tabindex="-1"
-              aria-describedby=${funnel === null ? "" : "report-funnel report-conditions"}
-            >
+            <h2 id="report-title" tabindex="-1" aria-describedby=${description}>
               ${String(Number(entry.sold))} of ${String(Number(entry.decision.glasses))} sold
             </h2>
-            ${
-              funnel === null
-                ? null
-                : html`
-                    <p id="report-funnel" class="report-funnel" ?hidden=${weeklyReport !== null}>
-                      ${funnel}
-                    </p>
-                    <span id="report-conditions" hidden>
-                      ${weatherExplanation[entry.environment.weather.kind]}
-                      ${this.model.fatiguedAds ? "Repeated advertising reduced sign reach." : ""}
-                    </span>
-                  `
-            }
+            ${funnel}
           </div>
           <strong id="report-net" class=${net >= 0 ? "profit" : "loss"}>
             ${net >= 0 ? "+" : "−"}${formatMoney(Math.abs(net))}
