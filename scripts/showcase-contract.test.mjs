@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const read = (file) => readFile(file, "utf8");
 const manifest = JSON.parse(await read("e2e/showcase/manifest.json"));
@@ -191,4 +195,31 @@ test("README and docs use animated graphics only for dynamic scenes", async () =
   assert.ok(docs.includes("source-frame-rate probe"));
   assert.ok(docs.includes("source-resolution H.264/AAC MP4"));
   assert.ok(docs.includes("animated WebP"));
+});
+
+test("visibility diagnostics distinguish source and render failures", async (context) => {
+  const dir = await mkdtemp(join(tmpdir(), "showcase-"));
+  context.after(() => rm(dir, { recursive: true, force: true }));
+  const fixture = (name, filter) => {
+    const file = join(dir, name);
+    execFileSync("ffmpeg", [
+      "-loglevel",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "color=c=yellow:s=96x64:r=60:d=1",
+      "-vf",
+      filter,
+      file,
+    ]);
+    return file;
+  };
+  const blank = "drawbox=color=black:t=fill:enable='between(t,0.2,0.8)'";
+  const source = fixture("source.webm", "null");
+  const broken = fixture("broken.mp4", blank);
+  assert.doesNotThrow(() => assertVisuallyPresent(fixture("visible.mp4", "null")));
+  assert.throws(() => assertVisuallyPresent(broken, source), /black_start:.*No sustained/su);
+  const raw = fixture("broken.webm", blank);
+  assert.throws(() => assertVisuallyPresent(broken, raw), /black_start:.*Raw capture.*black_start:/su);
 });

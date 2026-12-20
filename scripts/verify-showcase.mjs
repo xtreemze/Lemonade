@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { appendFile, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const artifactRoot = path.resolve("artifacts/e2e-media");
 const manifest = JSON.parse(await readFile(path.join(artifactRoot, "manifest.json"), "utf8"));
@@ -218,34 +219,6 @@ const assertAudio = (filePath) => {
   }
   if (!Number.isFinite(Number(stream.channels)) || Number(stream.channels) < 1) {
     throw new Error(`${filePath} has no usable audio channels.`);
-  }
-};
-
-const assertVisuallyPresent = (filePath) => {
-  const result = spawnSync(
-    "ffmpeg",
-    [
-      "-hide_banner",
-      "-loglevel",
-      "info",
-      "-i",
-      filePath,
-      "-vf",
-      "blackdetect=d=0.5:pic_th=0.98:pix_th=0.02",
-      "-an",
-      "-f",
-      "null",
-      "-",
-    ],
-    { encoding: "utf8" },
-  );
-  if (result.status !== 0) {
-    throw new Error(`ffmpeg visual decode failed for ${filePath}: ${result.stderr}`);
-  }
-  if (/black_start:/u.test(result.stderr)) {
-    throw new Error(
-      `${filePath} contains a sustained near-blank segment; showcase motion must remain visibly rendered.`,
-    );
   }
 };
 
@@ -518,7 +491,8 @@ for (const formFactor of ["desktop", "mobile"]) {
       );
       assertAudio(video);
       assertAudible(video);
-      assertVisuallyPresent(video);
+      const source = path.join(artifactRoot, "raw", formFactor, `${feature.id}.webm`);
+      assertVisuallyPresent(video, source);
     }
   }
 
