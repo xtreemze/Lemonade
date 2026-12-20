@@ -4,6 +4,7 @@ import {
   environmentOccurrenceSchedule,
 } from "@lemonade/scene/environment-presentation";
 import {
+  advertisingFatigueReachPenalty,
   availableOperatingFunds,
   createInitialState,
   createSeededRandom,
@@ -1091,14 +1092,18 @@ export class LemonadeApp {
           ? null
           : "progression";
 
-    const marketSummary =
+    const market =
       this.#phase.kind === "report" && this.#phase.rulesetVersion === SIMULATION_RULESET_VERSION
-        ? this.#phase.resolution.market.summary
+        ? this.#phase.resolution.market
         : null;
 
     this.#elements.reportPanel.model = Object.freeze({
       report,
-      marketSummary,
+      marketSummary: market?.summary ?? null,
+      fatiguedAds:
+        market !== null &&
+        Number(report?.entry.decision.signs ?? 0) > 0 &&
+        advertisingFatigueReachPenalty(market.memoryBefore.advertisingFatigue) > 0,
       weeklyReport: report === null ? null : summarizeCompletedWeek(report.nextState.ledger),
       milestoneMessage,
       milestoneKind,
@@ -1134,10 +1139,9 @@ export class LemonadeApp {
           : scenePhase === "forecast"
             ? WEATHER_FORECAST_DURATION_MS
             : 0,
-      customerOutcomes:
-        phase.kind === "report" && phase.rulesetVersion === SIMULATION_RULESET_VERSION
-          ? phase.resolution.market.outcomes
-          : undefined,
+      ...(phase.kind === "report" && phase.rulesetVersion === SIMULATION_RULESET_VERSION
+        ? { customerOutcomes: phase.resolution.market.outcomes }
+        : {}),
     });
   }
 }

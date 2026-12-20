@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+const funnelDescription =
+  /Audience .+ aware .+ ads .+ organic.+ willing .+ served .+ price rejects .+ stockouts .+(?:price tolerance|attention to signs)/u;
+
 test.use({ reducedMotion: "reduce" });
 
 test("keyboard focus follows the active phase through the daily loop", async ({ page }) => {
@@ -25,6 +28,10 @@ test("keyboard focus follows the active phase through the daily loop", async ({ 
 
   const reportTitle = page.locator("#report-title");
   await expect(reportTitle).toBeFocused();
+  await expect(reportTitle).toHaveAccessibleDescription(funnelDescription);
+  const served = await page.locator("#report-funnel").innerText();
+  const [sold] = (await reportTitle.innerText()).split(" ");
+  expect(served).toContain(`${String(sold)} served`);
 
   await page.keyboard.press("Tab");
   const reviewHistory = page.getByRole("button", { name: "Review sales history" });
