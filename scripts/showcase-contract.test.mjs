@@ -221,7 +221,10 @@ test("visibility diagnostics distinguish source and render failures", async (con
   assert.doesNotThrow(() => assertVisuallyPresent(fixture("visible.mp4", "null")));
   assert.throws(() => assertVisuallyPresent(broken, source), /black_start:.*No sustained/su);
   const raw = fixture("broken.webm", blank);
-  assert.throws(() => assertVisuallyPresent(broken, raw), /black_start:.*Raw capture.*black_start:/su);
+  assert.throws(
+    () => assertVisuallyPresent(broken, raw),
+    /black_start:.*Raw capture.*black_start:/su,
+  );
 });
 
 test("failed diagnostics stay separate from the certified Pages artifact", async () => {

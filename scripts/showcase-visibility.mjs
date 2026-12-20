@@ -20,7 +20,9 @@ const blankIntervals = (filePath) => {
     { encoding: "utf8" },
   );
   if (result.status !== 0) {
-    throw new Error(`ffmpeg visual decode failed for ${filePath}: ${result.error ?? result.stderr}`);
+    throw new Error(
+      `ffmpeg visual decode failed for ${filePath}: ${result.error ?? result.stderr}`,
+    );
   }
   return result.stderr.split("\n").filter((line) => line.includes("black_start:"));
 };
