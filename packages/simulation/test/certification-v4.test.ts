@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import {
   assertV4BalanceCertification,
@@ -9,8 +9,13 @@ import {
 const TEST_SEEDS = Object.freeze([1, 2, 3, 5] as const);
 
 describe("ruleset-v4 balance certification", () => {
+  let first: ReturnType<typeof runV4BalanceCertification>;
+
+  beforeAll(() => {
+    first = runV4BalanceCertification(TEST_SEEDS);
+  });
+
   it("keeps the integrated exploit probes deterministic and inside their guardrails", () => {
-    const first = runV4BalanceCertification(TEST_SEEDS);
     const repeated = runV4BalanceCertification(TEST_SEEDS);
 
     expect(repeated).toEqual(first);
@@ -53,7 +58,7 @@ describe("ruleset-v4 balance certification", () => {
   });
 
   it("formats separate human-reviewable v4 evidence without rewriting the 2017 report", () => {
-    const report = runV4BalanceCertification(TEST_SEEDS);
+    const report = first;
     assertV4BalanceCertification(report);
     const text = formatV4BalanceCertification(report);
 
