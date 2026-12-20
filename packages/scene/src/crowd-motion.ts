@@ -40,6 +40,7 @@ export type CrowdSimulation = Readonly<{
   sample: (elapsedMs: number) => CrowdSample;
 }>;
 
+const DECORATIVE_STRIDE = 7;
 const CROWD_CELL_SIZE = 0.72;
 const CROWD_SEPARATION = 0.72;
 
@@ -536,7 +537,10 @@ export const createCrowdSimulation = (
   // A stride of seven repeats identities when the audience size is divisible by seven.
   // Only decorative crowds may recycle beats to fill otherwise unused slots.
   const authoritative = beats[0]?.customerId !== undefined;
-  const capacity = authoritative ? Math.min(beats.length, 48) : 48;
+  let capacity = 48;
+  if (authoritative) {
+    capacity = Math.min(beats.length, capacity);
+  }
   const count = Math.max(0, Math.min(Math.trunc(actorCount), capacity));
   const safeDuration = Math.max(1, Number.isFinite(durationMs) ? durationMs : 1);
   const routes = neighborhoodSidewalkRoutes(seed);
@@ -548,7 +552,11 @@ export const createCrowdSimulation = (
       }
 
       const poses: (MutableCrowdPose | undefined)[] = Array.from({ length: count }, (_, index) => {
-        const beat = beats[authoritative ? index : (index * 7) % beats.length];
+        let slot = index;
+        if (!authoritative) {
+          slot = (index * DECORATIVE_STRIDE) % beats.length;
+        }
+        const beat = beats[slot];
         if (beat === undefined) {
           throw new Error("crowd beat invariant failed");
         }

@@ -836,6 +836,7 @@ export const createLemonsvilleScene = (
     applyCameraShot(state.phase === "forecast" ? "forecast" : "stand");
   };
 
+  const headShare = 0.75;
   const applySignGlance = (
     person: PersonRig,
     beat: Readonly<{ seesAdvertisement?: boolean; signIndex?: number }>,
@@ -853,8 +854,8 @@ export const createLemonsvilleScene = (
       sign.position,
       state.weather === "thunderstorm",
     );
-    person.headPivot.rotation.y += yaw * 0.75;
-    person.chest.rotation.y += yaw * 0.25;
+    person.headPivot.rotation.y += yaw * headShare;
+    person.chest.rotation.y += yaw * (1 - headShare);
   };
 
   const animateBuyers = (elapsedMs: number): number => {

@@ -27,8 +27,7 @@ describe("authoritative customer attention", () => {
 
   it("turns toward nearby signs with shorter storm exposure and no backward snap", () => {
     const origin = { x: 0, z: 0 };
-    const yaw = (x: number, z: number, storm = false) =>
-      signGlanceYaw(origin, 0, { x, z }, storm);
+    const yaw = (x: number, z: number, storm = false) => signGlanceYaw(origin, 0, { x, z }, storm);
     expect(yaw(2, 1)).toBeGreaterThan(0);
     expect(yaw(-2, 1)).toBeCloseTo(-yaw(2, 1));
     expect(yaw(4, 1)).toBeGreaterThan(0);
