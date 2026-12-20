@@ -25,6 +25,12 @@ test("keyboard focus follows the active phase through the daily loop", async ({ 
 
   const reportTitle = page.locator("#report-title");
   await expect(reportTitle).toBeFocused();
+  await expect(reportTitle).toHaveAccessibleDescription(
+    /Audience .+ aware .+ ads .+ organic.+ willing .+ served .+ price rejects .+ stockouts .+(?:price tolerance|attention to signs)/u,
+  );
+  const served = await page.locator("#report-funnel").innerText();
+  const sold = (await reportTitle.innerText()).split(" ")[0];
+  expect(served).toContain(`${String(sold)} served`);
 
   await page.keyboard.press("Tab");
   const reviewHistory = page.getByRole("button", { name: "Review sales history" });
