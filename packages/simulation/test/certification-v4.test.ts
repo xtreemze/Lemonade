@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import {
   assertV4BalanceCertification,
@@ -9,12 +9,26 @@ import {
 const TEST_SEEDS = Object.freeze([1, 2, 3, 5] as const);
 
 describe("ruleset-v4 balance certification", () => {
+  let first: ReturnType<typeof runV4BalanceCertification>;
+
+  beforeAll(() => {
+    first = runV4BalanceCertification(TEST_SEEDS);
+  });
+
   it("keeps the integrated exploit probes deterministic and inside their guardrails", () => {
-    const first = runV4BalanceCertification(TEST_SEEDS);
     const repeated = runV4BalanceCertification(TEST_SEEDS);
 
     expect(repeated).toEqual(first);
     expect(() => assertV4BalanceCertification(first)).not.toThrow();
+    expect(first.strategies).toHaveLength(9);
+    expect(first.strategies.every((row) => row.scenarios === TEST_SEEDS.length * 16)).toBe(true);
+    const strategies = first.strategies.map((row) =>
+      row.policy === "max-price" ? { ...row, wins: row.scenarios } : row,
+    );
+    expect(() => assertV4BalanceCertification({ ...first, strategies })).toThrow(
+      "dominant strategy: max-price",
+    );
+    expect(() => assertV4BalanceCertification({ ...first, strategies: [] })).toThrow();
     expect(first.rulesetVersion).toBe(4);
     expect(first.advertising.map((probe) => probe.level)).toEqual([1, 2, 3, 4]);
     expect(first.advertising[0]?.points).toHaveLength(4);
@@ -44,12 +58,14 @@ describe("ruleset-v4 balance certification", () => {
   });
 
   it("formats separate human-reviewable v4 evidence without rewriting the 2017 report", () => {
-    const report = runV4BalanceCertification(TEST_SEEDS);
+    const report = first;
     assertV4BalanceCertification(report);
     const text = formatV4BalanceCertification(report);
 
     expect(text).toContain("# Lemonade ruleset-v4 balance certification");
     expect(text).toContain("Advertising saturation");
+    expect(text).toContain("Paired two-day strategy trials");
+    expect(text).toContain("weather-price");
     expect(text).toContain("Price / weather probes");
     expect(text).toContain("Market-memory recovery");
     expect(text).toContain("Repeated max-ad incremental ROI");

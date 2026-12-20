@@ -103,6 +103,7 @@ export type V4BalanceCertificationReport = Readonly<{
   memory: V4MemoryProbe;
   inventory: V4InventoryProbe;
   priceMemory: V4PriceMemoryProbe;
+  strategies: ReturnType<typeof strategyProbe>;
 }>;
 
 const fail = (message: string): never => {
@@ -524,12 +525,132 @@ const priceMemoryProbe = (seedValue: number): V4PriceMemoryProbe => {
   });
 };
 
+const STANDARD_PRICE = 225;
+const VOLUME_PRICE = 125;
+const CONSERVATIVE_PRICE = 200;
+const STORM_PRICE = 190;
+const FAIR_PRICE = 250;
+const INTRO_PRICE = 100;
+const DOMINANCE_SHARE = 0.9;
+const START_LEVELS = [1, 2, 3, 4] as const;
+const policies = [
+  "max-everything",
+  "max-price",
+  "max-signs",
+  "low-price-volume",
+  "conservative",
+  "adaptive-inventory",
+  "weather-price",
+  "pulsed-ads",
+  "price-spike",
+] as const;
+
+type Policy = (typeof policies)[number];
+
+const strategyDecision = (
+  policy: Policy,
+  state: GameState,
+  weather: Weather["kind"],
+  previousWilling: number | undefined,
+): DayDecision => {
+  const { maxGlasses, maxSigns, maxPriceCents } = operatingScaleForState(state);
+  const signs = Math.ceil(maxSigns / 2);
+  const cups = Math.ceil(maxGlasses / 2);
+  const adaptive = Math.min(maxGlasses, Math.max(1, previousWilling ?? cups));
+  switch (policy) {
+    case "max-everything":
+      return decision(maxGlasses, maxSigns, maxPriceCents);
+    case "max-price":
+      return decision(cups, signs, maxPriceCents);
+    case "max-signs":
+      return decision(cups, maxSigns, STANDARD_PRICE);
+    case "low-price-volume":
+      return decision(maxGlasses, maxSigns, VOLUME_PRICE);
+    case "conservative":
+      return decision(Math.ceil(cups / 2), 1, CONSERVATIVE_PRICE);
+    case "adaptive-inventory":
+      return decision(adaptive, signs, STANDARD_PRICE);
+    case "weather-price":
+      if (weather === "thunderstorm") {
+        return decision(adaptive, signs, STORM_PRICE);
+      }
+      return decision(adaptive, signs, FAIR_PRICE);
+    case "pulsed-ads":
+      if (previousWilling === undefined) {
+        return decision(cups, maxSigns, STANDARD_PRICE);
+      }
+      return decision(cups, 0, STANDARD_PRICE);
+    case "price-spike":
+      if (previousWilling === undefined) {
+        return decision(cups, signs, INTRO_PRICE);
+      }
+      return decision(cups, signs, maxPriceCents);
+  }
+};
+
+// Pair policies on the same initial market. Day two uses only the prior observed funnel.
+const strategyProbe = (seeds: readonly number[]) => {
+  const samples = policies.map((policy) => ({ policy, nets: [] as number[], wins: 0 }));
+  for (const level of START_LEVELS) {
+    const initial = stateAtScale(level);
+    for (const value of seeds) {
+      const runSeed = seed(value);
+      let audience: number | undefined;
+      for (const weather of WEATHER_KINDS) {
+        const environment = environmentForWeather(weather);
+        const nets = samples.map(({ policy }) => {
+          const first = simulateDayV4(
+            initial,
+            strategyDecision(policy, initial, weather, undefined),
+            environment,
+            runSeed,
+            neutralMarketMemory(),
+          );
+          certifyResolution(first);
+          audience ??= first.market.summary.audience;
+          requireInvariant(first.market.summary.audience === audience, "weather changed audience");
+          const second = simulateDayV4(
+            first.nextState,
+            strategyDecision(policy, first.nextState, weather, first.market.summary.willing),
+            environment,
+            runSeed,
+            first.market.memoryAfter,
+          );
+          certifyResolution(second);
+          return Number(first.entry.net) + Number(second.entry.net);
+        });
+        const best = Math.max(...nets);
+        samples.forEach((sample, index) => {
+          const net = nets[index] ?? fail("missing paired strategy result");
+          sample.nets.push(net);
+          if (net === best) {
+            sample.wins += 1;
+          }
+        });
+      }
+    }
+  }
+  return Object.freeze(
+    samples.map(({ policy, nets, wins }) => {
+      const ordered = nets.toSorted((left, right) => left - right);
+      return Object.freeze({
+        policy,
+        wins,
+        scenarios: nets.length,
+        min: ordered[0] ?? fail("missing minimum"),
+        median: ordered[Math.floor(nets.length / 2)] ?? fail("missing median"),
+        max: ordered.at(-1) ?? fail("missing maximum"),
+      });
+    }),
+  );
+};
+
 export const runV4BalanceCertification = (
   seedValues: readonly number[] = V4_CERTIFICATION_SEEDS,
 ): V4BalanceCertificationReport => {
   requireInvariant(seedValues.length > 0, "certification requires deterministic seeds");
   const advertising = Object.freeze(
-    ([1, 2, 3, 4] as const).map((level) => advertisingProbe(level, seedValues)),
+    START_LEVELS.map((level) => advertisingProbe(level, seedValues)),
   );
   const price = Object.freeze(
     WEATHER_KINDS.map((weather) => priceProbe(weather, seedValues)),
@@ -538,6 +659,7 @@ export const runV4BalanceCertification = (
   return Object.freeze({
     rulesetVersion: SIMULATION_RULESET_VERSION,
     seeds: Object.freeze([...seedValues]),
+    strategies: strategyProbe(seedValues),
     advertising,
     price,
     memory: memoryProbe(seed(seedValues[0] ?? 1)),
@@ -546,12 +668,33 @@ export const runV4BalanceCertification = (
   });
 };
 
+const assertStrategies = (report: V4BalanceCertificationReport): void => {
+  const expected = report.seeds.length * START_LEVELS.length * WEATHER_KINDS.length;
+  const adaptiveWins = report.strategies
+    .filter(({ policy }) => policy === "adaptive-inventory" || policy === "weather-price")
+    .reduce((sum, result) => sum + result.wins, 0);
+  requireInvariant(adaptiveWins > 0, "adaptive policies never competitive");
+  requireInvariant(report.strategies.length === policies.length, "incomplete strategy corpus");
+  for (const [index, result] of report.strategies.entries()) {
+    requireInvariant(
+      result.policy === policies[index] && result.scenarios === expected,
+      "unpaired strategy evidence",
+    );
+    requireInvariant(
+      result.wins < result.scenarios * DOMINANCE_SHARE,
+      `dominant strategy: ${result.policy}`,
+    );
+  }
+};
+
 export const assertV4BalanceCertification = (report: V4BalanceCertificationReport): void => {
   requireInvariant(
     report.rulesetVersion === SIMULATION_RULESET_VERSION,
     "report ruleset does not match the running v4 engine",
   );
   requireInvariant(report.advertising.length === 4, "advertising probes must cover L1-L4");
+
+  assertStrategies(report);
 
   for (const level of report.advertising) {
     const zero = level.points[0] ?? fail(`missing L${String(level.level)} zero-sign probe`);
@@ -711,6 +854,15 @@ export const formatV4BalanceCertification = (report: V4BalanceCertificationRepor
   }
 
   lines.push(
+    "",
+    "## Paired two-day strategy trials (net cents, ties count as wins)",
+    "",
+    "| Policy | Wins / scenarios | Min | Upper median | Max |",
+    "| --- | ---: | ---: | ---: | ---: |",
+    ...report.strategies.map(
+      ({ policy, wins, scenarios, min, median, max }) =>
+        `| ${policy} | ${String(wins)} / ${String(scenarios)} | ${String(min)} | ${String(median)} | ${String(max)} |`,
+    ),
     "",
     "## Market-memory recovery",
     "",
