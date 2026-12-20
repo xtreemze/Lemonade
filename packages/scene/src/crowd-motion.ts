@@ -25,6 +25,7 @@ export type CrowdPose = Readonly<{
   side: SidewalkSide;
   routeId: string;
   seesAdvertisement: boolean;
+  signIndex?: number;
   intentKind: "pass-through" | "price-reject" | "stockout";
   customerId?: number;
   visualSeed?: number;
@@ -342,11 +343,6 @@ const basePose = (
   const meander = Math.sin(progress * Math.PI * 2 + actorIndex * 0.83) * 0.045;
   const lateralOffset = Math.max(-lateralLimit, Math.min(lateralLimit, laneOffset + meander));
 
-  const attention = beat.seesAdvertisement ? Math.exp(-(((progress - 0.5) / 0.13) ** 2)) : 0;
-  const signSide = beat.signIndex >= 0 && beat.signIndex % 2 === 0 ? -1 : 1;
-  const signPull = attention * signSide * 0.22;
-  const attentionHeading = signSide * (selectedRoute.side === "near" ? 0.48 : 0.32) * attention;
-
   const intentKind = beat.intentKind ?? "pass-through";
   const presentationProgress = Math.min(
     1,
@@ -360,10 +356,10 @@ const basePose = (
     intentKind === "stockout" ? 0.62 : intentKind === "price-reject" ? 0.34 : 0;
   const standFacingDirection = selectedRoute.side === "near" ? -1 : 1;
   const intentHeading = standFacingDirection * intentHeadingMagnitude * intentAttention;
-  const heading = Math.PI / 2 - travelYaw + attentionHeading + intentHeading;
+  const heading = Math.PI / 2 - travelYaw + intentHeading;
 
   return {
-    x: sampled.x + normalX * lateralOffset + (selectedRoute.streetId === "main" ? signPull : 0),
+    x: sampled.x + normalX * lateralOffset,
     z: sampled.z + normalZ * lateralOffset,
     heading,
     pace: Math.max(0.82, Math.min(1.18, worldSpeed / 1.3)),
@@ -372,6 +368,7 @@ const basePose = (
     side: selectedRoute.side,
     routeId: selectedRoute.id,
     seesAdvertisement: beat.seesAdvertisement,
+    signIndex: beat.signIndex,
     intentKind,
     ...(beat.customerId === undefined ? {} : { customerId: beat.customerId }),
     ...(beat.visualSeed === undefined ? {} : { visualSeed: beat.visualSeed }),
@@ -396,6 +393,7 @@ interface MutableCrowdPose {
   side: SidewalkSide;
   routeId: string;
   seesAdvertisement: boolean;
+  signIndex?: number;
   intentKind: "pass-through" | "price-reject" | "stockout";
   customerId?: number;
   visualSeed?: number;
@@ -535,7 +533,11 @@ export const createCrowdSimulation = (
   durationMs: number,
   seed = DEFAULT_STREET_SEED,
 ): CrowdSimulation => {
-  const count = Math.max(0, Math.min(Math.trunc(actorCount), 48));
+  // A stride of seven repeats identities when the audience size is divisible by seven.
+  // Only decorative crowds may recycle beats to fill otherwise unused slots.
+  const authoritative = beats[0]?.customerId !== undefined;
+  const capacity = authoritative ? Math.min(beats.length, 48) : 48;
+  const count = Math.max(0, Math.min(Math.trunc(actorCount), capacity));
   const safeDuration = Math.max(1, Number.isFinite(durationMs) ? durationMs : 1);
   const routes = neighborhoodSidewalkRoutes(seed);
 
@@ -546,7 +548,7 @@ export const createCrowdSimulation = (
       }
 
       const poses: (MutableCrowdPose | undefined)[] = Array.from({ length: count }, (_, index) => {
-        const beat = beats[(index * 7) % beats.length];
+        const beat = beats[authoritative ? index : (index * 7) % beats.length];
         if (beat === undefined) {
           throw new Error("crowd beat invariant failed");
         }
@@ -572,6 +574,7 @@ export const createCrowdSimulation = (
                   side: pose.side,
                   routeId: pose.routeId,
                   seesAdvertisement: pose.seesAdvertisement,
+                  signIndex: pose.signIndex ?? -1,
                   intentKind: pose.intentKind,
                   ...(pose.customerId === undefined ? {} : { customerId: pose.customerId }),
                   ...(pose.visualSeed === undefined ? {} : { visualSeed: pose.visualSeed }),
