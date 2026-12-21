@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const artifactRoot = path.resolve("artifacts/e2e-media");
 const sourceManifestPath = path.resolve("e2e/showcase/manifest.json");
@@ -191,6 +192,17 @@ await writeFile(
   "utf8",
 );
 
+// Fail before expensive reel encoding if the browser supplied blank video.
+for (const formFactor of Object.keys(formFactors)) {
+  for (const feature of manifest.features) {
+    if (feature.media === "video") {
+      const raw = path.join(artifactRoot, "raw", formFactor, `${feature.id}.webm`);
+      assertVisuallyPresent(raw);
+      console.log(`Verified raw visibility for ${formFactor}/${feature.id}`);
+    }
+  }
+}
+
 const captureProfiles = {};
 
 for (const [formFactor, format] of Object.entries(formFactors)) {
@@ -218,6 +230,7 @@ for (const [formFactor, format] of Object.entries(formFactors)) {
       const video = path.join(videoDir, `${feature.id}.mp4`);
       const graphic = path.join(graphicDir, `${feature.id}.webp`);
 
+      console.log(`Rendering ${formFactor}/${feature.id}`);
       encodeDynamicClip(videoInput, audioInput, video, duration);
       await copyFile(video, clip);
       encodeAnimatedWebp(video, graphic);
@@ -279,6 +292,7 @@ for (const [formFactor, format] of Object.entries(formFactors)) {
     reel,
   ]);
 
+  console.log(`Encoding ${formFactor} animated reel`);
   encodeAnimatedWebp(reel, path.join(reelDir, format.animatedReelName));
 }
 

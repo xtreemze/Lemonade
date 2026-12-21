@@ -41,7 +41,7 @@ jobs:
   media:
     name: Record and render showcase
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -81,7 +81,7 @@ jobs:
         run: pnpm showcase:verify
 
       - name: Retain unpublished verification diagnostics
-        if: ${{ failure() && steps.verify.outcome == 'failure' }}
+        if: ${{ failure() && (steps.render.outcome == 'failure' || steps.verify.outcome == 'failure') }}
         uses: actions/upload-artifact@v4
         with:
           name: showcase-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
