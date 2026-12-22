@@ -12,13 +12,22 @@ if (!html.includes("Run your lemonade stand.")) {
 if (!html.includes('href="/Lemonade/?play=1"')) {
   throw new Error("GitHub Pages root must expose a direct game entry.");
 }
-if (!html.includes("xt-project-timeline") || !html.includes("xt-project-graph")) {
-  throw new Error("GitHub Pages root must expose the shared project timeline and relationship graph.");
+if (!(html.includes("xt-project-timeline") && html.includes("xt-project-graph"))) {
+  throw new Error(
+    "GitHub Pages root must expose the shared project timeline and relationship graph.",
+  );
 }
-if (!html.includes("data-project-history-fallback") || !html.includes("data-project-relationship-fallback")) {
-  throw new Error("Project-site enhancements must retain semantic history and relationship fallbacks.");
+if (
+  !(
+    html.includes("data-project-history-fallback") &&
+    html.includes("data-project-relationship-fallback")
+  )
+) {
+  throw new Error(
+    "Project-site enhancements must retain semantic history and relationship fallbacks.",
+  );
 }
-if (!learnHtml.includes("xt-project-timeline") || !learnHtml.includes("xt-project-graph")) {
+if (!(learnHtml.includes("xt-project-timeline") && learnHtml.includes("xt-project-graph"))) {
   throw new Error("Learning route must expose the shared project timeline and relationship graph.");
 }
 if (!html.includes("/Lemonade/assets/")) {
@@ -29,7 +38,7 @@ for (const [name, document] of [
   ["root", html],
   ["learning", learnHtml],
 ]) {
-  if (!document.includes('<iframe')) {
+  if (!document.includes("<iframe")) {
     throw new Error(`GitHub Pages ${name} presentation must embed the playable game.`);
   }
   if (!document.includes('src="/Lemonade/?play=1"')) {
@@ -68,7 +77,9 @@ for (const [name, document] of [
     "potentialDemand =",
   ]) {
     if (document.includes(developerCopy)) {
-      throw new Error(`GitHub Pages ${name} must not expose developer-facing onboarding copy: ${developerCopy}`);
+      throw new Error(
+        `GitHub Pages ${name} must not expose developer-facing onboarding copy: ${developerCopy}`,
+      );
     }
   }
 }
@@ -90,7 +101,7 @@ const javascriptAssets = assets.filter((name) => name.endsWith(".js"));
 const builtJavascript = (
   await Promise.all(javascriptAssets.map((name) => readFile(new URL(name, assetsUrl), "utf8")))
 ).join("\n");
-if (!html.includes(projectSiteUrl) && !builtJavascript.includes(projectSiteUrl)) {
+if (!(html.includes(projectSiteUrl) || builtJavascript.includes(projectSiteUrl))) {
   throw new Error("GitHub Pages root must conditionally load the neutral project-site module.");
 }
 if (!learnHtml.includes(projectSiteUrl)) {

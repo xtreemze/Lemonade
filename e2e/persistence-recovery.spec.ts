@@ -75,7 +75,6 @@ const readStoredRun = async (page: Page, key: "current" | "recovery"): Promise<s
 
 test.use({ reducedMotion: "reduce" });
 
-
 test("schema 2 deciding storage migrates to an explicit v4 neutral-memory boundary", async ({
   page,
 }) => {

@@ -195,7 +195,9 @@ export const createAuthoritativeStreetStoryboard = (
 ): StreetStoryboard => {
   const purchased = input.outcomes
     .filter(
-      (outcome): outcome is AuthoritativeCustomerOutcome &
+      (
+        outcome,
+      ): outcome is AuthoritativeCustomerOutcome &
         Readonly<{ fulfillment: Readonly<{ kind: "purchased"; saleIndex: number }> }> =>
         outcome.fulfillment.kind === "purchased",
     )

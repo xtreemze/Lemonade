@@ -120,11 +120,7 @@ const pointPosition = (
   });
 };
 
-const seriesPoints = (
-  values: readonly number[],
-  minimum: number,
-  maximum: number,
-): string =>
+const seriesPoints = (values: readonly number[], minimum: number, maximum: number): string =>
   values
     .map((value, index) => {
       const point = pointPosition(index, value, values.length, minimum, maximum);
@@ -177,10 +173,7 @@ const modeBounds = (
 const axisFormat = (mode: HistoryMode, value: number): string =>
   mode === "inventory" ? String(Math.round(value)) : formatMoney(Math.round(value));
 
-const createUnifiedChart = (
-  points: readonly LedgerPoint[],
-  mode: HistoryMode,
-): HTMLElement => {
+const createUnifiedChart = (points: readonly LedgerPoint[], mode: HistoryMode): HTMLElement => {
   const spec = HISTORY_MODES[mode];
   const card = createElement("figure", "chart-card report-explorer-chart");
   card.dataset["mode"] = mode;
@@ -261,7 +254,6 @@ const createUnifiedChart = (
     svg.append(zeroLine);
   }
 
-
   for (const series of spec.series) {
     const values = points.map((point) => Number(point[series.key]));
     const line = createSvgElement("polyline");
@@ -276,9 +268,9 @@ const createUnifiedChart = (
       marker.setAttribute("cx", position.x.toFixed(1));
       marker.setAttribute("cy", position.y.toFixed(1));
       marker.setAttribute("r", "5");
-      const title = createSvgElement("title");
-      title.textContent = `Day ${String(points[index]?.day ?? index + 1)} · ${series.label}: ${series.format(value)}`;
-      marker.append(title);
+      const pointTitle = createSvgElement("title");
+      pointTitle.textContent = `Day ${String(points[index]?.day ?? index + 1)} · ${series.label}: ${series.format(value)}`;
+      marker.append(pointTitle);
       svg.append(marker);
     });
   }

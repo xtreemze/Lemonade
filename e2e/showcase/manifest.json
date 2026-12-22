@@ -3,12 +3,7 @@
   "stableBaseUrl": "https://xtreemze.github.io/Lemonade/showcase",
   "capture": {
     "minimumVideoFps": 30,
-    "videoFpsCandidates": [
-      120,
-      90,
-      60,
-      30
-    ]
+    "videoFpsCandidates": [120, 90, 60, 30]
   },
   "features": [
     {

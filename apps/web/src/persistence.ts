@@ -259,14 +259,8 @@ const parseMarketMemory = (value: unknown, path: string): MarketMemory => {
       record["stockoutPressure"],
       `${path}["stockoutPressure"]`,
     ),
-    excessPressure: asMarketBasisPoints(
-      record["excessPressure"],
-      `${path}["excessPressure"]`,
-    ),
-    satisfaction: asMarketBasisPoints(
-      record["satisfaction"],
-      `${path}["satisfaction"]`,
-    ),
+    excessPressure: asMarketBasisPoints(record["excessPressure"], `${path}["excessPressure"]`),
+    satisfaction: asMarketBasisPoints(record["satisfaction"], `${path}["satisfaction"]`),
   });
 };
 
@@ -275,10 +269,7 @@ const parseRulesetVersion = (
   path: string,
 ): typeof LEGACY_SIMULATION_RULESET_VERSION | typeof SIMULATION_RULESET_VERSION => {
   const version = asSafeInteger(value, path);
-  if (
-    version !== LEGACY_SIMULATION_RULESET_VERSION &&
-    version !== SIMULATION_RULESET_VERSION
-  ) {
+  if (version !== LEGACY_SIMULATION_RULESET_VERSION && version !== SIMULATION_RULESET_VERSION) {
     throw new RunPersistenceError(
       "unsupported-ruleset-version",
       `Ruleset version ${String(version)} at ${path} is not supported.`,
@@ -670,17 +661,11 @@ const parsePhase = (
   }
 
   const nextState = parseGameState(record["nextState"], `${path}["nextState"]`);
-  const rulesetVersion = parseRulesetVersion(
-    record["rulesetVersion"],
-    `${path}["rulesetVersion"]`,
-  );
+  const rulesetVersion = parseRulesetVersion(record["rulesetVersion"], `${path}["rulesetVersion"]`);
 
   if (rulesetVersion === LEGACY_SIMULATION_RULESET_VERSION) {
     if (!marketMemoriesEqual(currentMarketMemory, neutralMarketMemory())) {
-      return invalidSave(
-        path,
-        "legacy report migration must begin v4 with neutral market memory",
-      );
+      return invalidSave(path, "legacy report migration must begin v4 with neutral market memory");
     }
 
     let expected: DayResolution;
@@ -693,7 +678,10 @@ const parsePhase = (
       expected = replayLegacyDay(state, draft, environment);
     }
     if (!serializedStatesEqual(nextState, expected["nextState"])) {
-      return invalidSave(path, "report state does not match the deterministic legacy day resolution");
+      return invalidSave(
+        path,
+        "report state does not match the deterministic legacy day resolution",
+      );
     }
 
     const entry = nextState["ledger"].at(-1);
@@ -712,13 +700,7 @@ const parsePhase = (
     record["marketMemoryBefore"],
     `${path}["marketMemoryBefore"]`,
   );
-  const expected = simulateDayV4(
-    state,
-    draft,
-    environment,
-    runSeed,
-    marketMemoryBefore,
-  );
+  const expected = simulateDayV4(state, draft, environment, runSeed, marketMemoryBefore);
   if (!serializedStatesEqual(nextState, expected.nextState)) {
     return invalidSave(path, "report state does not match the deterministic v4 day resolution");
   }
@@ -787,10 +769,7 @@ export const decodeRunSaveDocument = (value: unknown): RunSnapshot => {
 
   const run = asRecord(migrated["run"], "save.run");
   const runSeed = seed(asNonNegativeInteger(run["seed"], "save.run.seed"));
-  const rulesetVersion = parseRulesetVersion(
-    run["rulesetVersion"],
-    "save.run.rulesetVersion",
-  );
+  const rulesetVersion = parseRulesetVersion(run["rulesetVersion"], "save.run.rulesetVersion");
   if (rulesetVersion !== SIMULATION_RULESET_VERSION) {
     throw new RunPersistenceError(
       "unsupported-ruleset-version",

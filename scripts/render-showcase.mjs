@@ -53,7 +53,11 @@ const readCaptureProfile = async (rawDir, formFactor) => {
     throw new Error(`No dynamic source media exists for ${formFactor}.`);
   }
   for (const profile of dynamicMetadata.slice(1)) {
-    if (profile.fps !== first.fps || profile.width !== first.width || profile.height !== first.height) {
+    if (
+      profile.fps !== first.fps ||
+      profile.width !== first.width ||
+      profile.height !== first.height
+    ) {
       throw new Error(
         `${formFactor} raw captures disagree on source profile: ${JSON.stringify(dynamicMetadata)}`,
       );

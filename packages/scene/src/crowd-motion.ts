@@ -252,11 +252,10 @@ const basePose = (
   const mainRoutes = viableRoutes.filter((route) => route.streetId === "main");
   const sideEntryRoutes = viableRoutes.filter(routeSupportsSideEntry);
   const neighborhoodRoutes = sideEntryRoutes.filter((route) => route.streetId !== "main");
-  const foregroundRoutes = [...sideEntryRoutes]
-    .sort(
-      (left, right) =>
-        routeFocusDistance(left) - routeFocusDistance(right) || left.id.localeCompare(right.id),
-    );
+  const foregroundRoutes = [...sideEntryRoutes].sort(
+    (left, right) =>
+      routeFocusDistance(left) - routeFocusDistance(right) || left.id.localeCompare(right.id),
+  );
   const requestedSide: SidewalkSide = actorIndex % 2 === 0 ? "near" : "far";
   const mainRoute =
     mainRoutes
@@ -353,9 +352,7 @@ const basePose = (
     Math.max(0, (elapsedMs - beat.startAtMs) / safeDuration),
   );
   const intentAttention =
-    intentKind === "pass-through"
-      ? 0
-      : Math.exp(-(((presentationProgress - 0.55) / 0.14) ** 2));
+    intentKind === "pass-through" ? 0 : Math.exp(-(((presentationProgress - 0.55) / 0.14) ** 2));
   const intentHeadingMagnitude =
     intentKind === "stockout" ? 0.62 : intentKind === "price-reject" ? 0.34 : 0;
   const standFacingDirection = selectedRoute.side === "near" ? -1 : 1;

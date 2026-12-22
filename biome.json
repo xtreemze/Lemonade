@@ -262,7 +262,7 @@
       }
     },
     {
-      "includes": ["apps/web/vite.config.ts"],
+      "includes": ["vite.config.ts", "apps/web/vite.config.ts"],
       "linter": {
         "rules": {
           "style": {

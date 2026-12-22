@@ -4,13 +4,9 @@ export type LemonsvilleSceneBackend = "three" | "babylon";
 
 export type SceneBackendStorage = Pick<Storage, "getItem">;
 
-export const sceneBackendFromStorage = (
-  storage: SceneBackendStorage,
-): LemonsvilleSceneBackend => {
+export const sceneBackendFromStorage = (storage: SceneBackendStorage): LemonsvilleSceneBackend => {
   try {
-    return storage.getItem(SCENE_BACKEND_STORAGE_KEY) === "babylon"
-      ? "babylon"
-      : "three";
+    return storage.getItem(SCENE_BACKEND_STORAGE_KEY) === "babylon" ? "babylon" : "three";
   } catch {
     return "three";
   }

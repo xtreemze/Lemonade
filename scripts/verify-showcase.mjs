@@ -110,7 +110,7 @@ const probeFrameStats = (filePath) => {
   return { frames: timestamps.length, duration, fps: frameIntervals / duration };
 };
 
-const assertCapturedFrameCadence = (filePath, expectedDurationSeconds, expectedFps, expectedFrames) => {
+const assertCapturedFrameCadence = (filePath, expectedFps, expectedFrames) => {
   const stats = probeFrameStats(filePath);
   if (stats.frames !== expectedFrames) {
     throw new Error(
@@ -145,7 +145,7 @@ const videoStream = (filePath) => {
   return stream;
 };
 
-const readUint24LE = (buffer, offset) =>
+const readUint24le = (buffer, offset) =>
   buffer[offset] | (buffer[offset + 1] << 8) | (buffer[offset + 2] << 16);
 
 const probeAnimatedWebp = (filePath) => {
@@ -177,13 +177,13 @@ const probeAnimatedWebp = (filePath) => {
       if (chunkSize < 10) {
         throw new Error(`${filePath} has an invalid VP8X chunk.`);
       }
-      width = readUint24LE(data, payload + 4) + 1;
-      height = readUint24LE(data, payload + 7) + 1;
+      width = readUint24le(data, payload + 4) + 1;
+      height = readUint24le(data, payload + 7) + 1;
     } else if (chunkType === "ANMF") {
       if (chunkSize < 16) {
         throw new Error(`${filePath} has an invalid ANMF frame chunk.`);
       }
-      const frameDurationMs = readUint24LE(data, payload + 12);
+      const frameDurationMs = readUint24le(data, payload + 12);
       frames += 1;
       durationMs += frameDurationMs;
       frameDurationsMs.push(frameDurationMs);
@@ -289,7 +289,13 @@ const assertDimensions = (filePath, expected) => {
   return stream;
 };
 
-const assertFrameProfile = (filePath, expected, expectedFps, expectedFrames, expectedDurationSeconds) => {
+const assertFrameProfile = (
+  filePath,
+  expected,
+  expectedFps,
+  expectedFrames,
+  expectedDurationSeconds,
+) => {
   const isWebp = path.extname(filePath).toLowerCase() === ".webp";
   if (isWebp) {
     const webp = probeAnimatedWebp(filePath);
@@ -390,7 +396,9 @@ for (const formFactor of ["desktop", "mobile"]) {
       assertAudible(`${rawBase}.audio.webm`);
       const sourceFps = Number(metadata.source?.fps ?? metadata.requestedFps);
       if (!Number.isFinite(sourceFps) || sourceFps < manifest.capture.minimumVideoFps) {
-        throw new Error(`${formFactor}/${feature.id} has an invalid source fps: ${String(sourceFps)}.`);
+        throw new Error(
+          `${formFactor}/${feature.id} has an invalid source fps: ${String(sourceFps)}.`,
+        );
       }
       if (metadata.requestedFps !== sourceFps) {
         throw new Error(`${formFactor}/${feature.id} requested fps does not match its source fps.`);
@@ -417,12 +425,7 @@ for (const formFactor of ["desktop", "mobile"]) {
         height: Number(metadata.source?.height),
       };
       assertDimensions(`${rawBase}.webm`, sourceDimensions);
-      assertCapturedFrameCadence(
-        `${rawBase}.webm`,
-        Number(feature.durationSeconds),
-        sourceFps,
-        expectedFrames,
-      );
+      assertCapturedFrameCadence(`${rawBase}.webm`, sourceFps, expectedFrames);
 
       const existingProfile = captureProfiles[formFactor];
       if (existingProfile === undefined) {
@@ -434,7 +437,6 @@ for (const formFactor of ["desktop", "mobile"]) {
       ) {
         throw new Error(`${formFactor} raw dynamic captures disagree on source fps or dimensions.`);
       }
-    
     } else if (feature.media === "screenshot") {
       await requireFile(`${rawBase}.png`);
       assertDimensions(`${rawBase}.png`, dimensions[formFactor]);
@@ -539,7 +541,7 @@ for (const formFactor of ["desktop", "mobile"]) {
   const reel = path.join(artifactRoot, "reels", reelName);
   const animatedReel = path.join(artifactRoot, "reels", animatedReelName);
   const reelDuration = manifest.features.reduce(
-    (total, feature) => total + Number(feature.durationSeconds),
+    (seconds, feature) => seconds + Number(feature.durationSeconds),
     0,
   );
   const expectedReelFrames = Math.round(reelDuration * profile.fps);

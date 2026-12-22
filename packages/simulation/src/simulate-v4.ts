@@ -2,10 +2,10 @@ import { awarenessForCustomer } from "./advertising.js";
 import {
   type AudienceSummary,
   type CustomerOutcome,
-  type DayAudience,
-  type MarketMemory,
   customerTraitsFor,
+  type DayAudience,
   dayAudienceForWeather,
+  type MarketMemory,
   summarizeAudience,
 } from "./audience.js";
 import { conversionForCustomer } from "./conversion.js";
@@ -139,14 +139,7 @@ export const simulateDayV4 = (
   const market = customerOutcomesForDay(state, decision, environment, runSeed, memory);
   const sold = glassCount(market.summary.purchased);
   const willingDemand = glassCount(market.summary.willing);
-  const accounting = resolveDayFromSales(
-    state,
-    decision,
-    environment,
-    sold,
-    willingDemand,
-    true,
-  );
+  const accounting = resolveDayFromSales(state, decision, environment, sold, willingDemand, true);
   const level = operatingScaleForState(state).level;
   const memoryAfter = nextMarketMemory(memory, {
     price: decision.price,

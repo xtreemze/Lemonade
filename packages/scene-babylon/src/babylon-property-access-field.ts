@@ -71,10 +71,7 @@ const surfacesForProperty = (
   return Object.freeze([path, driveway]);
 };
 
-const applySurfaceMetadata = (
-  node: TransformNode,
-  surface: PropertyAccessSurface,
-): void => {
+const applySurfaceMetadata = (node: TransformNode, surface: PropertyAccessSurface): void => {
   node.metadata = Object.freeze({
     sceneRole: surface.role,
     propertyId: surface.propertyId,
@@ -83,19 +80,13 @@ const applySurfaceMetadata = (
   });
 };
 
-const applySurfaceTransform = (
-  node: TransformNode,
-  surface: PropertyAccessSurface,
-): void => {
+const applySurfaceTransform = (node: TransformNode, surface: PropertyAccessSurface): void => {
   node.position.set(surface.x, 0.028, surface.z);
   node.rotation.y = -surface.rotationY;
   node.scaling.set(surface.length, 0.018, surface.width);
 };
 
-const createAnchor = (
-  scene: Scene,
-  surface: PropertyAccessSurface,
-): TransformNode => {
+const createAnchor = (scene: Scene, surface: PropertyAccessSurface): TransformNode => {
   const anchor = new TransformNode(
     `property-access-anchor:${surface.propertyRole}:${surface.role}`,
     scene,

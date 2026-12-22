@@ -3,8 +3,8 @@ import { clearCharacterDecorations, decorateCharacter } from "./character-detail
 import type { CharacterGeometrySet } from "./character-geometry.js";
 import { CHARACTER_ANATOMY, type CharacterPose } from "./character-model.js";
 import {
-  characterIdentityIndexForVisualSeed,
   type CharacterProfile,
+  characterIdentityIndexForVisualSeed,
   characterProfileFor,
   characterProfileForVisualSeed,
 } from "./characters.js";

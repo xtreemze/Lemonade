@@ -59,10 +59,7 @@ const applyHouseTransform = (
   node.scaling.set(scale, scale, scale);
 };
 
-const createAnchor = (
-  scene: Scene,
-  property: NeighborhoodPropertyTopology,
-): TransformNode => {
+const createAnchor = (scene: Scene, property: NeighborhoodPropertyTopology): TransformNode => {
   const anchor = new TransformNode(`house-anchor:${property.role}`, scene);
   anchor.position.set(property.house.center.x, 0, property.house.center.z);
   anchor.rotation.y = -property.house.rotationY;
@@ -95,9 +92,7 @@ const createBatch = (
   source.freezeWorldMatrix();
 
   const instances = properties.slice(1).map((property, index) => {
-    const instance = source.createInstance(
-      `${role}-${property.role}-${String(index + 1)}`,
-    );
+    const instance = source.createInstance(`${role}-${property.role}-${String(index + 1)}`);
     instance.isPickable = role === "house-body";
     applyHouseTransform(instance, property, localY, localRotationY);
     applyHouseMetadata(instance, property, role);
@@ -129,14 +124,8 @@ const createBodyBatches = (
 
   return Object.freeze(
     [...byColor.entries()].flatMap(([color, group]) => {
-      const batch = createBatch(
-        scene,
-        "house-body",
-        color,
-        group,
-        1.7,
-        0,
-        (name) => MeshBuilder.CreateBox(name, { width: 5.8, height: 3.4, depth: 4.5 }, scene),
+      const batch = createBatch(scene, "house-body", color, group, 1.7, 0, (name) =>
+        MeshBuilder.CreateBox(name, { width: 5.8, height: 3.4, depth: 4.5 }, scene),
       );
       return batch === null ? [] : [batch];
     }),
@@ -155,22 +144,14 @@ export const createBabylonResidentialHouseField = (
     properties,
     0.18,
     0,
-    (name) =>
-      MeshBuilder.CreateBox(name, { width: 5.95, height: 0.18, depth: 4.62 }, scene),
+    (name) => MeshBuilder.CreateBox(name, { width: 5.95, height: 0.18, depth: 4.62 }, scene),
   );
-  const roof = createBatch(
-    scene,
-    "house-roof",
-    0x7f_4a_43,
-    properties,
-    4.45,
-    Math.PI / 4,
-    (name) =>
-      MeshBuilder.CreateCylinder(
-        name,
-        { height: 2.25, diameterTop: 0, diameterBottom: 8.8, tessellation: 4 },
-        scene,
-      ),
+  const roof = createBatch(scene, "house-roof", 0x7f_4a_43, properties, 4.45, Math.PI / 4, (name) =>
+    MeshBuilder.CreateCylinder(
+      name,
+      { height: 2.25, diameterTop: 0, diameterBottom: 8.8, tessellation: 4 },
+      scene,
+    ),
   );
 
   return Object.freeze({
