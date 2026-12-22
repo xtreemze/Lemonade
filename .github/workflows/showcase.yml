@@ -41,7 +41,7 @@ jobs:
   media:
     name: Record and render showcase
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -79,6 +79,18 @@ jobs:
       - name: Verify resolution, frame rate, and presentation payloads
         id: verify
         run: pnpm showcase:verify
+
+      - name: Retain unpublished verification diagnostics
+        if: ${{ failure() && (steps.render.outcome == 'failure' || steps.verify.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: showcase-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/e2e-media/raw/**/*.webm
+            artifacts/e2e-media/raw/**/*.json
+            artifacts/e2e-media/videos/**/*.mp4
+          retention-days: 3
+          compression-level: 0
 
       - name: Upload verified visual evidence
         if: ${{ always() && steps.contracts.outcome == 'success' && steps.capture.outcome == 'success' && steps.render.outcome == 'success' && steps.verify.outcome == 'success' }}
