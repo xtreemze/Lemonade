@@ -456,7 +456,7 @@ describe("run persistence", () => {
       },
     };
 
-    expect(() => decodeRunSaveDocument(corrupt)).toThrow();
+    expect(() => decodeRunSaveDocument(corrupt)).toThrow(RunPersistenceError);
   });
 
   it("rejects invalid JSON before it reaches domain parsing", () => {

@@ -100,7 +100,7 @@ const disposeTree = (root: Object3D): void => {
 };
 
 const clearRoot = (root: Group): void => {
-  for (const child of [...root.children]) {
+  for (const child of root.children.slice()) {
     root.remove(child);
     disposeTree(child);
   }

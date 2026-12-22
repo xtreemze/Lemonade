@@ -18,7 +18,7 @@ const transport = (
   cancel: ReturnType<typeof vi.fn>;
 }> => {
   const delivered: SemanticFeedbackEvent[] = [];
-  const cancel = vi.fn();
+  const cancel = vi.fn<() => void>();
   return Object.freeze({
     delivered,
     cancel,

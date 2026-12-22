@@ -4,12 +4,13 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+
 import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const read = (file) => readFile(file, "utf8");
 const manifest = JSON.parse(await read("e2e/showcase/manifest.json"));
 
-test("showcase manifest defines exactly five durable capabilities and source-appropriate media", () => {
+await test("showcase manifest defines exactly five durable capabilities and source-appropriate media", () => {
   assert.equal(manifest.features.length, 5);
   assert.deepEqual(
     manifest.features.map((feature) => feature.id),
@@ -29,12 +30,12 @@ test("showcase manifest defines exactly five durable capabilities and source-app
   assert.deepEqual(manifest.capture.videoFpsCandidates, [120, 90, 60, 30]);
 });
 
-test("normal E2E discovery excludes showcase specs", async () => {
+await test("normal E2E discovery excludes showcase specs", async () => {
   const config = await read("playwright.config.ts");
   assert.ok(config.includes('testIgnore: ["**/showcase/**"]'));
 });
 
-test("showcase config structurally separates desktop and mobile Chromium capture", async () => {
+await test("showcase config structurally separates desktop and mobile Chromium capture", async () => {
   const config = await read("playwright.showcase.config.ts");
   assert.ok(config.includes('name: "Desktop Showcase"'));
   assert.ok(config.includes('name: "Mobile Showcase"'));
@@ -49,7 +50,7 @@ test("showcase config structurally separates desktop and mobile Chromium capture
   assert.ok(!config.includes("--disable-gpu-vsync"));
 });
 
-test("showcase specs capture dynamic 3D scenes directly and static states as screenshots", async () => {
+await test("showcase specs capture dynamic 3D scenes directly and static states as screenshots", async () => {
   const spec = await read("e2e/showcase/showcase.spec.ts");
   assert.ok(!spec.includes("canvas.captureStream(requestedFps)"));
   assert.ok(spec.includes("new VideoEncoder"));
@@ -78,13 +79,13 @@ test("showcase specs capture dynamic 3D scenes directly and static states as scr
   assert.ok(spec.includes('media === "video"'));
 });
 
-test("showcase frame capture waits for the source-sized WebGL canvas", async () => {
+await test("showcase frame capture waits for the source-sized WebGL canvas", async () => {
   const spec = await read("e2e/showcase/showcase.spec.ts");
   assert.ok(spec.includes("waitForShowcaseCanvasSize"));
   assert.ok(spec.includes("await waitForShowcaseCanvasSize(page, expectedSize)"));
 });
 
-test("scene launcher exposes each active preview phase to the render shell", async () => {
+await test("scene launcher exposes each active preview phase to the render shell", async () => {
   const app = await read("apps/web/src/app.ts");
   assert.match(
     app,
@@ -92,7 +93,7 @@ test("scene launcher exposes each active preview phase to the render shell", asy
   );
 });
 
-test("renderer creates source-quality reels plus mixed PNG and animated WebP presentation assets", async () => {
+await test("renderer creates source-quality reels plus mixed PNG and animated WebP presentation assets", async () => {
   const renderer = await read("scripts/render-showcase.mjs");
   assert.ok(renderer.includes("lemonade-desktop-highlight.mp4"));
   assert.ok(renderer.includes("lemonade-mobile-highlight.mp4"));
@@ -118,7 +119,7 @@ test("renderer creates source-quality reels plus mixed PNG and animated WebP pre
   assert.ok(renderer.includes('"192k"'));
 });
 
-test("verifier enforces source resolution and high-frame-rate output", async () => {
+await test("verifier enforces source resolution and high-frame-rate output", async () => {
   const verifier = await read("scripts/verify-showcase.mjs");
   assert.ok(verifier.includes('"ffprobe"'));
   assert.ok(verifier.includes("assertFrameProfile"));
@@ -151,7 +152,7 @@ test("verifier enforces source resolution and high-frame-rate output", async () 
   assert.ok(verifier.includes("48000 Hz"));
 });
 
-test("showcase harness mirrors application Web Audio without production hooks", async () => {
+await test("showcase harness mirrors application Web Audio without production hooks", async () => {
   const spec = await read("e2e/showcase/showcase.spec.ts");
   assert.ok(spec.includes("class ShowcaseAudioContext extends NativeAudioContext"));
   assert.ok(spec.includes("captureByContext"));
@@ -159,7 +160,7 @@ test("showcase harness mirrors application Web Audio without production hooks", 
   assert.ok(spec.includes("sampleRate: 48_000"));
 });
 
-test("dedicated showcase workflow is independently runnable and uploads evidence", async () => {
+await test("dedicated showcase workflow is independently runnable and uploads evidence", async () => {
   const workflow = await read(".github/workflows/showcase.yml");
   assert.ok(workflow.includes("workflow_dispatch:"));
   assert.ok(workflow.includes("concurrency:"));
@@ -170,7 +171,7 @@ test("dedicated showcase workflow is independently runnable and uploads evidence
   assert.ok(workflow.includes("artifacts/e2e-media"));
 });
 
-test("Pages publishes mixed graphics, source videos, and reels at stable paths", async () => {
+await test("Pages publishes mixed graphics, source videos, and reels at stable paths", async () => {
   const pages = await read(".github/workflows/pages.yml");
   assert.ok(pages.includes("dist/showcase/desktop"));
   assert.ok(pages.includes("dist/showcase/mobile"));
@@ -181,7 +182,7 @@ test("Pages publishes mixed graphics, source videos, and reels at stable paths",
   assert.ok(pages.includes("e2e-media/videos/desktop"));
 });
 
-test("README and docs use animated graphics only for dynamic scenes", async () => {
+await test("README and docs use animated graphics only for dynamic scenes", async () => {
   const readme = await read("README.md");
   const docs = await read("docs/showcase.md");
   for (const formFactor of ["desktop", "mobile"]) {
@@ -201,7 +202,7 @@ test("README and docs use animated graphics only for dynamic scenes", async () =
   assert.ok(docs.includes("animated WebP"));
 });
 
-test("visibility diagnostics distinguish source and render failures", async (context) => {
+await test("visibility diagnostics distinguish source and render failures", async (context) => {
   const dir = await mkdtemp(join(tmpdir(), "showcase-"));
   context.after(() => rm(dir, { recursive: true, force: true }));
   const fixture = (name, filter) => {
@@ -231,7 +232,7 @@ test("visibility diagnostics distinguish source and render failures", async (con
   );
 });
 
-test("failed diagnostics stay separate from the certified Pages artifact", async () => {
+await test("failed diagnostics stay separate from the certified Pages artifact", async () => {
   const workflow = await read(".github/workflows/showcase.yml");
   const pages = await read(".github/workflows/pages.yml");
   assert.ok(workflow.includes("steps.verify.outcome == 'failure'"));

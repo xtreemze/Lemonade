@@ -81,6 +81,7 @@ const waveformRms = (waveform: OscillatorType): number => {
     case "triangle":
     case "sawtooth":
       return 1 / Math.sqrt(3);
+    case "custom":
     default:
       return Math.SQRT1_2;
   }
@@ -141,6 +142,7 @@ const oscillatorSample = (waveform: OscillatorType, phase: number): number => {
     case "sawtooth":
       return 2 * (unit - Math.floor(unit + 0.5));
     case "sine":
+    case "custom":
     default:
       return Math.sin(phase);
   }

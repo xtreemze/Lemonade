@@ -8,16 +8,16 @@ The repository's gated readiness plan for a future GPT-6-family rollout is docum
 
 ## Core team
 
-| Agent | Default model | Ideal background | Primary ownership |
-| --- | --- | --- | --- |
-| Architecture & Integration Lead | Claude | Staff/principal engineer; TypeScript monorepos; event-driven architecture; deterministic systems; API and boundary design | Cross-package contracts, dependency graph, issue decomposition, integration order, architectural review |
-| Simulation & Economy Engineer | Codex | Deterministic simulation; game economy; numerical methods; fixed-point accounting; property-based testing | `packages/simulation`, authoritative outcomes, RNG streams, finance, schema-facing domain contracts |
-| Game Design & Balance Scientist | Claude | Systems/game design; behavioral economics; experiment design; Monte Carlo analysis; exploit analysis | Balance hypotheses, calibration targets, strategy diversity, progression, certification interpretation |
-| 3D World & Rendering Engineer | Codex | Three.js/WebGL; procedural generation; animation; resource lifecycle; LOD; GPU/browser performance | `packages/scene` rendering, cameras, weather presentation, procedural neighborhood geometry, visual identity |
-| Mobility & Agent Behavior Engineer | Codex | Crowd simulation; steering/pathfinding; traffic systems; collision avoidance; state machines | Pedestrians, buyers, pets, cycles, cars, crossings, right-of-way, enter/exit lifecycle |
-| UX, Mobile & Accessibility Engineer | Claude | Mobile-first interaction design; WCAG; semantic HTML; Web Components/Lit; touch/keyboard ergonomics | `apps/web`, `packages/ui`, full-viewport flow, responsive composition, accessible equivalents |
-| Verification & Performance Engineer | Codex | TDD; property testing; Playwright; profiling; deterministic replay; CI diagnostics | Regression tests, certification harness, browser/mobile contracts, performance evidence, baseline repair |
-| Release & Repository Steward | Claude | Release engineering; Git/GitHub; dependency sequencing; change management; incident triage | PR queue, branch freshness, overlap detection, merge order, issue truth, handoff quality |
+| Agent                               | Default model | Ideal background                                                                                                          | Primary ownership                                                                                            |
+| ----------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Architecture & Integration Lead     | Claude        | Staff/principal engineer; TypeScript monorepos; event-driven architecture; deterministic systems; API and boundary design | Cross-package contracts, dependency graph, issue decomposition, integration order, architectural review      |
+| Simulation & Economy Engineer       | Codex         | Deterministic simulation; game economy; numerical methods; fixed-point accounting; property-based testing                 | `packages/simulation`, authoritative outcomes, RNG streams, finance, schema-facing domain contracts          |
+| Game Design & Balance Scientist     | Claude        | Systems/game design; behavioral economics; experiment design; Monte Carlo analysis; exploit analysis                      | Balance hypotheses, calibration targets, strategy diversity, progression, certification interpretation       |
+| 3D World & Rendering Engineer       | Codex         | Three.js/WebGL; procedural generation; animation; resource lifecycle; LOD; GPU/browser performance                        | `packages/scene` rendering, cameras, weather presentation, procedural neighborhood geometry, visual identity |
+| Mobility & Agent Behavior Engineer  | Codex         | Crowd simulation; steering/pathfinding; traffic systems; collision avoidance; state machines                              | Pedestrians, buyers, pets, cycles, cars, crossings, right-of-way, enter/exit lifecycle                       |
+| UX, Mobile & Accessibility Engineer | Claude        | Mobile-first interaction design; WCAG; semantic HTML; Web Components/Lit; touch/keyboard ergonomics                       | `apps/web`, `packages/ui`, full-viewport flow, responsive composition, accessible equivalents                |
+| Verification & Performance Engineer | Codex         | TDD; property testing; Playwright; profiling; deterministic replay; CI diagnostics                                        | Regression tests, certification harness, browser/mobile contracts, performance evidence, baseline repair     |
+| Release & Repository Steward        | Claude        | Release engineering; Git/GitHub; dependency sequencing; change management; incident triage                                | PR queue, branch freshness, overlap detection, merge order, issue truth, handoff quality                     |
 
 ## Specialist bench
 

@@ -17,12 +17,10 @@ if (!(html.includes("xt-project-timeline") && html.includes("xt-project-graph"))
     "GitHub Pages root must expose the shared project timeline and relationship graph.",
   );
 }
-if (
-  !(
-    html.includes("data-project-history-fallback") &&
-    html.includes("data-project-relationship-fallback")
-  )
-) {
+if (!(
+  html.includes("data-project-history-fallback") &&
+  html.includes("data-project-relationship-fallback")
+)) {
   throw new Error(
     "Project-site enhancements must retain semantic history and relationship fallbacks.",
   );

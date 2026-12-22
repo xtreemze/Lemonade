@@ -191,6 +191,7 @@ Generate original motifs and effects from simple musical patterns with Web Audio
 The 2017 equation remains preserved as the named v3 legacy/compatibility ruleset and as regression evidence. The planned v4 audience model is an intentional balance evolution, not a claim of 2017 equivalence.
 
 v4 must preserve:
+
 - three daily controls;
 - 2017 production/sign costs;
 - historical operating-scale thresholds and slider caps;
@@ -198,6 +199,7 @@ v4 must preserve:
 - seeded deterministic replay.
 
 v4 may intentionally replace:
+
 - the super-linear sign-demand term;
 - inverse-price aggregate demand;
 - weather population multipliers;

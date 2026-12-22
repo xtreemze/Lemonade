@@ -68,6 +68,11 @@
   cursor: pointer;
 }
 
+.utility-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .run-tools-summary:hover,
   .utility-button:hover:not(:disabled) {
@@ -84,11 +89,6 @@
 
 .utility-button-danger {
   background: #f2c2a8;
-}
-
-.utility-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .reset-dialog {

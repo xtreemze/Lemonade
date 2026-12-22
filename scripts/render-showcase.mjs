@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+
 import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const artifactRoot = path.resolve("artifacts/e2e-media");

@@ -3,12 +3,12 @@
 The Apple II version of Lemonade Stand did not use anonymous jingles. Its weather-report
 routine encodes short pitch/duration excerpts associated with recognizable songs.
 
-| Weather | Tune | Verified phrase boundary |
-| --- | --- | --- |
-| Sunny | Rossini, **Ranz des Vaches / Call to the Dairy Cows** from *William Tell* | one complete cow-call motif |
-| Cloudy | **Raindrops Keep Fallin’ on My Head** — Burt Bacharach / Hal David | the complete title phrase |
-| Hot and dry | **Summertime** — George Gershwin / DuBose Heyward | the opening phrase through its first cadence |
-| Thunderstorm | **Singin’ in the Rain** — Nacio Herb Brown / Arthur Freed | the paired title clauses around the original encoded rest |
+| Weather      | Tune                                                                      | Verified phrase boundary                                  |
+| ------------ | ------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Sunny        | Rossini, **Ranz des Vaches / Call to the Dairy Cows** from _William Tell_ | one complete cow-call motif                               |
+| Cloudy       | **Raindrops Keep Fallin’ on My Head** — Burt Bacharach / Hal David        | the complete title phrase                                 |
+| Hot and dry  | **Summertime** — George Gershwin / DuBose Heyward                         | the opening phrase through its first cadence              |
+| Thunderstorm | **Singin’ in the Rain** — Nacio Herb Brown / Arthur Freed                 | the paired title clauses around the original encoded rest |
 
 The primary historical source is the released 1979 Applesoft BASIC program. Its weather DATA
 tables contain the exact pitch-period and duration values used by the original game. Those

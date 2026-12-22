@@ -9,26 +9,26 @@ renderer-neutral presentation contracts rather than inventing independent gamepl
 
 ## Available sounds
 
-| Cue | Sound | Category | Implementation | Trigger |
-| --- | --- | --- | --- | --- |
-| `forecast:sunny` | Sunny forecast motif | Forecast | Historical procedural | Sunny forecast |
-| `forecast:cloudy` | Cloudy forecast motif | Forecast | Historical procedural | Cloudy forecast |
-| `forecast:hot-and-dry` | Hot and dry forecast motif | Forecast | Historical procedural | Hot-and-dry forecast |
-| `forecast:thunderstorm` | Thunderstorm forecast motif | Forecast | Historical procedural | Thunderstorm forecast |
-| `day:submit` | Open stand | Gameplay | Procedural tonal | Planning submit |
-| `day:profit` | Profit result | Gameplay | Procedural tonal | Non-negative day result |
-| `day:loss` | Loss result | Gameplay | Procedural tonal | Negative day result |
-| `progression:unlock` | Progression unlock | Gameplay | Procedural tonal | Tier or operating-scale increase |
-| `purchase:ice-clink` | Ice and cup clink | Purchase | Procedural hybrid | Purchase preparation beat |
-| `purchase:pour` | Lemonade pour | Purchase | Procedural hybrid | Purchase preparation beat |
-| `purchase:serve` | Serve lemonade | Purchase | Procedural tonal | Purchase serve beat |
-| `purchase:payment` | Payment | Purchase | Procedural tonal | Purchase payment beat |
-| `purchase:drink` | Drink | Purchase | Procedural tonal | Purchase drinking beat |
-| `weather:rain` | Rain / precipitation | Weather | Procedural noise | Environment precipitation state |
-| `weather:wind-bed` | Continuous wind | Weather | Procedural noise | Environment wind intensity |
-| `storm:thunder` | Thunder | Weather | Procedural tonal | Thunder occurrence |
-| `storm:gust` | Wind gust | Weather | Procedural tonal | Gust occurrence |
-| `ambient:birdsong` | Birdsong | Ambient | Procedural tonal | Sunny ambient-life occurrence |
+| Cue                     | Sound                       | Category | Implementation        | Trigger                          |
+| ----------------------- | --------------------------- | -------- | --------------------- | -------------------------------- |
+| `forecast:sunny`        | Sunny forecast motif        | Forecast | Historical procedural | Sunny forecast                   |
+| `forecast:cloudy`       | Cloudy forecast motif       | Forecast | Historical procedural | Cloudy forecast                  |
+| `forecast:hot-and-dry`  | Hot and dry forecast motif  | Forecast | Historical procedural | Hot-and-dry forecast             |
+| `forecast:thunderstorm` | Thunderstorm forecast motif | Forecast | Historical procedural | Thunderstorm forecast            |
+| `day:submit`            | Open stand                  | Gameplay | Procedural tonal      | Planning submit                  |
+| `day:profit`            | Profit result               | Gameplay | Procedural tonal      | Non-negative day result          |
+| `day:loss`              | Loss result                 | Gameplay | Procedural tonal      | Negative day result              |
+| `progression:unlock`    | Progression unlock          | Gameplay | Procedural tonal      | Tier or operating-scale increase |
+| `purchase:ice-clink`    | Ice and cup clink           | Purchase | Procedural hybrid     | Purchase preparation beat        |
+| `purchase:pour`         | Lemonade pour               | Purchase | Procedural hybrid     | Purchase preparation beat        |
+| `purchase:serve`        | Serve lemonade              | Purchase | Procedural tonal      | Purchase serve beat              |
+| `purchase:payment`      | Payment                     | Purchase | Procedural tonal      | Purchase payment beat            |
+| `purchase:drink`        | Drink                       | Purchase | Procedural tonal      | Purchase drinking beat           |
+| `weather:rain`          | Rain / precipitation        | Weather  | Procedural noise      | Environment precipitation state  |
+| `weather:wind-bed`      | Continuous wind             | Weather  | Procedural noise      | Environment wind intensity       |
+| `storm:thunder`         | Thunder                     | Weather  | Procedural tonal      | Thunder occurrence               |
+| `storm:gust`            | Wind gust                   | Weather  | Procedural tonal      | Gust occurrence                  |
+| `ambient:birdsong`      | Birdsong                    | Ambient  | Procedural tonal      | Sunny ambient-life occurrence    |
 
 Total available: **18**.
 
@@ -54,20 +54,20 @@ threshold.
 
 ## Missing sounds
 
-| Proposed cue | Sound | Trigger source | Recommended synthesis |
-| --- | --- | --- | --- |
-| `ambient:hot-insects` | Hot-weather insects | Hot-and-dry environment presentation | Sparse hybrid procedural |
-| `neighborhood:resident-footsteps` | Resident footsteps | Resident departure/arrival occurrences | Surface-aware noise transients |
-| `neighborhood:vehicle-engine` | Vehicle engine/pass-by | Vehicle departure/arrival occurrences | Oscillator + filtered noise |
-| `neighborhood:bicycle-passby` | Bicycle pass-by | Bicycle pass-through occurrence | Mechanical hybrid procedural |
-| `neighborhood:pet-walk` | Pet movement | Pet-walk occurrence | Sparse paw/collar transients |
-| `neighborhood:mailbox` | Mail delivery | Mail-delivery occurrence | Flap/paper hybrid procedural |
-| `neighborhood:gardening` | Gardening | Gardening occurrence | Sparse clipping/rustle |
-| `neighborhood:sprinkler` | Sprinkler | Sprinkler occurrence | Rhythmic filtered noise |
-| `neighborhood:door` | House door | Resident/pet entry/exit | Creak/latch hybrid procedural |
-| `neighborhood:window-activity` | Household window activity | Window-activity occurrence | Quiet, distance-limited texture |
-| `customer:price-reject` | Price rejection | Authoritative customer outcome | Brief non-verbal tonal cue |
-| `customer:stockout` | Stockout reaction | Authoritative customer outcome | Brief non-verbal tonal cue |
+| Proposed cue                      | Sound                     | Trigger source                         | Recommended synthesis           |
+| --------------------------------- | ------------------------- | -------------------------------------- | ------------------------------- |
+| `ambient:hot-insects`             | Hot-weather insects       | Hot-and-dry environment presentation   | Sparse hybrid procedural        |
+| `neighborhood:resident-footsteps` | Resident footsteps        | Resident departure/arrival occurrences | Surface-aware noise transients  |
+| `neighborhood:vehicle-engine`     | Vehicle engine/pass-by    | Vehicle departure/arrival occurrences  | Oscillator + filtered noise     |
+| `neighborhood:bicycle-passby`     | Bicycle pass-by           | Bicycle pass-through occurrence        | Mechanical hybrid procedural    |
+| `neighborhood:pet-walk`           | Pet movement              | Pet-walk occurrence                    | Sparse paw/collar transients    |
+| `neighborhood:mailbox`            | Mail delivery             | Mail-delivery occurrence               | Flap/paper hybrid procedural    |
+| `neighborhood:gardening`          | Gardening                 | Gardening occurrence                   | Sparse clipping/rustle          |
+| `neighborhood:sprinkler`          | Sprinkler                 | Sprinkler occurrence                   | Rhythmic filtered noise         |
+| `neighborhood:door`               | House door                | Resident/pet entry/exit                | Creak/latch hybrid procedural   |
+| `neighborhood:window-activity`    | Household window activity | Window-activity occurrence             | Quiet, distance-limited texture |
+| `customer:price-reject`           | Price rejection           | Authoritative customer outcome         | Brief non-verbal tonal cue      |
+| `customer:stockout`               | Stockout reaction         | Authoritative customer outcome         | Brief non-verbal tonal cue      |
 
 Total missing: **12**.
 

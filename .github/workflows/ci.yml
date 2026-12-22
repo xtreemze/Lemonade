@@ -30,10 +30,10 @@ jobs:
       - name: Typecheck
         continue-on-error: true
         run: pnpm typecheck
-      - name: Lint and repository policy
+      - name: Vite+ lint, Stylelint and repository policy
         continue-on-error: true
         run: pnpm lint
-      - name: Format check
+      - name: Vite+ format check
         continue-on-error: true
         run: pnpm format:check
 
@@ -74,10 +74,10 @@ jobs:
       - name: Typecheck
         continue-on-error: true
         run: pnpm typecheck
-      - name: Lint and repository policy
+      - name: Vite+ lint, Stylelint and repository policy
         continue-on-error: true
         run: pnpm lint
-      - name: Format check
+      - name: Vite+ format check
         continue-on-error: true
         run: pnpm format:check
       - name: Unit and invariant tests

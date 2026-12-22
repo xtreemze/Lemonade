@@ -6,7 +6,6 @@ import {
   environmentLightningFlashAt,
   environmentPresentationFrameAt,
 } from "./environment-presentation.js";
-
 import {
   CLOUDY_TOWN_CLOUD_LAYOUT,
   THUNDERSTORM_TOWN_CLOUD_LAYOUT,

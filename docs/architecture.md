@@ -262,7 +262,7 @@ The workspace baseline as of September 2026 is:
 - Vite 8 as a thin web build/development layer;
 - Vitest 5;
 - Playwright;
-- Biome 2.5 for linting/formatting plus repository-specific policy gates;
+- Vite+ and Stylelint for linting/formatting plus repository-specific policy gates;
 - Three.js as the temporary reference renderer while Babylon.js is the production target under #163/#200;
 - Tauri/Rust only when native capability work begins.
 

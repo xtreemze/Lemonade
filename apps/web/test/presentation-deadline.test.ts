@@ -7,7 +7,7 @@ describe("presentation deadline", () => {
     vi.useFakeTimers();
     try {
       const deadline = createPresentationDeadline();
-      const completed = vi.fn();
+      const completed = vi.fn<() => void>();
 
       deadline.schedule(6000, completed);
       vi.advanceTimersByTime(2000);
@@ -31,7 +31,7 @@ describe("presentation deadline", () => {
     vi.useFakeTimers();
     try {
       const deadline = createPresentationDeadline();
-      const completed = vi.fn();
+      const completed = vi.fn<() => void>();
 
       deadline.schedule(100, completed);
       vi.advanceTimersByTime(100);
@@ -49,8 +49,8 @@ describe("presentation deadline", () => {
     vi.useFakeTimers();
     try {
       const deadline = createPresentationDeadline();
-      const first = vi.fn();
-      const second = vi.fn();
+      const first = vi.fn<() => void>();
+      const second = vi.fn<() => void>();
 
       deadline.schedule(1000, first);
       vi.advanceTimersByTime(250);
@@ -68,7 +68,7 @@ describe("presentation deadline", () => {
     vi.useFakeTimers();
     try {
       const deadline = createPresentationDeadline();
-      const completed = vi.fn();
+      const completed = vi.fn<() => void>();
 
       deadline.schedule(1000, completed);
       vi.advanceTimersByTime(400);

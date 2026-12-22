@@ -8,6 +8,7 @@
  */
 
 import type { ScenePhase, SceneWeather } from "@lemonade/scene";
+
 import { isSceneLauncherEnabled } from "./dev-scene-launcher-flag.js";
 
 export { isSceneLauncherEnabled };

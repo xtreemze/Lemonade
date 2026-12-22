@@ -54,22 +54,20 @@ test("shows a weekly report after each completed seven-day cycle", async ({ page
       const weeklyHeading = weekly?.querySelector(".weekly-report-heading");
       const action = document.querySelector("#review-history-button");
 
-      if (
-        !(
-          shell instanceof HTMLElement &&
-          report instanceof HTMLElement &&
-          reportContent instanceof HTMLElement &&
-          dailyResults instanceof HTMLElement &&
-          reportHeading instanceof HTMLElement &&
-          ledger instanceof HTMLElement &&
-          ledgerHeading instanceof HTMLElement &&
-          ledgerTable instanceof HTMLElement &&
-          weeklyResults instanceof HTMLElement &&
-          weekly instanceof HTMLElement &&
-          weeklyHeading instanceof HTMLElement &&
-          action instanceof HTMLElement
-        )
-      ) {
+      if (!(
+        shell instanceof HTMLElement &&
+        report instanceof HTMLElement &&
+        reportContent instanceof HTMLElement &&
+        dailyResults instanceof HTMLElement &&
+        reportHeading instanceof HTMLElement &&
+        ledger instanceof HTMLElement &&
+        ledgerHeading instanceof HTMLElement &&
+        ledgerTable instanceof HTMLElement &&
+        weeklyResults instanceof HTMLElement &&
+        weekly instanceof HTMLElement &&
+        weeklyHeading instanceof HTMLElement &&
+        action instanceof HTMLElement
+      )) {
         throw new TypeError("Expected complete responsive report structure.");
       }
 

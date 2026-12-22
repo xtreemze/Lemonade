@@ -142,7 +142,7 @@ const disposeDecorationTree = (root: Object3D): void => {
 };
 
 const clearDecorationChildren = (root: Object3D): void => {
-  for (const child of [...root.children]) {
+  for (const child of root.children.slice()) {
     root.remove(child);
     disposeDecorationTree(child);
   }

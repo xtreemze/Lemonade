@@ -77,7 +77,6 @@ Do not update expected behavior merely because a fixture changed. First determin
 
 The fixed seed corpus should remain stable unless there is a documented reason to change the sampling contract.
 
-
 ## 2017 compatibility probes
 
 Certification treats the 2017 implementation as the balance contract. It explicitly checks continuous inverse-price demand across dollar-scale prices, the exact `signs² / log1p(signs)` marketing term, weather effects `1× / 2× / 5× / 10×`, monotonic confidence contribution, historical stand thresholds, deterministic seeded replay, and accounting identities.

@@ -18,8 +18,8 @@ import {
 } from "../src/crowd-motion.js";
 import { walkingCycleAtDistance } from "../src/gait.js";
 import { PASSERBY_BASE_ACTIVE_COUNT, PASSERBY_FOREGROUND_TARGET } from "../src/scene-capacity.js";
-import type { PasserbyBeat } from "../src/storyboard.js";
 import { createStreetStoryboard } from "../src/storyboard-create.js";
+import type { PasserbyBeat } from "../src/storyboard.js";
 import {
   generateStreetNetwork,
   roadLaneZ,

@@ -2,7 +2,9 @@ import { spawnSync } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
+
 import manifest from "./manifest.json" with { type: "json" };
 
 type Feature = (typeof manifest.features)[number];
@@ -65,6 +67,7 @@ test.beforeEach(async ({ page }) => {
     // WebCodecs samples from its own callback after the scene has presented.
     // Keep that drawing buffer readable in the showcase browser only.
     const prototype = HTMLCanvasElement.prototype;
+    // oxlint-disable-next-line typescript/unbound-method -- The proxy forwards the original canvas receiver with Reflect.apply.
     prototype.getContext = new Proxy(prototype.getContext, {
       apply(target, canvas: HTMLCanvasElement, args: unknown[]) {
         const [kind, options] = args;
