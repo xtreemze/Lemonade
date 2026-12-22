@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./confirm": "./src/confirm.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -12,7 +13,9 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@lemonade/simulation": "workspace:*"
+    "@lemonade/simulation": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
   },
   "devDependencies": {
     "vite-plus": "catalog:"

@@ -40,13 +40,11 @@ export class LemonadeRunTools extends LitElement {
     super.connectedCallback();
     this.addEventListener("click", this.#onClick);
     this.addEventListener("change", this.#onChange);
-    this.addEventListener("keydown", this.#onKeyDown);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener("click", this.#onClick);
     this.removeEventListener("change", this.#onChange);
-    this.removeEventListener("keydown", this.#onKeyDown);
     super.disconnectedCallback();
   }
 
@@ -71,48 +69,38 @@ export class LemonadeRunTools extends LitElement {
         input.click();
         break;
       }
-      case "reset-run": {
-        if (!this.model.persistenceEnabled) {
-          return;
-        }
-        const dialog = this.querySelector("#reset-dialog");
-        if (!(dialog instanceof HTMLDialogElement)) {
-          throw new TypeError("Expected reset confirmation dialog.");
-        }
-        dialog.showModal();
-        const keepRun = dialog.querySelector<HTMLButtonElement>('button[value="cancel"]');
-        keepRun?.focus();
+      case "reset-run":
+        void this.#requestReset();
         break;
+    }
+  };
+
+  #resetPending = false;
+
+  async #requestReset(): Promise<void> {
+    if (this.#resetPending || !this.model.persistenceEnabled) {
+      return;
+    }
+    this.#resetPending = true;
+    try {
+      const { confirmAction } = await import("@lemonade/ui/confirm");
+      const dialog = this.querySelector("ui-alert-dialog");
+      if (!(dialog?.isConnected && this.model.persistenceEnabled)) {
+        return;
       }
-      case "confirm-reset":
+      if ((await confirmAction(dialog)) && this.isConnected && this.model.persistenceEnabled) {
         this.dispatchEvent(new Event("lemonade-run-reset", { bubbles: true, composed: true }));
-        break;
+      }
+    } catch {
+      const error = this.querySelector<HTMLElement>("#run-error");
+      if (error) {
+        error.hidden = false;
+        error.textContent = "Could not open reset confirmation. Please try again.";
+      }
+    } finally {
+      this.#resetPending = false;
     }
-  };
-
-  readonly #onKeyDown = (event: KeyboardEvent): void => {
-    if (event.key !== "Tab") {
-      return;
-    }
-    const dialog = this.querySelector("#reset-dialog");
-    if (!(dialog instanceof HTMLDialogElement && dialog.open)) {
-      return;
-    }
-    const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
-    const first = buttons[0];
-    const last = buttons.at(-1);
-    if (first === undefined || last === undefined) {
-      return;
-    }
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
+  }
 
   readonly #onChange = (event: Event): void => {
     const input = event.target;
@@ -168,24 +156,32 @@ export class LemonadeRunTools extends LitElement {
           </div>
         </section>
       </details>
-      <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-dialog-title">
-        <form class="reset-dialog-card" method="dialog">
-          <p class="eyebrow">Destructive action</p>
-          <h2 id="reset-dialog-title">Reset this run?</h2>
-          <p>The local run will be deleted. Export it first if you want a portable copy.</p>
-          <div class="reset-dialog-actions">
-            <button class="utility-button" type="submit" value="cancel">Keep run</button>
-            <button
-              id="confirm-reset"
-              class="utility-button utility-button-danger"
-              type="submit"
-              value="confirm"
-            >
-              Reset run
-            </button>
+      <ui-alert-dialog>
+        <ui-alert-dialog-content id="reset-dialog" class="reset-dialog" hidden>
+          <div class="reset-dialog-card">
+            <p class="eyebrow">Destructive action</p>
+            <ui-alert-dialog-title><h2>Reset this run?</h2></ui-alert-dialog-title>
+            <ui-alert-dialog-description>
+              The local run will be deleted. Export it first if you want a portable copy.
+            </ui-alert-dialog-description>
+            <div class="reset-dialog-actions">
+              <ui-alert-dialog-close>
+                <button class="utility-button" type="button">Keep run</button>
+              </ui-alert-dialog-close>
+              <ui-alert-dialog-close value="confirm">
+                <button
+                  id="confirm-reset"
+                  class="utility-button utility-button-danger"
+                  type="button"
+                  ?disabled=${!persistenceEnabled}
+                >
+                  Reset run
+                </button>
+              </ui-alert-dialog-close>
+            </div>
           </div>
-        </form>
-      </dialog>
+        </ui-alert-dialog-content>
+      </ui-alert-dialog>
     `;
   }
 }

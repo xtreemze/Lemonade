@@ -335,7 +335,7 @@ test("reset requires explicit in-page confirmation", async ({ page }) => {
 
   await page.locator(".run-tools-summary").click();
   await page.getByRole("button", { name: "Reset run" }).click();
-  const dialog = page.getByRole("dialog", { name: "Reset this run?" });
+  const dialog = page.getByRole("alertdialog", { name: "Reset this run?" });
   await expect(dialog).toBeVisible();
 
   await dialog.getByRole("button", { name: "Keep run" }).click();

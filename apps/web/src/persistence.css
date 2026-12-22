@@ -92,6 +92,11 @@
 }
 
 .reset-dialog {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  overflow: visible;
   width: min(32rem, calc(100% - 2rem));
   padding: 0;
   border: 0;
