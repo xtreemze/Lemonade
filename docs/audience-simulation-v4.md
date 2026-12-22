@@ -75,11 +75,11 @@ A neighborhood contains stable customer IDs. The active audience on a day is a d
 Initial certification targets:
 
 | Operating level | Pool target | Daily audience target |
-| --- | ---: | ---: |
-| L1 | 48 | 24 |
-| L2 | 144 | 72 |
-| L3 | 384 | 200 |
-| L4 | 900 | 480 |
+| --------------- | ----------: | --------------------: |
+| L1              |          48 |                    24 |
+| L2              |         144 |                    72 |
+| L3              |         384 |                   200 |
+| L4              |         900 |                   480 |
 
 These values are calibration targets, not compatibility constants. They must be evaluated against profitability, scene performance, stockout rates, and slider caps.
 
@@ -380,6 +380,7 @@ Preserve the recognizable 0–5 confidence system and its relationship to busine
 Change its market role:
 
 v3:
+
 ```text
 confidenceRoll × confidence
 -> added to aggregate demand
@@ -387,6 +388,7 @@ confidenceRoll × confidence
 ```
 
 v4:
+
 ```text
 confidence
 -> bounded trust / organic-awareness / receptivity effect
@@ -438,18 +440,9 @@ type CustomerOutcome = Readonly<{
   id: CustomerId;
   type: CustomerType;
   visualSeed: Seed;
-  awareness:
-    | { kind: "unaware" }
-    | { kind: "organic" }
-    | { kind: "advertising"; signIndex: number };
-  conversion:
-    | { kind: "not-evaluated" }
-    | { kind: "price-rejected" }
-    | { kind: "willing" };
-  fulfillment:
-    | { kind: "none" }
-    | { kind: "purchased"; saleIndex: number }
-    | { kind: "stockout" };
+  awareness: { kind: "unaware" } | { kind: "organic" } | { kind: "advertising"; signIndex: number };
+  conversion: { kind: "not-evaluated" } | { kind: "price-rejected" } | { kind: "willing" };
+  fulfillment: { kind: "none" } | { kind: "purchased"; saleIndex: number } | { kind: "stockout" };
 }>;
 ```
 
@@ -488,26 +481,32 @@ Three.js owns geometry and timing interpolation only.
 ### Visual mapping
 
 Unaware:
+
 - ordinary passerby;
 - no sign/stand attention.
 
 Ad-aware:
+
 - head/upper-torso glance at assigned sign;
 - optional brief pace change.
 
 Organic/regular awareness:
+
 - may approach directly without sign glance.
 
 Price rejected:
+
 - look/hesitation/continue walking.
 
 Purchased:
+
 - approach;
 - purchase;
 - inventory decrements at purchase completion;
 - drink/depart.
 
 Stockout:
+
 - arrive willing;
 - encounter empty stand;
 - visible disappointed/unsatisfied reaction;
@@ -518,11 +517,13 @@ Stockout:
 Core customer identity remains stable across days. Weather layers modify clothing/accessories and motion.
 
 Sunny:
+
 - short sleeves/shorts/skirts where profile permits;
 - seeded hats/sunglasses;
 - lighter, relaxed movement.
 
 Thunderstorm:
+
 - seeded umbrella, raincoat/hood, jacket, or newspaper-over-head variants;
 - faster/hunched movement;
 - shorter sign-glance dwell.

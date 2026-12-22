@@ -191,7 +191,6 @@ A PR should answer:
 
 Prefer explicit code and narrow platform boundaries over clever generalization. A future executor should be able to understand why the code exists from types, tests, names, and nearby documentation without reconstructing hidden context.
 
-
 ## Specialist agent orchestration
 
 For multi-agent development, read `docs/ai-agent-team.md` before assigning or implementing work. It defines specialist roles, default Codex/Claude routing, cross-model review, serialization zones, stack discipline, the green-baseline rule, and release stewardship.

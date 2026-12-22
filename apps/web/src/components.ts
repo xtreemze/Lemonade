@@ -122,15 +122,15 @@ export class LemonadeRunTools extends LitElement {
         <section class="run-tools-popover" aria-label="Run data">
           <div class="run-tools-copy">
             <p class="eyebrow">Run data</p>
-            <p id="run-status" class="run-status" role="status" aria-live="polite">${statusMessage}</p>
+            <p id="run-status" class="run-status" role="status" aria-live="polite">
+              ${statusMessage}
+            </p>
             <p id="run-error" class="inline-error" role="alert" ?hidden=${errorMessage === null}>
               ${errorMessage ?? ""}
             </p>
           </div>
           <div class="run-actions">
-            <button id="export-run" class="utility-button" type="button">
-              Export run
-            </button>
+            <button id="export-run" class="utility-button" type="button">Export run</button>
             <button
               id="import-run"
               class="utility-button"
@@ -139,12 +139,7 @@ export class LemonadeRunTools extends LitElement {
             >
               Import run
             </button>
-            <input
-              id="import-file"
-              type="file"
-              accept="application/json,.json"
-              hidden
-            />
+            <input id="import-file" type="file" accept="application/json,.json" hidden />
             <button
               id="reset-run"
               class="utility-button utility-button-danger"
@@ -589,7 +584,12 @@ export class LemonadeDayReport extends LitElement {
     const net = Number(entry.net);
 
     return html`
-      <section id="report-panel" class="report-panel" aria-live="polite" aria-labelledby="report-title">
+      <section
+        id="report-panel"
+        class="report-panel"
+        aria-live="polite"
+        aria-labelledby="report-title"
+      >
         <header class="panel-heading">
           <div>
             <p id="report-eyebrow" class="eyebrow">Day ${String(Number(entry.day))} report</p>
@@ -600,11 +600,11 @@ export class LemonadeDayReport extends LitElement {
               marketSummary === null || weeklyReport !== null
                 ? null
                 : html`<p id="report-funnel" class="report-funnel">
-                    Audience ${String(marketSummary.audience)} → ${String(marketSummary.aware)} aware
-                    (${String(marketSummary.advertisingAware)} ads +
-                    ${String(marketSummary.organicAware)} organic) → ${String(marketSummary.willing)}
-                    willing → ${String(marketSummary.purchased)} served ·
-                    ${String(marketSummary.priceRejected)} price rejects ·
+                    Audience ${String(marketSummary.audience)} → ${String(marketSummary.aware)}
+                    aware (${String(marketSummary.advertisingAware)} ads +
+                    ${String(marketSummary.organicAware)} organic) →
+                    ${String(marketSummary.willing)} willing → ${String(marketSummary.purchased)}
+                    served · ${String(marketSummary.priceRejected)} price rejects ·
                     ${String(marketSummary.stockout)} stockouts
                   </p>`
             }
@@ -616,101 +616,127 @@ export class LemonadeDayReport extends LitElement {
 
         <div class="report-content">
           <dl class="results-grid">
-          <div><dt>Sales</dt><dd id="report-sales">${formatMoney(Number(entry.revenue))}</dd></div>
-          <div><dt>Expenses</dt><dd id="report-expenses">${formatMoney(Number(entry.expenses))}</dd></div>
-          <div><dt>Ending cash</dt><dd id="report-cash">${formatMoney(Number(entry.endingCash))}</dd></div>
-          <div>
-            <dt>Ending debt</dt>
-            <dd id="report-debt">${formatMoney(Number(entry.endingLoanBalance))}</dd>
+            <div>
+              <dt>Sales</dt>
+              <dd id="report-sales">${formatMoney(Number(entry.revenue))}</dd>
+            </div>
+            <div>
+              <dt>Expenses</dt>
+              <dd id="report-expenses">${formatMoney(Number(entry.expenses))}</dd>
+            </div>
+            <div>
+              <dt>Ending cash</dt>
+              <dd id="report-cash">${formatMoney(Number(entry.endingCash))}</dd>
+            </div>
+            <div>
+              <dt>Ending debt</dt>
+              <dd id="report-debt">${formatMoney(Number(entry.endingLoanBalance))}</dd>
+            </div>
+          </dl>
+
+          <div class="ledger-breakdown">
+            <h3>Day ledger</h3>
+            <table>
+              <caption>
+                Credits, operating expenses and financing movements for this day
+              </caption>
+              <tbody id="report-ledger-lines">
+                ${entry.lines.map(
+                  (line) => html`
+                    <tr>
+                      <th scope="row">${line.label}</th>
+                      <td class=${line.direction === "credit" ? "ledger-credit" : "ledger-debit"}>
+                        ${line.direction === "credit" ? "+" : "−"}${formatMoney(Number(line.amount))}
+                      </td>
+                    </tr>
+                  `,
+                )}
+              </tbody>
+            </table>
           </div>
-        </dl>
 
-        <div class="ledger-breakdown">
-          <h3>Day ledger</h3>
-          <table>
-            <caption>Credits, operating expenses and financing movements for this day</caption>
-            <tbody id="report-ledger-lines">
-              ${entry.lines.map(
-                (line) => html`
-                  <tr>
-                    <th scope="row">${line.label}</th>
-                    <td class=${line.direction === "credit" ? "ledger-credit" : "ledger-debit"}>
-                      ${line.direction === "credit" ? "+" : "−"}${formatMoney(Number(line.amount))}
-                    </td>
-                  </tr>
-                `,
-              )}
-            </tbody>
-          </table>
-        </div>
+          ${
+            weeklyReport === null
+              ? null
+              : html`
+                  <section class="weekly-report" aria-labelledby="weekly-report-title">
+                    <header class="weekly-report-heading">
+                      <div>
+                        <p class="eyebrow">
+                          Weekly report · Days
+                          ${String(weeklyReport.startDay)}–${String(weeklyReport.endDay)}
+                        </p>
+                        <h3 id="weekly-report-title">
+                          Week ${String(weeklyReport.weekNumber)} results
+                        </h3>
+                      </div>
+                      <strong class=${weeklyReport.netCents >= 0 ? "weekly-profit" : "weekly-loss"}>
+                        ${weeklyReport.netCents >= 0 ? "+" : "−"}${formatMoney(Math.abs(weeklyReport.netCents))}
+                      </strong>
+                    </header>
 
-        ${
-          weeklyReport === null
-            ? null
-            : html`
-              <section
-                class="weekly-report"
-                aria-labelledby="weekly-report-title"
-              >
-                <header class="weekly-report-heading">
-                  <div>
-                    <p class="eyebrow">
-                      Weekly report · Days ${String(weeklyReport.startDay)}–${String(weeklyReport.endDay)}
-                    </p>
-                    <h3 id="weekly-report-title">Week ${String(weeklyReport.weekNumber)} results</h3>
-                  </div>
-                  <strong class=${weeklyReport.netCents >= 0 ? "weekly-profit" : "weekly-loss"}>
-                    ${weeklyReport.netCents >= 0 ? "+" : "−"}${formatMoney(Math.abs(weeklyReport.netCents))}
-                  </strong>
-                </header>
+                    <dl class="weekly-results-grid">
+                      <div>
+                        <dt>Revenue</dt>
+                        <dd>${formatMoney(weeklyReport.revenueCents)}</dd>
+                      </div>
+                      <div>
+                        <dt>Expenses</dt>
+                        <dd>${formatMoney(weeklyReport.expensesCents)}</dd>
+                      </div>
+                      <div>
+                        <dt>Sold</dt>
+                        <dd>${String(weeklyReport.sold)} / ${String(weeklyReport.prepared)}</dd>
+                      </div>
+                      <div>
+                        <dt>Sell-through</dt>
+                        <dd>${(weeklyReport.sellThroughBasisPoints / 100).toFixed(0)}%</dd>
+                      </div>
+                      <div>
+                        <dt>Average daily net</dt>
+                        <dd>
+                          ${weeklyReport.averageDailyNetCents >= 0 ? "+" : "−"}${formatMoney(
+                            Math.abs(weeklyReport.averageDailyNetCents),
+                          )}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Profitable days</dt>
+                        <dd>${String(weeklyReport.profitableDays)} / 7</dd>
+                      </div>
+                      <div>
+                        <dt>Closing cash</dt>
+                        <dd>${formatMoney(weeklyReport.endingCashCents)}</dd>
+                      </div>
+                      <div>
+                        <dt>Closing debt</dt>
+                        <dd>${formatMoney(weeklyReport.endingDebtCents)}</dd>
+                      </div>
+                    </dl>
 
-                <dl class="weekly-results-grid">
-                  <div><dt>Revenue</dt><dd>${formatMoney(weeklyReport.revenueCents)}</dd></div>
-                  <div><dt>Expenses</dt><dd>${formatMoney(weeklyReport.expensesCents)}</dd></div>
-                  <div><dt>Sold</dt><dd>${String(weeklyReport.sold)} / ${String(weeklyReport.prepared)}</dd></div>
-                  <div>
-                    <dt>Sell-through</dt>
-                    <dd>${(weeklyReport.sellThroughBasisPoints / 100).toFixed(0)}%</dd>
-                  </div>
-                  <div>
-                    <dt>Average daily net</dt>
-                    <dd>
-                      ${weeklyReport.averageDailyNetCents >= 0 ? "+" : "−"}${formatMoney(
-                        Math.abs(weeklyReport.averageDailyNetCents),
-                      )}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Profitable days</dt>
-                    <dd>${String(weeklyReport.profitableDays)} / 7</dd>
-                  </div>
-                  <div><dt>Closing cash</dt><dd>${formatMoney(weeklyReport.endingCashCents)}</dd></div>
-                  <div><dt>Closing debt</dt><dd>${formatMoney(weeklyReport.endingDebtCents)}</dd></div>
-                </dl>
-
-                <div class="weekly-highlights" aria-label="Week highlights">
-                  <p>
-                    <span>Best day</span>
-                    <strong>
-                      Day ${String(weeklyReport.bestDay.day)} ·
-                      ${weeklyReport.bestDay.netCents >= 0 ? "+" : "−"}${formatMoney(
-                        Math.abs(weeklyReport.bestDay.netCents),
-                      )}
-                    </strong>
-                  </p>
-                  <p>
-                    <span>Lowest day</span>
-                    <strong>
-                      Day ${String(weeklyReport.worstDay.day)} ·
-                      ${weeklyReport.worstDay.netCents >= 0 ? "+" : "−"}${formatMoney(
-                        Math.abs(weeklyReport.worstDay.netCents),
-                      )}
-                    </strong>
-                  </p>
-                </div>
-              </section>
-            `
-        }
+                    <div class="weekly-highlights" aria-label="Week highlights">
+                      <p>
+                        <span>Best day</span>
+                        <strong>
+                          Day ${String(weeklyReport.bestDay.day)} ·
+                          ${weeklyReport.bestDay.netCents >= 0 ? "+" : "−"}${formatMoney(
+                            Math.abs(weeklyReport.bestDay.netCents),
+                          )}
+                        </strong>
+                      </p>
+                      <p>
+                        <span>Lowest day</span>
+                        <strong>
+                          Day ${String(weeklyReport.worstDay.day)} ·
+                          ${weeklyReport.worstDay.netCents >= 0 ? "+" : "−"}${formatMoney(
+                            Math.abs(weeklyReport.worstDay.netCents),
+                          )}
+                        </strong>
+                      </p>
+                    </div>
+                  </section>
+                `
+          }
 
           <div class="report-notes">
             <p id="report-event" class="event-note">${eventLabel[entry.environment.event.kind]}</p>

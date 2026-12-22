@@ -67,28 +67,28 @@ The Release & Repository Steward owns the gate, with the Architecture & Integrat
 Lead approving the mapping and the Verification & Performance Engineer owning the
 evidence. Do not open the implementation PR until every required row is resolved.
 
-| Question | Required evidence | Stop condition |
-| --- | --- | --- |
-| Is GPT-6 publicly documented for the team's Codex surface? | Current official OpenAI model and Codex documentation, including the exact model ID | Stop if the identifier or surface support is inferred, private, preview-only without approval, or undocumented |
-| Which GPT-6 variant fits implementation and verification? | Official capability guidance plus repository task evals | Stop if a general model is being selected solely because its name is newer |
-| Can the current host select it without integration changes? | A successful isolated configuration smoke test | Split API, SDK, auth, or tool rewiring into a prerequisite PR |
-| Are reasoning and verbosity settings compatible? | Documented parameter support and an observed run | Preserve current settings initially; do not invent new settings |
-| Does it preserve tool and terminal behavior? | Representative tool-heavy tasks with command/result auditing | Stop on malformed calls, missing validation, unsafe scope expansion, or repeated loops |
-| Does independent review remain independent? | An explicit author/reviewer model-family mapping | Stop if one model family would author and solely approve material work |
-| Is rollout access stable enough for required work? | Account/workspace availability and a documented fallback | Stop if required CI or executor paths cannot consistently select the model |
+| Question                                                    | Required evidence                                                                   | Stop condition                                                                                                 |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Is GPT-6 publicly documented for the team's Codex surface?  | Current official OpenAI model and Codex documentation, including the exact model ID | Stop if the identifier or surface support is inferred, private, preview-only without approval, or undocumented |
+| Which GPT-6 variant fits implementation and verification?   | Official capability guidance plus repository task evals                             | Stop if a general model is being selected solely because its name is newer                                     |
+| Can the current host select it without integration changes? | A successful isolated configuration smoke test                                      | Split API, SDK, auth, or tool rewiring into a prerequisite PR                                                  |
+| Are reasoning and verbosity settings compatible?            | Documented parameter support and an observed run                                    | Preserve current settings initially; do not invent new settings                                                |
+| Does it preserve tool and terminal behavior?                | Representative tool-heavy tasks with command/result auditing                        | Stop on malformed calls, missing validation, unsafe scope expansion, or repeated loops                         |
+| Does independent review remain independent?                 | An explicit author/reviewer model-family mapping                                    | Stop if one model family would author and solely approve material work                                         |
+| Is rollout access stable enough for required work?          | Account/workspace availability and a documented fallback                            | Stop if required CI or executor paths cannot consistently select the model                                     |
 
 ### Provisional role mapping
 
 Use this only as a hypothesis for evaluation; replace placeholders with exact published
 model IDs after the target-selection gate.
 
-| Workload | Candidate | Initial posture |
-| --- | --- | --- |
-| Production implementation, tests, repository fixes, performance work | Published GPT-6 coding/Codex model, if OpenAI documents one for this surface | Primary candidate; compare with the current Codex baseline |
-| Architecture or cross-package synthesis | Published GPT-6 general reasoning model | Trial only; retain the current Claude default until it wins the role eval and review independence is preserved |
-| UX, game design, balance, and release planning | Published GPT-6 general reasoning model | Trial only; judge domain outcomes rather than generic benchmark claims |
-| Low-cost triage or repetitive maintenance | Published smaller GPT-6 variant, if any | Use only after cost/latency and correctness thresholds pass |
-| Cross-model review | A model family different from the authoring family | Mandatory for material changes; do not route both sides to GPT-6 by default |
+| Workload                                                             | Candidate                                                                    | Initial posture                                                                                                |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Production implementation, tests, repository fixes, performance work | Published GPT-6 coding/Codex model, if OpenAI documents one for this surface | Primary candidate; compare with the current Codex baseline                                                     |
+| Architecture or cross-package synthesis                              | Published GPT-6 general reasoning model                                      | Trial only; retain the current Claude default until it wins the role eval and review independence is preserved |
+| UX, game design, balance, and release planning                       | Published GPT-6 general reasoning model                                      | Trial only; judge domain outcomes rather than generic benchmark claims                                         |
+| Low-cost triage or repetitive maintenance                            | Published smaller GPT-6 variant, if any                                      | Use only after cost/latency and correctness thresholds pass                                                    |
+| Cross-model review                                                   | A model family different from the authoring family                           | Mandatory for material changes; do not route both sides to GPT-6 by default                                    |
 
 ## Phased migration
 

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { appendFile, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+
 import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const artifactRoot = path.resolve("artifacts/e2e-media");
@@ -165,7 +166,7 @@ const probeAnimatedWebp = (filePath) => {
   let durationMs = 0;
   const frameDurationsMs = [];
 
-  for (let offset = 12; offset + 8 <= data.length; ) {
+  for (let offset = 12; offset + 8 <= data.length;) {
     const chunkType = data.toString("ascii", offset, offset + 4);
     const chunkSize = data.readUInt32LE(offset + 4);
     const payload = offset + 8;

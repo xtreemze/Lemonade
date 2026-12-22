@@ -3,7 +3,6 @@ import "./scene.css";
 import "./history.css";
 import "./finance.css";
 import "./persistence.css";
-
 import { createFreshRunSnapshot, LemonadeApp } from "./app.js";
 import { isRendererStressFixtureEnabled, isSceneViewerEnabled } from "./dev-scene-viewer-flag.js";
 

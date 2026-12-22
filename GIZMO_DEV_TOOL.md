@@ -9,7 +9,7 @@ A powerful developer tool for manipulating and previewing 3D scene object positi
 Open the browser console (F12 or Cmd+Option+I) and run:
 
 ```javascript
-enableGizmo()
+enableGizmo();
 ```
 
 Then refresh the page. The gizmo UI will appear in the top-left corner with a magenta border.
@@ -17,7 +17,7 @@ Then refresh the page. The gizmo UI will appear in the top-left corner with a ma
 ### Disable the Gizmo
 
 ```javascript
-disableGizmo()
+disableGizmo();
 ```
 
 Then refresh the page.
@@ -28,10 +28,10 @@ If you prefer using localStorage directly:
 
 ```javascript
 // Enable
-localStorage.setItem('LEMONADE_DEV_GIZMO', '1')
+localStorage.setItem("LEMONADE_DEV_GIZMO", "1");
 
 // Disable
-localStorage.removeItem('LEMONADE_DEV_GIZMO')
+localStorage.removeItem("LEMONADE_DEV_GIZMO");
 ```
 
 ## Usage
@@ -47,11 +47,11 @@ localStorage.removeItem('LEMONADE_DEV_GIZMO')
 
 Three transform modes are available (keyboard shortcuts):
 
-| Mode | Key | Description |
-|------|-----|-------------|
-| **Move (Translate)** | `G` | Drag objects to new positions |
-| **Rotate** | `R` | Rotate objects around their center |
-| **Scale** | `S` | Resize objects uniformly |
+| Mode                 | Key | Description                        |
+| -------------------- | --- | ---------------------------------- |
+| **Move (Translate)** | `G` | Drag objects to new positions      |
+| **Rotate**           | `R` | Rotate objects around their center |
+| **Scale**            | `S` | Resize objects uniformly           |
 
 ### Controls
 
@@ -82,6 +82,7 @@ The gizmo panel (top-left corner) provides these controls:
 ### Info Panel
 
 Shows real-time information about the selected object:
+
 - Object name
 - Current position (X, Y, Z)
 - Current rotation (X, Y, Z) in radians
@@ -93,8 +94,9 @@ Shows real-time information about the selected object:
 ### Step-by-Step Example
 
 1. **Launch the gizmo**
+
    ```javascript
-   enableGizmo()
+   enableGizmo();
    // Refresh the page
    ```
 
@@ -174,9 +176,9 @@ object.scale.set(1, 1.2, 1);
 ```typescript
 // In packages/scene/src/index.ts or related files
 const stand = createStand();
-stand.root.position.set(0, 1.5, -2);  // Updated position
-stand.root.rotation.set(0, 0, 0);      // Updated rotation
-stand.root.scale.set(1, 1, 1);         // Updated scale
+stand.root.position.set(0, 1.5, -2); // Updated position
+stand.root.rotation.set(0, 0, 0); // Updated rotation
+stand.root.scale.set(1, 1, 1); // Updated scale
 scene.add(stand.root);
 ```
 
@@ -186,38 +188,43 @@ After enabling the gizmo, these commands are available globally:
 
 ```javascript
 // Enable gizmo (persistent across refreshes)
-enableGizmo()
+enableGizmo();
 
 // Disable gizmo
-disableGizmo()
+disableGizmo();
 
 // Print this help guide
-gizmoHelp()
+gizmoHelp();
 ```
 
 ## Tips & Tricks
 
 ### Camera Control
+
 - The gizmo uses simplified camera calculations for 2D-style dragging
 - Objects move in the XY plane while maintaining their Z position
 - Adjust camera position in scene code for better viewing angles
 
 ### Multiple Objects
+
 - Save multiple transforms in one session
 - Each transform is tracked by the object's UUID
 - Export all at once with one button click
 
 ### Real-time Preview
+
 - See changes immediately without leaving the dev tool
 - The entire scene updates as you drag
 - Perfect for tweaking placement without code recompile
 
 ### Workflow Efficiency
+
 - Use keyboard shortcuts (G, R, S) to quickly switch modes
 - ESC key is your escape hatch for deselection
 - Hover detection shows which objects are selectable
 
 ### Collaboration
+
 - Export JSON and share with team members
 - Include the exported code in PR descriptions
 - Easy to review and verify positioning changes
@@ -233,34 +240,38 @@ gizmoHelp()
 ## Troubleshooting
 
 ### "No object selected" message
+
 - Make sure you're clicking directly on visible scene objects
 - Some objects might not be selectable (helpers, lights, etc.)
 - Try clicking on character models or the stand
 
 ### Changes not saving
+
 - Make sure to click **💾 Save Transform** button after moving
 - Check browser console for errors (F12)
 
 ### Export not working
+
 - Clear browser cache and refresh
 - Try the **📋 Copy JSON** button instead of download
 - Check browser console for any error messages
 
 ### Objects not moving
+
 - Ensure **Move (G)** mode is active (button should be magenta)
 - Make sure object is selected (magenta bounding box visible)
 - Try pressing `G` key to explicitly enter move mode
 
 ## Keyboard Reference
 
-| Key | Action |
-|-----|--------|
-| `G` | Switch to Move (Translate) mode |
-| `R` | Switch to Rotate mode |
-| `S` | Switch to Scale mode |
-| `ESC` | Deselect current object |
+| Key               | Action                           |
+| ----------------- | -------------------------------- |
+| `G`               | Switch to Move (Translate) mode  |
+| `R`               | Switch to Rotate mode            |
+| `S`               | Switch to Scale mode             |
+| `ESC`             | Deselect current object          |
 | `Left Mouse Drag` | Transform object in current mode |
-| `Mouse Click` | Select object |
+| `Mouse Click`     | Select object                    |
 
 ## Scene Structure Notes
 
@@ -283,7 +294,7 @@ gizmo = createGizmoController({
   camera,
   scene,
   container: canvas.parentElement || document.body,
-  selectableObjects: [stand.root, ...signs.map(s => s.root)], // Only select specific objects
+  selectableObjects: [stand.root, ...signs.map((s) => s.root)], // Only select specific objects
 });
 ```
 

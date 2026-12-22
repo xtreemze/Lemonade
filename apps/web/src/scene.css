@@ -23,7 +23,7 @@
 }
 
 .scene-fallback strong {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(1.6rem, 5vw, 3.2rem);
 }
 
@@ -48,7 +48,7 @@
 }
 
 .scene-overlay strong {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(0.9rem, 4.4vw, 1.35rem);
   text-transform: uppercase;
 }

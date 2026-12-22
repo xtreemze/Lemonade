@@ -24,7 +24,7 @@ A revision is release-certified only when all of the following pass for the same
 
 1. `pnpm check`
    - strict TypeScript;
-   - Biome `check` with the full stable rule set enabled, project/type/test/Playwright domains active, formatting and import organization enforced, warnings/errors fatal, and explicitly scoped advisory rules retained as information;
+   - Vite+ formatting and import sorting, type-aware Oxlint, and Stylelint for CSS and HTML styles, with warnings treated as failures;
    - repository-specific anti-pattern and mobile-contract policy gates;
    - unit/invariant tests;
    - production workspace build.

@@ -4,21 +4,21 @@ This review rechecks the Lemonade web stack after the MVP, with two goals: use c
 
 ## Decision summary
 
-| Area | Decision | Rationale |
-| --- | --- | --- |
-| Browser UI | Keep semantic HTML/CSS/DOM as the application baseline | The product still has a deliberately small interaction surface and benefits from native form semantics, low runtime overhead, and direct accessibility behavior. |
-| UI framework | Use Lit 3.3.x selectively for interactive presentation components; do not migrate the whole application | The main pressure is imperative rendering/lifecycle boilerplate, not routing, SSR, server state, or a large component ecosystem. Lit addresses that pressure while staying on Web Components and requiring no Vite-specific compiler plugin. |
-| Component library | Keep no external library by default; use Web Awesome 3.x only for genuinely complex widgets | The current controls are buttons, ranges, file input, tables, and report surfaces that native HTML already expresses well. |
-| Build | Vite 8.3.x | Current stable Vite 8 line; Rolldown-based production build remains a good fit for a static GitHub Pages application. |
-| Runtime | Node 24 LTS | Prefer the active LTS line over Node 26 Current for CI and contributor reproducibility. |
-| Package manager | pnpm 12.5.x | Current stable pnpm 12 line. |
-| Language | TypeScript 6.0.x for now | TypeScript 7 is stable, but stable typescript-eslint currently documents support below TypeScript 6.1. Keep supported typed linting rather than forcing an unsupported pairing. |
-| Lint/format | Biome 2.5.x + repository policy gates | Biome is the workspace lint/format baseline; focused repository checks enforce simulation and responsive/mobile invariants that are more naturally expressed as project policy. |
-| Unit/invariant tests | Vitest 5.0.x | Current stable major and aligned with Vite. |
-| Browser acceptance | Playwright 1.63.x | Already current stable and directly certifies the production Pages artifact. |
-| 3D | Three.js 0.186.x reference runtime -> Babylon.js target | #163 makes Babylon.js the production target. Keep Three.js only as temporary parity/reference infrastructure until #200 certifies cutover and removes it. |
-| Styling | Native CSS, mobile-first | No Tailwind, CSS-in-JS, PostCSS, or Stylelint dependency is justified at the current scale; project-specific policy checks are small enough to keep native. |
-| Charts | Native SVG + semantic tables | Current chart needs remain simple and deterministic. |
+| Area                 | Decision                                                                                                | Rationale                                                                                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browser UI           | Keep semantic HTML/CSS/DOM as the application baseline                                                  | The product still has a deliberately small interaction surface and benefits from native form semantics, low runtime overhead, and direct accessibility behavior.                                                                             |
+| UI framework         | Use Lit 3.3.x selectively for interactive presentation components; do not migrate the whole application | The main pressure is imperative rendering/lifecycle boilerplate, not routing, SSR, server state, or a large component ecosystem. Lit addresses that pressure while staying on Web Components and requiring no Vite-specific compiler plugin. |
+| Component library    | Keep no external library by default; use Web Awesome 3.x only for genuinely complex widgets             | The current controls are buttons, ranges, file input, tables, and report surfaces that native HTML already expresses well.                                                                                                                   |
+| Build                | Vite 8.3.x                                                                                              | Current stable Vite 8 line; Rolldown-based production build remains a good fit for a static GitHub Pages application.                                                                                                                        |
+| Runtime              | Node 24 LTS                                                                                             | Prefer the active LTS line over Node 26 Current for CI and contributor reproducibility.                                                                                                                                                      |
+| Package manager      | pnpm 12.5.x                                                                                             | Current stable pnpm 12 line.                                                                                                                                                                                                                 |
+| Language             | TypeScript 6.0.x for now                                                                                | TypeScript 7 is stable, but stable typescript-eslint currently documents support below TypeScript 6.1. Keep supported typed linting rather than forcing an unsupported pairing.                                                              |
+| Lint/format          | Vite+ and Stylelint + repository policy gates                                                           | Vite+ formats the workspace and lints code. Stylelint checks CSS; focused repository checks enforce simulation and responsive/mobile invariants that are more naturally expressed as project policy.                                         |
+| Unit/invariant tests | Vitest 5.0.x                                                                                            | Current stable major and aligned with Vite.                                                                                                                                                                                                  |
+| Browser acceptance   | Playwright 1.63.x                                                                                       | Already current stable and directly certifies the production Pages artifact.                                                                                                                                                                 |
+| 3D                   | Three.js 0.186.x reference runtime -> Babylon.js target                                                 | #163 makes Babylon.js the production target. Keep Three.js only as temporary parity/reference infrastructure until #200 certifies cutover and removes it.                                                                                    |
+| Styling              | Native CSS, mobile-first                                                                                | No Tailwind, CSS-in-JS, PostCSS, or Stylelint dependency is justified at the current scale; project-specific policy checks are small enough to keep native.                                                                                  |
+| Charts               | Native SVG + semantic tables                                                                            | Current chart needs remain simple and deterministic.                                                                                                                                                                                         |
 
 ## Framework decision
 
@@ -42,7 +42,7 @@ Framework-bound kits such as React/shadcn, Svelte-only kits, Vue-only kits, and 
 
 The lint contract intentionally combines the strictest practical type-aware TypeScript baseline with project-specific repository rules rather than adding another general-purpose dependency.
 
-Biome is the baseline linter/formatter. Deterministic-domain and repository-specific architectural constraints that are not adequately represented by generic lint rules remain explicit project policy gates: browser/device globals, network I/O, ambient timers/clocks, `Math.random()`, rendering/UI imports, Node APIs, and platform runtimes are rejected from authoritative simulation code.
+Vite+ runs Oxfmt and type-aware Oxlint. Stylelint checks external and embedded CSS. Deterministic-domain and repository-specific architectural constraints that are not adequately represented by generic lint rules remain explicit project policy gates: browser/device globals, network I/O, ambient timers/clocks, `Math.random()`, rendering/UI imports, Node APIs, and platform runtimes are rejected from authoritative simulation code.
 
 A dependency-free repository policy check scans authored CSS under `apps/` and `packages/`. It rejects:
 
@@ -59,7 +59,7 @@ The existing narrow-viewport Playwright certification remains the runtime backst
 
 ## TypeScript baseline
 
-TypeScript 6 remains the current workspace baseline. A TypeScript major upgrade should be evaluated against compiler behavior, Biome support, declaration/build output, repository policy checks, and CI/browser certification. Do not retain or reintroduce an ESLint/typescript-eslint dependency solely to justify a TypeScript version decision.
+TypeScript 6 remains the current workspace baseline. A TypeScript major upgrade should be evaluated against compiler behavior, Vite+ and Stylelint support, declaration/build output, repository policy checks, and CI/browser certification. Do not retain or reintroduce an ESLint/typescript-eslint dependency solely to justify a TypeScript version decision.
 
 ## Upgrade policy
 
@@ -71,14 +71,13 @@ TypeScript 6 remains the current workspace baseline. A TypeScript major upgrade 
 
 Revisit this decision after a substantial UI expansion or when a native/platform limitation becomes concrete; do not migrate frameworks on cadence alone.
 
-
 ## CI feedback tiers for AI and draft work
 
 Pull-request CI uses two explicit tiers so iteration can be fast without weakening release evidence.
 
 ### Draft preflight
 
-A pull request that is still a draft runs only the `preflight` job on open, synchronize, reopen, or conversion back to draft. Preflight installs the frozen dependency graph, runs the complete TypeScript typecheck, and runs Biome plus the repository policy/mobile static lint gates. It deliberately does not install Playwright browsers, run unit/build certification, run the deterministic balance certification, or build the GitHub Pages artifact.
+A pull request that is still a draft runs only the `preflight` job on open, synchronize, reopen, or conversion back to draft. Preflight installs the frozen dependency graph, runs the complete TypeScript typecheck, and runs Vite+ and Stylelint plus the repository policy/mobile static lint gates. It deliberately does not install Playwright browsers, run unit/build certification, run the deterministic balance certification, or build the GitHub Pages artifact.
 
 This tier is feedback only. A draft cannot use preflight as merge evidence.
 

@@ -4,6 +4,11 @@ import { describe, expect, it } from "vite-plus/test";
 import { characterProfileFor } from "../src/characters.js";
 import { SELLER_Z } from "../src/stand-anchors.js";
 import {
+  createAuthoritativeStreetStoryboard,
+  createStreetStoryboard,
+  formatPriceLabel,
+} from "../src/storyboard-create.js";
+import {
   buyerPhaseAt,
   buyerSlotForSale,
   completedSalesAt,
@@ -15,11 +20,6 @@ import {
   sceneShotAt,
   sceneViewportClass,
 } from "../src/storyboard.js";
-import {
-  createAuthoritativeStreetStoryboard,
-  createStreetStoryboard,
-  formatPriceLabel,
-} from "../src/storyboard-create.js";
 import { STREET_LAYOUT } from "../src/street-layout.js";
 
 const projectedScreenY = (

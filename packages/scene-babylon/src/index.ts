@@ -6,7 +6,6 @@ import { Color3, Color4 } from "@babylonjs/core/Maths/math.color";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import { Scene } from "@babylonjs/core/scene";
-
 import { generateNeighborhoodTopology } from "@lemonade/scene/neighborhood-topology";
 import type {
   LemonsvilleSceneControllerContract,

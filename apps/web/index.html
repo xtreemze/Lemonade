@@ -1,410 +1,1299 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4c542" />
-  <meta name="description" content="Play Lemonade and learn the daily loop: read the forecast and market sentiment, choose glasses, signs, and price, then review the result." />
-  <title>Lemonade — Player Guide</title>
-  <link rel="icon" href="%BASE_URL%lemonade-simulate.svg" type="image/svg+xml" />
-  <style id="landing-style">
-    :root { color-scheme:light; font-family:"Avenir Next","Segoe UI",system-ui,sans-serif; color:#211d14; background:#f3e8c8; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:radial-gradient(circle at 10% 0%,#fff9e7 0 18rem,transparent 36rem),linear-gradient(#f2df97,#f7f0d7 42%,#cbd9a4); }
-    a { color:inherit; }
-    a:focus-visible, button:focus-visible { outline:3px solid #1d6d5d; outline-offset:4px; }
-    img { max-width:100%; display:block; }
-    .skip { position:absolute; left:1rem; top:-5rem; z-index:10; padding:.75rem 1rem; background:#211d14; color:#fff9e4; }
-    .skip:focus { top:1rem; }
-    .wrap { width:min(1180px,calc(100% - 32px)); margin-inline:auto; }
-    header { position:sticky; top:0; z-index:5; padding:1rem 0; border-bottom:2px solid #211d14; background:rgb(255 249 228 / 88%); backdrop-filter:blur(12px); }
-    nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1rem; }
-    h1,h2,h3,p,ol,ul { margin-top:0; }
-    nav ul { order:3; display:flex; width:100%; min-width:0; flex-wrap:wrap; gap:.55rem .9rem; margin:0; padding:0; list-style:none; font-weight:800; }
-    .brand { font-family:ui-monospace,Menlo,monospace; font-weight:950; letter-spacing:-.06em; text-transform:uppercase; text-decoration:none; }
-    .play { padding:.7rem 1rem; border:2px solid #211d14; background:#236f5e; color:#fff9e4; box-shadow:4px 4px 0 #211d14; text-decoration:none; font-weight:900; white-space:nowrap; }
-    main { overflow:hidden; }
-    section { padding:clamp(3.5rem,7vw,6.5rem) 0; }
-    .hero { padding-top:clamp(3.5rem,8vw,7rem); display:grid; gap:2rem; }
-    .eyebrow { margin:0 0 .65rem; color:#3f5944; font-size:.76rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
-    h1 { max-width:10ch; margin-bottom:1rem; font-family:ui-monospace,Menlo,monospace; font-size:clamp(3rem,10vw,7.2rem); line-height:.85; letter-spacing:-.09em; text-transform:uppercase; }
-    h2 { max-width:14ch; font-size:clamp(2rem,5vw,4.5rem); line-height:.92; letter-spacing:-.055em; }
-    h3 { font-size:1.2rem; }
-    .lead { max-width:62ch; font-size:clamp(1.05rem,2vw,1.35rem); line-height:1.55; }
-    .cta { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.5rem; }
-    .cta a { padding:.82rem 1rem; border:2px solid #211d14; background:#fff9e4; box-shadow:4px 4px 0 #211d14; font-weight:900; text-decoration:none; }
-    .cta a:first-child { background:#236f5e; color:#fff9e4; }
-    .hero-media { margin:0; border:2px solid #211d14; box-shadow:8px 8px 0 #211d14; background:#8ec7d3; }
-    .hero-game { width:100%; height:min(72svh,720px); min-height:520px; border:0; display:block; background:#211d14; }
-    .caption { padding:.8rem 1rem; border-top:2px solid #211d14; background:#fff9e4; font-size:.9rem; line-height:1.45; }
-    .section-head { display:grid; gap:1rem; margin-bottom:2rem; }
-    .section-head p { max-width:68ch; line-height:1.6; }
-    .grid { display:grid; gap:1rem; }
-    .card { padding:1.25rem; border:2px solid #211d14; background:#fff9e4; box-shadow:5px 5px 0 #211d14; }
-    .card p,.card li { line-height:1.55; }
-    .manual-step { display:grid; grid-template-columns:auto 1fr; gap:.8rem 1rem; align-items:start; }
-    .step-number { display:grid; place-items:center; width:2.4rem; height:2.4rem; border:2px solid #211d14; background:#f4c542; font:950 1rem ui-monospace,Menlo,monospace; }
-    .control-card strong { display:block; margin:.25rem 0 .55rem; font-family:ui-monospace,Menlo,monospace; font-size:clamp(1.4rem,3vw,2.3rem); line-height:1; }
-    .signal { display:grid; grid-template-columns:minmax(7rem,auto) 1fr; gap:.8rem 1rem; align-items:start; padding:1rem 0; border-top:1px solid #a99d7d; }
-    .signal b { font-weight:900; }
-    .tip { padding:1rem 1.1rem; border:2px dashed #6f5a3f; background:#f8eecb; line-height:1.55; }
-    .report-list { display:grid; gap:.5rem; padding:0; list-style:none; }
-    .report-list li { display:grid; grid-template-columns:minmax(8rem,auto) 1fr; gap:1rem; padding:.65rem 0; border-top:1px solid #d2c39d; }
-    .history { display:grid; gap:0; border-left:4px solid #211d14; margin-left:.6rem; }
-    .event { position:relative; padding:0 0 2rem 2rem; }
-    .event::before { content:""; position:absolute; left:-.62rem; top:.25rem; width:1rem; height:1rem; border:3px solid #211d14; border-radius:50%; background:#f4c542; }
-    .year { font-family:ui-monospace,Menlo,monospace; font-size:1.5rem; font-weight:950; }
-    xt-project-timeline,
-    xt-project-graph {
-      display:block;
-      margin-block:1.5rem;
-      --xt-project-font:"Avenir Next","Segoe UI",system-ui,sans-serif;
-      --xt-project-ink:#211d14;
-      --xt-project-muted:#655f50;
-      --xt-project-paper:#fff9e4;
-      --xt-project-panel:#f6df8f;
-      --xt-project-line:#211d14;
-      --xt-project-accent:#236f5e;
-      --xt-project-focus:#1d6d5d;
-      --xt-project-radius:0px;
-      --xt-project-shadow:5px 5px 0 #211d14;
-      --xt-project-graph-height:21rem;
-    }
-    .relationship-fallback { display:grid; gap:.65rem; padding:1rem; border:2px solid #211d14; background:#fff9e4; box-shadow:5px 5px 0 #211d14; }
-    .relationship-fallback p { margin:0; line-height:1.45; }
-    @view-transition { navigation:auto; }
-    .brand { view-transition-name:lemonade-brand; }
-    ::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:ease-out;}
-    .lab { border:2px solid #211d14; background:#211d14; box-shadow:8px 8px 0 #6a543b; }
-    .lab img { width:100%; background:#cbb68f; }
-
-    .equation { overflow:auto; margin:1rem 0; padding:1rem; border:2px solid #211d14; background:#eef1d6; box-shadow:4px 4px 0 #211d14; font:800 .86rem/1.55 ui-monospace,Menlo,monospace; }
-    .compare-table { width:100%; border-collapse:collapse; background:#fff9e4; border:2px solid #211d14; }
-    .compare-table th,.compare-table td { padding:.85rem; border-top:1px solid #a99d7d; text-align:left; vertical-align:top; line-height:1.45; }
-    .compare-table thead th { border-top:0; background:#f4c542; font-weight:950; }
-    .compare-table th:first-child { width:24%; }
-
-    .sources { font-size:.94rem; line-height:1.6; }
-    .sources li { margin-bottom:.7rem; }
-    footer { padding:2.5rem 0 4rem; border-top:2px solid #211d14; background:#211d14; color:#fff9e4; }
-    @media (width >= 46rem) {
-      nav { flex-wrap:nowrap; gap:1rem; }
-      nav ul { order:0; width:auto; gap:.9rem; }
-      .hero { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; }
-      .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .section-head { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:end; }
-    }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } ::view-transition-old(root),::view-transition-new(root){animation-duration:1ms;} }
-
-  </style>
-</head>
-<body>
-  <div id="landing">
-  <a class="skip" href="#content">Skip to game manual</a>
-  <header>
-    <nav class="wrap" aria-label="Game manual">
-      <a class="brand" href="/Lemonade/">Lemonade</a>
-      <ul>
-        <li><a href="#how-to-play">How to play</a></li>
-        <li><a href="#controls">Your choices</a></li>
-        <li><a href="#conditions">Weather & sentiment</a></li>
-        <li><a href="#report">Day report</a></li>
-        <li><a href="#strategy">Tips</a></li>
-        <li><a href="#behind-the-game">Behind the game</a></li>
-        <li><a href="#history">History</a></li>
-      </ul>
-      <a class="play" href="/Lemonade/?play=1">Play full screen</a>
-    </nav>
-  </header>
-  <main id="content">
-    <section class="hero wrap">
-      <div>
-        <p class="eyebrow">Player guide</p>
-        <h1>Run your lemonade stand.</h1>
-        <p class="lead">Each day starts with conditions to read and three decisions to make: how many glasses to prepare, how much to advertise, and what price to charge. Commit the day, see what happened, and use the report to plan the next one.</p>
-        <div class="cta">
-          <a href="/Lemonade/?play=1">Start playing</a>
-          <a href="#how-to-play">Read the quick guide</a>
-        </div>
-      </div>
-      <figure class="hero-media">
-        <iframe
-          class="hero-game"
-          src="/Lemonade/?play=1"
-          title="Playable Lemonade simulation"
-          loading="eager"
-          allow="autoplay; fullscreen"
-          allowfullscreen
-        ></iframe>
-        <figcaption class="caption"><strong>Play here or open the game full screen.</strong> The guide below explains the same daily loop shown in the embedded game.</figcaption>
-      </figure>
-    </section>
-
-    <section id="how-to-play">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Quick start</p><h2>One day takes six steps</h2></div>
-          <p>Read the conditions, make three choices, sell for the day, and use the report as feedback.</p>
-        </div>
-        <div class="grid two">
-          <article class="card manual-step"><span class="step-number">1</span><div><h3>Check the forecast</h3><p>Look at the day’s weather and market sentiment before spending money. Conditions can make the same plan perform very differently.</p></div></article>
-          <article class="card manual-step"><span class="step-number">2</span><div><h3>Choose glasses</h3><p>Decide how many cups to prepare. You pay to make them before you know exactly how many people will buy.</p></div></article>
-          <article class="card manual-step"><span class="step-number">3</span><div><h3>Choose signs</h3><p>Advertising can bring in more demand, but every sign costs money. Spend only what the day can reasonably earn back.</p></div></article>
-          <article class="card manual-step"><span class="step-number">4</span><div><h3>Set the price</h3><p>Higher prices earn more per sale but reduce demand. Lower prices attract more buyers but leave less revenue per cup.</p></div></article>
-          <article class="card manual-step"><span class="step-number">5</span><div><h3>Sell for the day</h3><p>Commit your choices and watch Lemonsville react. Your decisions are locked while the day resolves.</p></div></article>
-          <article class="card manual-step"><span class="step-number">6</span><div><h3>Read the report</h3><p>Compare prepared versus sold, revenue versus costs, and the ending balance. Then change tomorrow’s plan based on what actually happened.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="controls">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Your three choices</p><h2>Everything you control</h2></div>
-          <p>The daily operating surface stays deliberately small. Weather and market sentiment are conditions to interpret, not extra controls.</p>
-        </div>
-        <div class="grid three">
-          <article class="card control-card"><h3>Glasses</h3><strong>How much to make</strong><p>Prepared glasses set your maximum possible sales for the day. If demand is higher than your inventory, you sell out. If demand is lower, the unused production cost is already spent.</p></article>
-          <article class="card control-card"><h3>Signs</h3><strong>How hard to advertise</strong><p>Advertising can increase demand, but it costs cash before the day resolves. Spend only what the rest of the plan can support.</p></article>
-          <article class="card control-card"><h3>Price</h3><strong>What each cup costs</strong><p>Price directly trades volume for margin. Raising it reduces potential demand; lowering it can attract more buyers. The best price depends on weather, market sentiment, inventory, and your available cash.</p></article>
-        </div>
-        <p class="tip" style="margin-top:1rem"><strong>Cash matters:</strong> production and advertising are paid before demand is known. Keep enough operating balance to recover from a weak day.</p>
-      </div>
-    </section>
-
-    <section id="conditions">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Conditions</p><h2>Read the day before you spend</h2></div>
-          <p>Weather and market sentiment change the context around the same three decisions. Read both before committing cash.</p>
-        </div>
-        <div class="grid two">
-          <article class="card">
-            <h3>Weather</h3>
-            <p>Better lemonade weather can multiply demand sharply. Poorer weather can make an aggressive inventory or advertising plan expensive.</p>
-            <div class="signal"><b>Strong weather</b><span>You can consider more inventory, more promotion, or testing a higher price—but you still pay every cost up front.</span></div>
-            <div class="signal"><b>Weak weather</b><span>Protect cash. Smaller production and a more cautious spend can reduce waste when fewer customers are likely to buy.</span></div>
-          </article>
-          <article class="card">
-            <h3>Market sentiment</h3>
-            <p>Sentiment is a demand signal, not a promise of profit. Treat stronger sentiment as more room to test a plan and weaker sentiment as a reason to protect cash.</p>
-            <div class="signal"><b>Stronger sentiment</b><span>Demand conditions are more favorable, but price, production cost, and inventory still matter.</span></div>
-            <div class="signal"><b>Weaker sentiment</b><span>Use smaller commitments and clearer experiments instead of trying to buy your way out of a weak signal.</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="report">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">After closing</p><h2>How to read the day report</h2></div>
-          <p>Use the report to compare sales with the cash committed to production and advertising. Revenue alone does not tell you whether the day worked.</p>
-        </div>
-        <article class="card">
-          <ul class="report-list">
-            <li><strong>Sold / prepared</strong><span>Shows whether you stocked too little, too much, or roughly enough.</span></li>
-            <li><strong>Revenue</strong><span>Money collected from customers before expenses.</span></li>
-            <li><strong>Production cost</strong><span>What you spent preparing glasses, including glasses that did not sell.</span></li>
-            <li><strong>Advertising cost</strong><span>What you spent on signs before knowing the day’s final demand.</span></li>
-            <li><strong>Profit or loss</strong><span>The clearest measure of whether the day’s combination of inventory, promotion, and price worked.</span></li>
-            <li><strong>Ending assets</strong><span>Your ability to fund the next day and grow toward a larger stand.</span></li>
-          </ul>
-        </article>
-        <div class="grid two" style="margin-top:1rem">
-          <article class="card"><h3>If you sold out</h3><p>You may have left sales on the table. Next time, consider preparing more—but only if the added production cost still makes sense for similar conditions.</p></article>
-          <article class="card"><h3>If many cups were left</h3><p>You probably overproduced for the demand you created. Try less inventory, a lower price, more advertising, or a combination—but change deliberately so you can tell what helped.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="progression">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Growing the stand</p><h2>Progression adds responsibility</h2></div>
-          <p>As the stand grows, the game widens its operating scale and introduces more financial pressure without adding new daily decision variables.</p>
-        </div>
-        <div class="grid three">
-          <article class="card"><h3>Start small</h3><p>Early days keep the operating range narrow so the relationship between inventory, advertising, price, and demand stays easy to read.</p></article>
-          <article class="card"><h3>Scale carefully</h3><p>More capacity creates more upside and more exposure. Larger production and promotion decisions can make mistakes more expensive.</p></article>
-          <article class="card"><h3>Manage the business</h3><p>Later progression adds supplier costs, taxes, banking charges, interest, and credit around the same three daily decisions.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="strategy">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Starter tactics</p><h2>Learn from each day</h2></div>
-          <p>Make controlled changes, read the report, and compare similar conditions. The point is to understand the trade-offs, not memorize one fixed setup.</p>
-        </div>
-        <div class="grid two">
-          <article class="card"><h3>Protect your cash</h3><p>Production and advertising are paid before the day resolves. Keep enough balance to survive a bad forecast or a poor experiment.</p></article>
-          <article class="card"><h3>Change one big thing at a time</h3><p>If you radically change glasses, signs, and price together, the report cannot tell you which change mattered most.</p></article>
-          <article class="card"><h3>Use sell-outs as information</h3><p>Selling every glass is not automatically optimal, but repeated sell-outs in similar conditions suggest your inventory ceiling is constraining sales.</p></article>
-          <article class="card"><h3>Use leftovers as information</h3><p>Unsold glasses mean you paid for capacity the market did not use. Compare leftovers with price, advertising, weather, and market sentiment before the next day.</p></article>
-          <article class="card"><h3>Price is not just profit</h3><p>A higher price increases revenue per sale while reducing demand. Watch total profit, not just the price tag.</p></article>
-          <article class="card"><h3>Let conditions change your plan</h3><p>The same setup should not be repeated automatically every day. Weather and market sentiment make yesterday’s answer uncertain today.</p></article>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="behind-the-game">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Behind the game</p><h2>How demand is calculated</h2></div>
-          <p>The current model combines advertising, confidence, price, weather, seeded randomness, and the inventory cap. This section is reference material for players who want the mechanics.</p>
-        </div>
-
-        <article class="card">
-          <h3>The demand equation used by this version</h3>
-          <div class="equation">((signs² / log1p(signs) + confidenceRoll × confidence) / priceDollars) × (weatherVariant² + 1)</div>
-          <p>The result is rounded to a whole number of potential customers, then actual sales are capped by the number of glasses you prepared. In other words: advertising and confidence push demand upward, price pushes it downward, weather can amplify everything, and inventory still sets the final ceiling.</p>
-          <p class="tip"><strong>Advertising is nonlinear.</strong> The sign term is <code>signs² / log1p(signs)</code>, so this revival does not use the original Apple II diminishing-return advertising curve.</p>
-        </article>
-
-        <div class="section-head" style="margin-top:2.5rem">
-          <div><p class="eyebrow">Then and now</p><h2>How the Apple II game differs</h2></div>
-          <p>The modern game keeps the original spirit—three decisions, weather, uncertainty, and immediate consequences—but it does not copy the Apple II economics exactly.</p>
-        </div>
-
-        <div class="card" style="overflow:auto">
-          <table class="compare-table">
-            <thead>
-              <tr><th>System</th><th>Apple II version</th><th>This Lemonade revival</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Price</th><td>Used a 10-cent reference price and a much steeper inverse-square penalty above it.</td><td>Price enters continuously as an inverse term. There is no special breakpoint where the rules suddenly change.</td></tr>
-              <tr><th scope="row">Advertising</th><td>Used an exponential response with diminishing returns.</td><td>Uses the unusual <code>signs² / log1p(signs)</code> term, so advertising behaves very differently and can scale aggressively.</td></tr>
-              <tr><th scope="row">Demand base</th><td>Started from a baseline demand of 30 before price, signs, weather, and events changed it.</td><td>Builds potential demand from advertising plus confidence, divided by price, then multiplied by weather.</td></tr>
-              <tr><th scope="row">Confidence</th><td>Not the same persistent operating-confidence system used here.</td><td>Recent business performance changes confidence, and a seeded daily confidence roll feeds demand.</td></tr>
-              <tr><th scope="row">Weather</th><td>Weather and special events changed demand through the original BASIC rules.</td><td>Uses four weather strengths—1×, 2×, 5×, and 10×—with the opening day starting at the strongest state.</td></tr>
-              <tr><th scope="row">Randomness</th><td>Used the period program's random draws.</td><td>Uses seeded randomness, so the same starting seed and decisions can reproduce a run.</td></tr>
-              <tr><th scope="row">Presentation</th><td>Text, simple color graphics, sound cues, and keyboard interaction on the Apple II.</td><td>A live 3D Lemonsville, visible customers and signs, accessible reports, charts, progression, and later finance systems around the same three daily choices.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="history">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Where the game came from</p><h2>A classroom business game with a long life</h2></div>
-          <p>The revival keeps the original game’s short decision-and-feedback loop while rebuilding its presentation for the modern web.</p>
-        </div>
-        <xt-project-timeline
-          id="lemonade-history-timeline"
-          hidden
-          aria-label="Lemonade Stand history overview"
-        ></xt-project-timeline>
-        <article class="history" data-project-history-fallback aria-label="Lemonade Stand history timeline">
-          <article class="event"><div class="year">1973</div><h3>Bob Jamison and MECC</h3><p>Bob Jamison created the original Lemonade Stand program at the Minnesota Educational Computing Consortium for time-shared computer systems.</p></article>
-          <article class="event"><div class="year">1979</div><h3>Apple II adaptation</h3><p>Charlie Kellner adapted the program for the Apple II, bringing the business exercise into the early personal-computer classroom.</p></article>
-          <article class="event"><div class="year">1980s</div><h3>Computer-lab learning</h3><p>Apple II computers became familiar school lab machines, where students learned by trying software, comparing results, and taking turns around shared screens.</p></article>
-          <article class="event"><div class="year">Today</div><h3>Lemonade</h3><p>The modern revival keeps the small daily decision surface while making the neighborhood, customers, weather, reports, and progression visible around it.</p></article>
-        </article>
-        <xt-project-graph
-          id="lemonade-history-graph"
-          hidden
-          aria-label="Lemonade Stand historical relationships"
-        ></xt-project-graph>
-        <article class="relationship-fallback" data-project-relationship-fallback aria-label="Historical relationships">
-          <p><strong>Bob Jamison → MECC:</strong> original educational business simulation.</p>
-          <p><strong>Charlie Kellner → Apple II:</strong> 1979 adaptation for classroom microcomputers.</p>
-          <p><strong>MECC → school computer labs:</strong> educational software reached shared classroom machines.</p>
-          <p><strong>Apple II → modern revival:</strong> the compact decision loop remains the design reference.</p>
-        </article>
-        <figure class="lab">
-          <img src="/Lemonade/learn/apple-ii-lab.svg" alt="Interpretive late-1970s school Apple II computer lab with students and a foreground machine loading Lemonade Stand from a floppy disk" />
-          <figcaption class="caption">An interpretive Apple II-era classroom scene: shared machines, CRT displays, floppy disks, and a short program that turns a few choices into an immediate result.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="sources">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Historical references</p><h2>About the original game</h2></div>
-          <p>References for the historical notes and original program.</p>
-        </div>
-        <ul class="sources">
-          <li><a href="https://www.mobygames.com/game/24035/lemonade-stand/">MobyGames — Lemonade Stand (Apple II, 1979)</a></li>
-          <li><a href="https://gist.github.com/mreider/c7cf24ee3cccd509f76217154af2ae49">Applesoft BASIC source transcript</a></li>
-          <li><a href="https://www.pcworld.com/article/423125/9-awesome-photos-of-school-computer-labs-from-the-1980s.html">PCWorld — 1980s school computer labs</a></li>
-          <li><a href="https://www.loc.gov/item/2011636104/">Library of Congress — School Computer Lab</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap"><p><strong>Lemonade</strong> — three choices, one day, immediate consequences.</p><p><a href="/Lemonade/?play=1">Play full screen</a></p></div></footer>
-
-  </div>
-  <div id="root"></div>
-  <script type="module">
-    const isPlayMode = new URLSearchParams(window.location.search).get("play") === "1";
-    if (isPlayMode) {
-      document.querySelector("#landing")?.remove();
-      document.querySelector("#landing-style")?.remove();
-      await import("/src/main.ts");
-    } else {
-      document.querySelector("#root")?.remove();
-      const projectSiteStyles = document.createElement("link");
-      projectSiteStyles.rel = "stylesheet";
-      projectSiteStyles.href = "https://xtreemze.github.io/timeline/project-site/project-site.css";
-      document.head.append(projectSiteStyles);
-    }
-  </script>
-  <script type="module">
-    const projectSiteUrl = "https://xtreemze.github.io/timeline/project-site/xtreemze-project-site.js";
-
-    async function hydrateProjectHistory() {
-      const timeline = document.querySelector("#lemonade-history-timeline");
-      const graph = document.querySelector("#lemonade-history-graph");
-      if (!((timeline instanceof HTMLElement) && (graph instanceof HTMLElement))) { return; }
-
-      try {
-        await import(/* @vite-ignore */ projectSiteUrl);
-        await Promise.all([
-          customElements.whenDefined("xt-project-timeline"),
-          customElements.whenDefined("xt-project-graph"),
-        ]);
-
-        timeline.items = Object.freeze([
-          Object.freeze({ id:"mainframe", timeLabel:"1973", label:"Bob Jamison and MECC", detail:"Original educational business simulation for time-shared systems.", color:"#e3a538" }),
-          Object.freeze({ id:"apple-ii", timeLabel:"1979", label:"Apple II adaptation", detail:"Charlie Kellner adapts the program for Apple II classroom use.", color:"#236f5e" }),
-          Object.freeze({ id:"computer-labs", timeLabel:"1980s", label:"School computer labs", detail:"Apple II educational software becomes part of scheduled shared-computer learning.", color:"#3f5944" }),
-          Object.freeze({ id:"modern-revival", timeLabel:"Today", label:"Modern revival", detail:"The three-decision loop becomes a deterministic browser and 3D neighborhood simulation.", color:"#236f5e" }),
-        ]);
-        graph.nodes = Object.freeze([
-          Object.freeze({ id:"bob-jamison", label:"Bob Jamison", detail:"Original creator", color:"#e3a538", position:Object.freeze({ x:15, y:55 }) }),
-          Object.freeze({ id:"mecc", label:"MECC", detail:"Educational computing", color:"#3f5944", position:Object.freeze({ x:38, y:24 }) }),
-          Object.freeze({ id:"charlie-kellner", label:"Charlie Kellner", detail:"Apple II adapter", color:"#236f5e", position:Object.freeze({ x:63, y:55 }) }),
-          Object.freeze({ id:"apple-ii", label:"Apple II", detail:"Classroom platform", color:"#e3a538", position:Object.freeze({ x:82, y:28 }) }),
-          Object.freeze({ id:"modern-revival", label:"Modern Lemonade", detail:"Browser revival", color:"#236f5e", position:Object.freeze({ x:72, y:82 }) }),
-        ]);
-        graph.edges = Object.freeze([
-          Object.freeze({ id:"jamison-mecc", sourceId:"bob-jamison", targetId:"mecc", label:"created at" }),
-          Object.freeze({ id:"mecc-kellner", sourceId:"mecc", targetId:"charlie-kellner", label:"lineage" }),
-          Object.freeze({ id:"kellner-apple", sourceId:"charlie-kellner", targetId:"apple-ii", label:"adapted for" }),
-          Object.freeze({ id:"apple-modern", sourceId:"apple-ii", targetId:"modern-revival", label:"inspires" }),
-        ]);
-
-        timeline.hidden = false;
-        graph.hidden = false;
-        document.querySelector("[data-project-history-fallback]")?.setAttribute("hidden", "");
-        document.querySelector("[data-project-relationship-fallback]")?.setAttribute("hidden", "");
-      } catch {
-        timeline.hidden = true;
-        graph.hidden = true;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4c542" />
+    <meta
+      name="description"
+      content="Play Lemonade and learn the daily loop: read the forecast and market sentiment, choose glasses, signs, and price, then review the result."
+    />
+    <title>Lemonade — Player Guide</title>
+    <link rel="icon" href="%BASE_URL%lemonade-simulate.svg" type="image/svg+xml" />
+    <style id="landing-style">
+      :root {
+        color-scheme: light;
+        font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+        color: #211d14;
+        background: #f3e8c8;
       }
-    }
 
-    void hydrateProjectHistory();
-  </script>
-</body>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 10% 0%, #fff9e7 0 18rem, transparent 36rem),
+          linear-gradient(#f2df97, #f7f0d7 42%, #cbd9a4);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #1d6d5d;
+        outline-offset: 4px;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -5rem;
+        z-index: 10;
+        padding: 0.75rem 1rem;
+        background: #211d14;
+        color: #fff9e4;
+      }
+
+      .skip:focus {
+        top: 1rem;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 32px));
+        margin-inline: auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 1rem 0;
+        border-bottom: 2px solid #211d14;
+        background: rgb(255 249 228 / 88%);
+        backdrop-filter: blur(12px);
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ol,
+      ul {
+        margin-top: 0;
+      }
+
+      nav ul {
+        order: 3;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 0.55rem 0.9rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-weight: 800;
+      }
+
+      .brand {
+        view-transition-name: lemonade-brand;
+        font-family: ui-monospace, Menlo, monospace;
+        font-weight: 950;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .play {
+        padding: 0.7rem 1rem;
+        border: 2px solid #211d14;
+        background: #236f5e;
+        color: #fff9e4;
+        box-shadow: 4px 4px 0 #211d14;
+        text-decoration: none;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      section {
+        padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+      }
+
+      .hero {
+        padding-top: clamp(3.5rem, 8vw, 7rem);
+        display: grid;
+        gap: 2rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.65rem;
+        color: #3f5944;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 10ch;
+        margin-bottom: 1rem;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: clamp(3rem, 10vw, 7.2rem);
+        line-height: 0.85;
+        letter-spacing: -0.09em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        max-width: 14ch;
+        font-size: clamp(2rem, 5vw, 4.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+      }
+
+      .lead {
+        max-width: 62ch;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        line-height: 1.55;
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .cta a {
+        padding: 0.82rem 1rem;
+        border: 2px solid #211d14;
+        background: #fff9e4;
+        box-shadow: 4px 4px 0 #211d14;
+        font-weight: 900;
+        text-decoration: none;
+      }
+
+      .cta a:first-child {
+        background: #236f5e;
+        color: #fff9e4;
+      }
+
+      .hero-media {
+        margin: 0;
+        border: 2px solid #211d14;
+        box-shadow: 8px 8px 0 #211d14;
+        background: #8ec7d3;
+      }
+
+      .hero-game {
+        width: 100%;
+        height: min(72svh, 720px);
+        min-height: 520px;
+        border: 0;
+        display: block;
+        background: #211d14;
+      }
+
+      .caption {
+        padding: 0.8rem 1rem;
+        border-top: 2px solid #211d14;
+        background: #fff9e4;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .section-head p {
+        max-width: 68ch;
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border: 2px solid #211d14;
+        background: #fff9e4;
+        box-shadow: 5px 5px 0 #211d14;
+      }
+
+      .card p,
+      .card li {
+        line-height: 1.55;
+      }
+
+      .manual-step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.8rem 1rem;
+        align-items: start;
+      }
+
+      .step-number {
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border: 2px solid #211d14;
+        background: #f4c542;
+        font:
+          950 1rem ui-monospace,
+          Menlo,
+          monospace;
+      }
+
+      .control-card strong {
+        display: block;
+        margin: 0.25rem 0 0.55rem;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: clamp(1.4rem, 3vw, 2.3rem);
+        line-height: 1;
+      }
+
+      .signal {
+        display: grid;
+        grid-template-columns: minmax(7rem, auto) 1fr;
+        gap: 0.8rem 1rem;
+        align-items: start;
+        padding: 1rem 0;
+        border-top: 1px solid #a99d7d;
+      }
+
+      .signal b {
+        font-weight: 900;
+      }
+
+      .tip {
+        padding: 1rem 1.1rem;
+        border: 2px dashed #6f5a3f;
+        background: #f8eecb;
+        line-height: 1.55;
+      }
+
+      .report-list {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .report-list li {
+        display: grid;
+        grid-template-columns: minmax(8rem, auto) 1fr;
+        gap: 1rem;
+        padding: 0.65rem 0;
+        border-top: 1px solid #d2c39d;
+      }
+
+      .history {
+        display: grid;
+        gap: 0;
+        border-left: 4px solid #211d14;
+        margin-left: 0.6rem;
+      }
+
+      .event {
+        position: relative;
+        padding: 0 0 2rem 2rem;
+      }
+
+      .event::before {
+        content: "";
+        position: absolute;
+        left: -0.62rem;
+        top: 0.25rem;
+        width: 1rem;
+        height: 1rem;
+        border: 3px solid #211d14;
+        border-radius: 50%;
+        background: #f4c542;
+      }
+
+      .year {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 1.5rem;
+        font-weight: 950;
+      }
+
+      xt-project-timeline,
+      xt-project-graph {
+        display: block;
+        margin-block: 1.5rem;
+
+        --xt-project-font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+        --xt-project-ink: #211d14;
+        --xt-project-muted: #655f50;
+        --xt-project-paper: #fff9e4;
+        --xt-project-panel: #f6df8f;
+        --xt-project-line: #211d14;
+        --xt-project-accent: #236f5e;
+        --xt-project-focus: #1d6d5d;
+        --xt-project-radius: 0px;
+        --xt-project-shadow: 5px 5px 0 #211d14;
+        --xt-project-graph-height: 21rem;
+      }
+
+      .relationship-fallback {
+        display: grid;
+        gap: 0.65rem;
+        padding: 1rem;
+        border: 2px solid #211d14;
+        background: #fff9e4;
+        box-shadow: 5px 5px 0 #211d14;
+      }
+
+      .relationship-fallback p {
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 180ms;
+        animation-timing-function: ease-out;
+      }
+
+      .lab {
+        border: 2px solid #211d14;
+        background: #211d14;
+        box-shadow: 8px 8px 0 #6a543b;
+      }
+
+      .lab img {
+        width: 100%;
+        background: #cbb68f;
+      }
+
+      .equation {
+        overflow: auto;
+        margin: 1rem 0;
+        padding: 1rem;
+        border: 2px solid #211d14;
+        background: #eef1d6;
+        box-shadow: 4px 4px 0 #211d14;
+        font:
+          800 0.86rem/1.55 ui-monospace,
+          Menlo,
+          monospace;
+      }
+
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff9e4;
+        border: 2px solid #211d14;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 0.85rem;
+        border-top: 1px solid #a99d7d;
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.45;
+      }
+
+      .compare-table thead th {
+        border-top: 0;
+        background: #f4c542;
+        font-weight: 950;
+      }
+
+      .compare-table th:first-child {
+        width: 24%;
+      }
+
+      .sources {
+        font-size: 0.94rem;
+        line-height: 1.6;
+      }
+
+      .sources li {
+        margin-bottom: 0.7rem;
+      }
+
+      footer {
+        padding: 2.5rem 0 4rem;
+        border-top: 2px solid #211d14;
+        background: #211d14;
+        color: #fff9e4;
+      }
+
+      @media (width >= 46rem) {
+        nav {
+          flex-wrap: nowrap;
+          gap: 1rem;
+        }
+
+        nav ul {
+          order: 0;
+          width: auto;
+          gap: 0.9rem;
+        }
+
+        .hero {
+          grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+          align-items: center;
+        }
+
+        .grid.three {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid.two {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .section-head {
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          align-items: end;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation-duration: 1ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="landing">
+      <a class="skip" href="#content">Skip to game manual</a>
+      <header>
+        <nav class="wrap" aria-label="Game manual">
+          <a class="brand" href="/Lemonade/">Lemonade</a>
+          <ul>
+            <li><a href="#how-to-play">How to play</a></li>
+            <li><a href="#controls">Your choices</a></li>
+            <li><a href="#conditions">Weather & sentiment</a></li>
+            <li><a href="#report">Day report</a></li>
+            <li><a href="#strategy">Tips</a></li>
+            <li><a href="#behind-the-game">Behind the game</a></li>
+            <li><a href="#history">History</a></li>
+          </ul>
+          <a class="play" href="/Lemonade/?play=1">Play full screen</a>
+        </nav>
+      </header>
+      <main id="content">
+        <section class="hero wrap">
+          <div>
+            <p class="eyebrow">Player guide</p>
+            <h1>Run your lemonade stand.</h1>
+            <p class="lead">
+              Each day starts with conditions to read and three decisions to make: how many glasses
+              to prepare, how much to advertise, and what price to charge. Commit the day, see what
+              happened, and use the report to plan the next one.
+            </p>
+            <div class="cta">
+              <a href="/Lemonade/?play=1">Start playing</a>
+              <a href="#how-to-play">Read the quick guide</a>
+            </div>
+          </div>
+          <figure class="hero-media">
+            <iframe
+              class="hero-game"
+              src="/Lemonade/?play=1"
+              title="Playable Lemonade simulation"
+              loading="eager"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            ></iframe>
+            <figcaption class="caption">
+              <strong>Play here or open the game full screen.</strong> The guide below explains the
+              same daily loop shown in the embedded game.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="how-to-play">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Quick start</p>
+                <h2>One day takes six steps</h2>
+              </div>
+              <p>
+                Read the conditions, make three choices, sell for the day, and use the report as
+                feedback.
+              </p>
+            </div>
+            <div class="grid two">
+              <article class="card manual-step">
+                <span class="step-number">1</span>
+                <div>
+                  <h3>Check the forecast</h3>
+                  <p>
+                    Look at the day’s weather and market sentiment before spending money. Conditions
+                    can make the same plan perform very differently.
+                  </p>
+                </div>
+              </article>
+              <article class="card manual-step">
+                <span class="step-number">2</span>
+                <div>
+                  <h3>Choose glasses</h3>
+                  <p>
+                    Decide how many cups to prepare. You pay to make them before you know exactly
+                    how many people will buy.
+                  </p>
+                </div>
+              </article>
+              <article class="card manual-step">
+                <span class="step-number">3</span>
+                <div>
+                  <h3>Choose signs</h3>
+                  <p>
+                    Advertising can bring in more demand, but every sign costs money. Spend only
+                    what the day can reasonably earn back.
+                  </p>
+                </div>
+              </article>
+              <article class="card manual-step">
+                <span class="step-number">4</span>
+                <div>
+                  <h3>Set the price</h3>
+                  <p>
+                    Higher prices earn more per sale but reduce demand. Lower prices attract more
+                    buyers but leave less revenue per cup.
+                  </p>
+                </div>
+              </article>
+              <article class="card manual-step">
+                <span class="step-number">5</span>
+                <div>
+                  <h3>Sell for the day</h3>
+                  <p>
+                    Commit your choices and watch Lemonsville react. Your decisions are locked while
+                    the day resolves.
+                  </p>
+                </div>
+              </article>
+              <article class="card manual-step">
+                <span class="step-number">6</span>
+                <div>
+                  <h3>Read the report</h3>
+                  <p>
+                    Compare prepared versus sold, revenue versus costs, and the ending balance. Then
+                    change tomorrow’s plan based on what actually happened.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="controls">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Your three choices</p>
+                <h2>Everything you control</h2>
+              </div>
+              <p>
+                The daily operating surface stays deliberately small. Weather and market sentiment
+                are conditions to interpret, not extra controls.
+              </p>
+            </div>
+            <div class="grid three">
+              <article class="card control-card">
+                <h3>Glasses</h3>
+                <strong>How much to make</strong>
+                <p>
+                  Prepared glasses set your maximum possible sales for the day. If demand is higher
+                  than your inventory, you sell out. If demand is lower, the unused production cost
+                  is already spent.
+                </p>
+              </article>
+              <article class="card control-card">
+                <h3>Signs</h3>
+                <strong>How hard to advertise</strong>
+                <p>
+                  Advertising can increase demand, but it costs cash before the day resolves. Spend
+                  only what the rest of the plan can support.
+                </p>
+              </article>
+              <article class="card control-card">
+                <h3>Price</h3>
+                <strong>What each cup costs</strong>
+                <p>
+                  Price directly trades volume for margin. Raising it reduces potential demand;
+                  lowering it can attract more buyers. The best price depends on weather, market
+                  sentiment, inventory, and your available cash.
+                </p>
+              </article>
+            </div>
+            <p class="tip" style="margin-top: 1rem">
+              <strong>Cash matters:</strong> production and advertising are paid before demand is
+              known. Keep enough operating balance to recover from a weak day.
+            </p>
+          </div>
+        </section>
+
+        <section id="conditions">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Conditions</p>
+                <h2>Read the day before you spend</h2>
+              </div>
+              <p>
+                Weather and market sentiment change the context around the same three decisions.
+                Read both before committing cash.
+              </p>
+            </div>
+            <div class="grid two">
+              <article class="card">
+                <h3>Weather</h3>
+                <p>
+                  Better lemonade weather can multiply demand sharply. Poorer weather can make an
+                  aggressive inventory or advertising plan expensive.
+                </p>
+                <div class="signal">
+                  <b>Strong weather</b
+                  ><span
+                    >You can consider more inventory, more promotion, or testing a higher price—but
+                    you still pay every cost up front.</span
+                  >
+                </div>
+                <div class="signal">
+                  <b>Weak weather</b
+                  ><span
+                    >Protect cash. Smaller production and a more cautious spend can reduce waste
+                    when fewer customers are likely to buy.</span
+                  >
+                </div>
+              </article>
+              <article class="card">
+                <h3>Market sentiment</h3>
+                <p>
+                  Sentiment is a demand signal, not a promise of profit. Treat stronger sentiment as
+                  more room to test a plan and weaker sentiment as a reason to protect cash.
+                </p>
+                <div class="signal">
+                  <b>Stronger sentiment</b
+                  ><span
+                    >Demand conditions are more favorable, but price, production cost, and inventory
+                    still matter.</span
+                  >
+                </div>
+                <div class="signal">
+                  <b>Weaker sentiment</b
+                  ><span
+                    >Use smaller commitments and clearer experiments instead of trying to buy your
+                    way out of a weak signal.</span
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="report">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">After closing</p>
+                <h2>How to read the day report</h2>
+              </div>
+              <p>
+                Use the report to compare sales with the cash committed to production and
+                advertising. Revenue alone does not tell you whether the day worked.
+              </p>
+            </div>
+            <article class="card">
+              <ul class="report-list">
+                <li>
+                  <strong>Sold / prepared</strong
+                  ><span>Shows whether you stocked too little, too much, or roughly enough.</span>
+                </li>
+                <li>
+                  <strong>Revenue</strong
+                  ><span>Money collected from customers before expenses.</span>
+                </li>
+                <li>
+                  <strong>Production cost</strong
+                  ><span
+                    >What you spent preparing glasses, including glasses that did not sell.</span
+                  >
+                </li>
+                <li>
+                  <strong>Advertising cost</strong
+                  ><span>What you spent on signs before knowing the day’s final demand.</span>
+                </li>
+                <li>
+                  <strong>Profit or loss</strong
+                  ><span
+                    >The clearest measure of whether the day’s combination of inventory, promotion,
+                    and price worked.</span
+                  >
+                </li>
+                <li>
+                  <strong>Ending assets</strong
+                  ><span>Your ability to fund the next day and grow toward a larger stand.</span>
+                </li>
+              </ul>
+            </article>
+            <div class="grid two" style="margin-top: 1rem">
+              <article class="card">
+                <h3>If you sold out</h3>
+                <p>
+                  You may have left sales on the table. Next time, consider preparing more—but only
+                  if the added production cost still makes sense for similar conditions.
+                </p>
+              </article>
+              <article class="card">
+                <h3>If many cups were left</h3>
+                <p>
+                  You probably overproduced for the demand you created. Try less inventory, a lower
+                  price, more advertising, or a combination—but change deliberately so you can tell
+                  what helped.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="progression">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Growing the stand</p>
+                <h2>Progression adds responsibility</h2>
+              </div>
+              <p>
+                As the stand grows, the game widens its operating scale and introduces more
+                financial pressure without adding new daily decision variables.
+              </p>
+            </div>
+            <div class="grid three">
+              <article class="card">
+                <h3>Start small</h3>
+                <p>
+                  Early days keep the operating range narrow so the relationship between inventory,
+                  advertising, price, and demand stays easy to read.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Scale carefully</h3>
+                <p>
+                  More capacity creates more upside and more exposure. Larger production and
+                  promotion decisions can make mistakes more expensive.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Manage the business</h3>
+                <p>
+                  Later progression adds supplier costs, taxes, banking charges, interest, and
+                  credit around the same three daily decisions.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="strategy">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Starter tactics</p>
+                <h2>Learn from each day</h2>
+              </div>
+              <p>
+                Make controlled changes, read the report, and compare similar conditions. The point
+                is to understand the trade-offs, not memorize one fixed setup.
+              </p>
+            </div>
+            <div class="grid two">
+              <article class="card">
+                <h3>Protect your cash</h3>
+                <p>
+                  Production and advertising are paid before the day resolves. Keep enough balance
+                  to survive a bad forecast or a poor experiment.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Change one big thing at a time</h3>
+                <p>
+                  If you radically change glasses, signs, and price together, the report cannot tell
+                  you which change mattered most.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Use sell-outs as information</h3>
+                <p>
+                  Selling every glass is not automatically optimal, but repeated sell-outs in
+                  similar conditions suggest your inventory ceiling is constraining sales.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Use leftovers as information</h3>
+                <p>
+                  Unsold glasses mean you paid for capacity the market did not use. Compare
+                  leftovers with price, advertising, weather, and market sentiment before the next
+                  day.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Price is not just profit</h3>
+                <p>
+                  A higher price increases revenue per sale while reducing demand. Watch total
+                  profit, not just the price tag.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Let conditions change your plan</h3>
+                <p>
+                  The same setup should not be repeated automatically every day. Weather and market
+                  sentiment make yesterday’s answer uncertain today.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="behind-the-game">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Behind the game</p>
+                <h2>How demand is calculated</h2>
+              </div>
+              <p>
+                The current model combines advertising, confidence, price, weather, seeded
+                randomness, and the inventory cap. This section is reference material for players
+                who want the mechanics.
+              </p>
+            </div>
+
+            <article class="card">
+              <h3>The demand equation used by this version</h3>
+              <div class="equation">
+                ((signs² / log1p(signs) + confidenceRoll × confidence) / priceDollars) ×
+                (weatherVariant² + 1)
+              </div>
+              <p>
+                The result is rounded to a whole number of potential customers, then actual sales
+                are capped by the number of glasses you prepared. In other words: advertising and
+                confidence push demand upward, price pushes it downward, weather can amplify
+                everything, and inventory still sets the final ceiling.
+              </p>
+              <p class="tip">
+                <strong>Advertising is nonlinear.</strong> The sign term is
+                <code>signs² / log1p(signs)</code>, so this revival does not use the original Apple
+                II diminishing-return advertising curve.
+              </p>
+            </article>
+
+            <div class="section-head" style="margin-top: 2.5rem">
+              <div>
+                <p class="eyebrow">Then and now</p>
+                <h2>How the Apple II game differs</h2>
+              </div>
+              <p>
+                The modern game keeps the original spirit—three decisions, weather, uncertainty, and
+                immediate consequences—but it does not copy the Apple II economics exactly.
+              </p>
+            </div>
+
+            <div class="card" style="overflow: auto">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>System</th>
+                    <th>Apple II version</th>
+                    <th>This Lemonade revival</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Price</th>
+                    <td>
+                      Used a 10-cent reference price and a much steeper inverse-square penalty above
+                      it.
+                    </td>
+                    <td>
+                      Price enters continuously as an inverse term. There is no special breakpoint
+                      where the rules suddenly change.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Advertising</th>
+                    <td>Used an exponential response with diminishing returns.</td>
+                    <td>
+                      Uses the unusual <code>signs² / log1p(signs)</code> term, so advertising
+                      behaves very differently and can scale aggressively.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Demand base</th>
+                    <td>
+                      Started from a baseline demand of 30 before price, signs, weather, and events
+                      changed it.
+                    </td>
+                    <td>
+                      Builds potential demand from advertising plus confidence, divided by price,
+                      then multiplied by weather.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Confidence</th>
+                    <td>Not the same persistent operating-confidence system used here.</td>
+                    <td>
+                      Recent business performance changes confidence, and a seeded daily confidence
+                      roll feeds demand.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Weather</th>
+                    <td>
+                      Weather and special events changed demand through the original BASIC rules.
+                    </td>
+                    <td>
+                      Uses four weather strengths—1×, 2×, 5×, and 10×—with the opening day starting
+                      at the strongest state.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Randomness</th>
+                    <td>Used the period program's random draws.</td>
+                    <td>
+                      Uses seeded randomness, so the same starting seed and decisions can reproduce
+                      a run.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Presentation</th>
+                    <td>
+                      Text, simple color graphics, sound cues, and keyboard interaction on the Apple
+                      II.
+                    </td>
+                    <td>
+                      A live 3D Lemonsville, visible customers and signs, accessible reports,
+                      charts, progression, and later finance systems around the same three daily
+                      choices.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="history">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Where the game came from</p>
+                <h2>A classroom business game with a long life</h2>
+              </div>
+              <p>
+                The revival keeps the original game’s short decision-and-feedback loop while
+                rebuilding its presentation for the modern web.
+              </p>
+            </div>
+            <xt-project-timeline
+              id="lemonade-history-timeline"
+              hidden
+              aria-label="Lemonade Stand history overview"
+            ></xt-project-timeline>
+            <article
+              class="history"
+              data-project-history-fallback
+              aria-label="Lemonade Stand history timeline"
+            >
+              <article class="event">
+                <div class="year">1973</div>
+                <h3>Bob Jamison and MECC</h3>
+                <p>
+                  Bob Jamison created the original Lemonade Stand program at the Minnesota
+                  Educational Computing Consortium for time-shared computer systems.
+                </p>
+              </article>
+              <article class="event">
+                <div class="year">1979</div>
+                <h3>Apple II adaptation</h3>
+                <p>
+                  Charlie Kellner adapted the program for the Apple II, bringing the business
+                  exercise into the early personal-computer classroom.
+                </p>
+              </article>
+              <article class="event">
+                <div class="year">1980s</div>
+                <h3>Computer-lab learning</h3>
+                <p>
+                  Apple II computers became familiar school lab machines, where students learned by
+                  trying software, comparing results, and taking turns around shared screens.
+                </p>
+              </article>
+              <article class="event">
+                <div class="year">Today</div>
+                <h3>Lemonade</h3>
+                <p>
+                  The modern revival keeps the small daily decision surface while making the
+                  neighborhood, customers, weather, reports, and progression visible around it.
+                </p>
+              </article>
+            </article>
+            <xt-project-graph
+              id="lemonade-history-graph"
+              hidden
+              aria-label="Lemonade Stand historical relationships"
+            ></xt-project-graph>
+            <article
+              class="relationship-fallback"
+              data-project-relationship-fallback
+              aria-label="Historical relationships"
+            >
+              <p><strong>Bob Jamison → MECC:</strong> original educational business simulation.</p>
+              <p>
+                <strong>Charlie Kellner → Apple II:</strong> 1979 adaptation for classroom
+                microcomputers.
+              </p>
+              <p>
+                <strong>MECC → school computer labs:</strong> educational software reached shared
+                classroom machines.
+              </p>
+              <p>
+                <strong>Apple II → modern revival:</strong> the compact decision loop remains the
+                design reference.
+              </p>
+            </article>
+            <figure class="lab">
+              <img
+                src="/Lemonade/learn/apple-ii-lab.svg"
+                alt="Interpretive late-1970s school Apple II computer lab with students and a foreground machine loading Lemonade Stand from a floppy disk"
+              />
+              <figcaption class="caption">
+                An interpretive Apple II-era classroom scene: shared machines, CRT displays, floppy
+                disks, and a short program that turns a few choices into an immediate result.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="sources">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Historical references</p>
+                <h2>About the original game</h2>
+              </div>
+              <p>References for the historical notes and original program.</p>
+            </div>
+            <ul class="sources">
+              <li>
+                <a href="https://www.mobygames.com/game/24035/lemonade-stand/"
+                  >MobyGames — Lemonade Stand (Apple II, 1979)</a
+                >
+              </li>
+              <li>
+                <a href="https://gist.github.com/mreider/c7cf24ee3cccd509f76217154af2ae49"
+                  >Applesoft BASIC source transcript</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pcworld.com/article/423125/9-awesome-photos-of-school-computer-labs-from-the-1980s.html"
+                  >PCWorld — 1980s school computer labs</a
+                >
+              </li>
+              <li>
+                <a href="https://www.loc.gov/item/2011636104/"
+                  >Library of Congress — School Computer Lab</a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="wrap">
+          <p><strong>Lemonade</strong> — three choices, one day, immediate consequences.</p>
+          <p><a href="/Lemonade/?play=1">Play full screen</a></p>
+        </div>
+      </footer>
+    </div>
+    <div id="root"></div>
+    <script type="module">
+      const isPlayMode = new URLSearchParams(window.location.search).get("play") === "1";
+      if (isPlayMode) {
+        document.querySelector("#landing")?.remove();
+        document.querySelector("#landing-style")?.remove();
+        await import("/src/main.ts");
+      } else {
+        document.querySelector("#root")?.remove();
+        const projectSiteStyles = document.createElement("link");
+        projectSiteStyles.rel = "stylesheet";
+        projectSiteStyles.href =
+          "https://xtreemze.github.io/timeline/project-site/project-site.css";
+        document.head.append(projectSiteStyles);
+      }
+    </script>
+    <script type="module">
+      const projectSiteUrl =
+        "https://xtreemze.github.io/timeline/project-site/xtreemze-project-site.js";
+
+      async function hydrateProjectHistory() {
+        const timeline = document.querySelector("#lemonade-history-timeline");
+        const graph = document.querySelector("#lemonade-history-graph");
+        if (!(timeline instanceof HTMLElement && graph instanceof HTMLElement)) {
+          return;
+        }
+
+        try {
+          await import(/* @vite-ignore */ projectSiteUrl);
+          await Promise.all([
+            customElements.whenDefined("xt-project-timeline"),
+            customElements.whenDefined("xt-project-graph"),
+          ]);
+
+          timeline.items = Object.freeze([
+            Object.freeze({
+              id: "mainframe",
+              timeLabel: "1973",
+              label: "Bob Jamison and MECC",
+              detail: "Original educational business simulation for time-shared systems.",
+              color: "#e3a538",
+            }),
+            Object.freeze({
+              id: "apple-ii",
+              timeLabel: "1979",
+              label: "Apple II adaptation",
+              detail: "Charlie Kellner adapts the program for Apple II classroom use.",
+              color: "#236f5e",
+            }),
+            Object.freeze({
+              id: "computer-labs",
+              timeLabel: "1980s",
+              label: "School computer labs",
+              detail:
+                "Apple II educational software becomes part of scheduled shared-computer learning.",
+              color: "#3f5944",
+            }),
+            Object.freeze({
+              id: "modern-revival",
+              timeLabel: "Today",
+              label: "Modern revival",
+              detail:
+                "The three-decision loop becomes a deterministic browser and 3D neighborhood simulation.",
+              color: "#236f5e",
+            }),
+          ]);
+          graph.nodes = Object.freeze([
+            Object.freeze({
+              id: "bob-jamison",
+              label: "Bob Jamison",
+              detail: "Original creator",
+              color: "#e3a538",
+              position: Object.freeze({ x: 15, y: 55 }),
+            }),
+            Object.freeze({
+              id: "mecc",
+              label: "MECC",
+              detail: "Educational computing",
+              color: "#3f5944",
+              position: Object.freeze({ x: 38, y: 24 }),
+            }),
+            Object.freeze({
+              id: "charlie-kellner",
+              label: "Charlie Kellner",
+              detail: "Apple II adapter",
+              color: "#236f5e",
+              position: Object.freeze({ x: 63, y: 55 }),
+            }),
+            Object.freeze({
+              id: "apple-ii",
+              label: "Apple II",
+              detail: "Classroom platform",
+              color: "#e3a538",
+              position: Object.freeze({ x: 82, y: 28 }),
+            }),
+            Object.freeze({
+              id: "modern-revival",
+              label: "Modern Lemonade",
+              detail: "Browser revival",
+              color: "#236f5e",
+              position: Object.freeze({ x: 72, y: 82 }),
+            }),
+          ]);
+          graph.edges = Object.freeze([
+            Object.freeze({
+              id: "jamison-mecc",
+              sourceId: "bob-jamison",
+              targetId: "mecc",
+              label: "created at",
+            }),
+            Object.freeze({
+              id: "mecc-kellner",
+              sourceId: "mecc",
+              targetId: "charlie-kellner",
+              label: "lineage",
+            }),
+            Object.freeze({
+              id: "kellner-apple",
+              sourceId: "charlie-kellner",
+              targetId: "apple-ii",
+              label: "adapted for",
+            }),
+            Object.freeze({
+              id: "apple-modern",
+              sourceId: "apple-ii",
+              targetId: "modern-revival",
+              label: "inspires",
+            }),
+          ]);
+
+          timeline.hidden = false;
+          graph.hidden = false;
+          document.querySelector("[data-project-history-fallback]")?.setAttribute("hidden", "");
+          document
+            .querySelector("[data-project-relationship-fallback]")
+            ?.setAttribute("hidden", "");
+        } catch {
+          timeline.hidden = true;
+          graph.hidden = true;
+        }
+      }
+
+      void hydrateProjectHistory();
+    </script>
+  </body>
 </html>

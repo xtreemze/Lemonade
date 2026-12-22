@@ -1,4 +1,5 @@
 import { Group, Mesh, MeshStandardMaterial } from "three";
+
 import { clearCharacterDecorations, decorateCharacter } from "./character-detail.js";
 import type { CharacterGeometrySet } from "./character-geometry.js";
 import { CHARACTER_ANATOMY, type CharacterPose } from "./character-model.js";

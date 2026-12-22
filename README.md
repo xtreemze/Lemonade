@@ -165,7 +165,7 @@ The workspace deliberately keeps build tooling small and current:
 - **Lit 3.3** for a small set of high-churn interactive presentation components.
 - **Vitest 5** for deterministic unit and invariant tests.
 - **Playwright** for browser acceptance and accessibility-critical flows.
-- **Biome 2.5** for strict linting/formatting, supplemented by repository-specific anti-pattern and mobile-contract policy gates.
+- **Vite+** for Oxfmt and type-aware Oxlint, with **Stylelint** for stylesheets and HTML style blocks, supplemented by repository-specific anti-pattern and mobile-contract policy gates.
 - **3D rendering:** Three.js remains the temporary reference/runtime while Babylon.js is the target production engine under #163/#200.
 - **Tauri + Rust** only if a native capability later provides a measured benefit.
 
@@ -271,5 +271,7 @@ then `pnpm dev`, `pnpm build` or `pnpm test`. These scripts use the workspace
 Vite+ CLI for the web app and Vitest suites. For a focused run use
 `pnpm --filter @lemonade/web exec vp test run`. Import test APIs from
 `vite-plus/test`. Keep the coverage provider aligned with the Vitest version
-bundled by Vite+ when updating the catalog. Biome remains the required formatter
-and linter alongside the repository's custom policy checks.
+bundled by Vite+ when updating the catalog. Run `pnpm format` to apply Vite+ formatting and import sorting. Use
+`pnpm lint` for type-aware Oxlint, Stylelint, and the repository policy checks.
+Stylelint covers CSS files and embedded HTML styles. Run `pnpm format:check`
+to verify formatting without writing files.

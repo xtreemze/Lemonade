@@ -27,7 +27,7 @@ describe("haptic feedback", () => {
   });
 
   it("plays native vibration when active and allowed", () => {
-    const vibrate = vi.fn(() => true);
+    const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
     const engine = createHapticEngine({
       vibrate,
       activeDocument: () => true,
@@ -38,7 +38,7 @@ describe("haptic feedback", () => {
   });
 
   it("suppresses vibration only when the document is inactive", () => {
-    const vibrate = vi.fn(() => true);
+    const vibrate = vi.fn<(pattern: number[]) => boolean>(() => true);
     const hidden = createHapticEngine({
       vibrate,
       activeDocument: () => false,

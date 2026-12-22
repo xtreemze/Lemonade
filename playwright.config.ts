@@ -1,4 +1,5 @@
 import process from "node:process";
+
 import { defineConfig } from "@playwright/test";
 
 const isCi = Boolean(process.env["CI"]);

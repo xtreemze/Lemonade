@@ -3,7 +3,7 @@
   color: #211d14;
   background: #f2e8c8;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 * {
@@ -59,7 +59,7 @@ dd {
 }
 
 h1 {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(2.4rem, 8vw, 5.8rem);
   line-height: 0.9;
   letter-spacing: -0.08em;
@@ -103,7 +103,7 @@ h2 {
 
 .cash-readout dd {
   margin-top: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 1.2rem;
   font-weight: 800;
 }
@@ -145,7 +145,7 @@ h2 {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -166,7 +166,7 @@ h2 {
 }
 
 .spend {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 800;
 }
 
@@ -240,7 +240,7 @@ h2 {
 
 .decision-cost {
   flex: none;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8rem;
   font-weight: 900;
   text-align: right;
@@ -361,7 +361,7 @@ h2 {
   padding: 8px 10px;
   border: 2px solid #211d14;
   background: #f8d354;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 900;
   text-align: right;
 }
@@ -370,7 +370,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 900;
 }
 
@@ -396,6 +396,11 @@ h2 {
   cursor: pointer;
 }
 
+.sell-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .sell-button:hover:not(:disabled),
   .next-button:hover {
@@ -410,14 +415,9 @@ h2 {
   box-shadow: 2px 2px 0 #211d14;
 }
 
-.sell-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
 .profit,
 .loss {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(1.6rem, 5vw, 3rem);
 }
 
@@ -441,7 +441,7 @@ h2 {
 
 .results-grid dd {
   margin-top: 8px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 1.1rem;
   font-weight: 900;
 }
@@ -877,14 +877,14 @@ body:has(.game-shell[data-view="forecast"]) {
 .new-game-arrow,
 .new-game-lemon {
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 6;
 }
 
 .new-game-leaf {
-  fill: currentColor;
+  fill: currentcolor;
   stroke: none;
 }
 
@@ -893,7 +893,7 @@ body:has(.game-shell[data-view="forecast"]) {
 .next-day-sun,
 .next-day-arrow {
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -917,7 +917,7 @@ body:has(.game-shell[data-view="forecast"]) {
 .history-review-axis,
 .history-review-line {
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -931,7 +931,7 @@ body:has(.game-shell[data-view="forecast"]) {
 }
 
 .history-review-point {
-  fill: currentColor;
+  fill: currentcolor;
 }
 
 .game-shell[data-view="report"] {
@@ -1019,13 +1019,7 @@ body:has(.game-shell[data-view="forecast"]) {
 
 .game-shell[data-view="report"] .report-content {
   display: grid;
-  grid-template-areas:
-    "metrics"
-    "ledger"
-    "weekly"
-    "notes";
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(4, auto);
+  grid-template: "metrics" auto "ledger" auto "weekly" auto "notes" auto / minmax(0, 1fr);
   align-content: start;
   gap: var(--report-gap);
   min-width: 0;
@@ -1154,11 +1148,11 @@ body:has(.game-shell[data-view="forecast"]) {
   display: grid;
   align-self: start;
   grid-template-rows: auto auto auto;
-  gap: 5px;
+  gap: 3px;
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 6px;
+  padding: 4px;
   border-width: 2px;
   overflow: hidden;
 }
@@ -1207,7 +1201,7 @@ body:has(.game-shell[data-view="forecast"]) {
 .game-shell[data-view="report"] .weekly-results-grid > div {
   min-width: 0;
   min-height: 0;
-  padding: 4px 5px;
+  padding: 2px 4px;
   border-width: 1px;
 }
 
@@ -1226,7 +1220,7 @@ body:has(.game-shell[data-view="forecast"]) {
 .game-shell[data-view="report"] .weekly-highlights {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
   margin: 0;
 }
@@ -1234,7 +1228,7 @@ body:has(.game-shell[data-view="forecast"]) {
 .game-shell[data-view="report"] .weekly-highlights p {
   gap: 1px;
   min-width: 0;
-  padding: 4px 5px;
+  padding: 3px 4px;
   border-width: 1px;
   font-size: clamp(0.62rem, 2.2vw, 0.72rem);
   line-height: 1.05;
@@ -1242,23 +1236,6 @@ body:has(.game-shell[data-view="forecast"]) {
 
 .game-shell[data-view="report"] .weekly-highlights strong {
   overflow-wrap: anywhere;
-}
-
-.game-shell[data-view="report"] .weekly-report {
-  gap: 3px;
-  padding: 4px;
-}
-
-.game-shell[data-view="report"] .weekly-results-grid > div {
-  padding: 2px 4px;
-}
-
-.game-shell[data-view="report"] .weekly-highlights {
-  gap: 3px;
-}
-
-.game-shell[data-view="report"] .weekly-highlights p {
-  padding: 3px 4px;
 }
 
 @media (width >= 22.5rem) {
@@ -1336,20 +1313,14 @@ body:has(.game-shell[data-view="forecast"]) {
 
   .game-shell[data-view="report"] .report-content {
     align-content: start;
-    grid-template-areas:
-      "metrics ledger"
-      "notes ledger";
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto;
+    grid-template: "metrics ledger" auto "notes ledger" auto / minmax(0, 5fr) minmax(0, 7fr);
   }
 
   .game-shell[data-view="report"] .report-content:has(.weekly-report) {
-    grid-template-areas:
-      "metrics weekly"
-      "ledger weekly"
-      "notes weekly";
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto auto;
+    grid-template: "metrics weekly" auto "ledger weekly" auto "notes weekly" auto / minmax(
+        0,
+        5fr
+      ) minmax(0, 7fr);
   }
 
   .game-shell[data-view="report"] .ledger-breakdown tbody {
@@ -1432,7 +1403,7 @@ body:has(.game-shell[data-view="forecast"]) {
     max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
 }
 
-.game-shell[data-view="history"] > :not(#ledger-history-host):not(#history-next-button) {
+.game-shell[data-view="history"] > :not(#ledger-history-host, #history-next-button) {
   display: none;
 }
 
@@ -1550,6 +1521,7 @@ body:has(.game-shell[data-view="forecast"]) {
   }
 
   .game-shell[data-view="report"] .results-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3px;
     margin: 2px 0 3px;
   }
@@ -1562,10 +1534,6 @@ body:has(.game-shell[data-view="forecast"]) {
   .game-shell[data-view="report"] .progression-note {
     margin: 1px 0 2px;
     padding: 3px 5px;
-  }
-
-  .game-shell[data-view="report"] .results-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .game-shell[data-view="report"] .weekly-results-grid {

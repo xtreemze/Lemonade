@@ -9,6 +9,7 @@ import {
   SphereGeometry,
   Vector3,
 } from "three";
+
 import { applyCharacterExpressionPose, decorateCharacter } from "./character-detail.js";
 import { type CharacterGeometrySet, createCharacterGeometrySet } from "./character-geometry.js";
 import {
@@ -25,12 +26,12 @@ import {
   createThreeCharacterRig,
   type ThreeCharacterRig,
 } from "./character-rig.js";
-import { updateNeighborhoodActivity, updateNeighborhoodWind } from "./neighborhood.js";
 import {
   createNeighborhoodMobilitySystem,
   type MobilityPose,
   type NeighborhoodMobilitySample,
 } from "./neighborhood-mobility.js";
+import { updateNeighborhoodActivity, updateNeighborhoodWind } from "./neighborhood.js";
 import { clampToSidewalk, sidewalkSideForZ } from "./street-layout.js";
 import { WORLD_SCALE } from "./world-scale.js";
 

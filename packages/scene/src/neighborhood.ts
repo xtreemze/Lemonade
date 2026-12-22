@@ -10,6 +10,7 @@ import {
   type Scene,
   SphereGeometry,
 } from "three";
+
 import { type PropertyActivity, sprinklerEligibleAt } from "./neighborhood-mobility.js";
 import {
   createPropertyAccessSurfaceField,
