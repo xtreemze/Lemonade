@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { assertVisuallyPresent } from "./showcase-visibility.mjs";
 
 const read = (file) => readFile(file, "utf8");
 const manifest = JSON.parse(await read("e2e/showcase/manifest.json"));
@@ -50,6 +54,8 @@ test("showcase specs capture dynamic 3D scenes directly and static states as scr
   assert.ok(!spec.includes("canvas.captureStream(requestedFps)"));
   assert.ok(spec.includes("new VideoEncoder"));
   assert.ok(spec.includes("new VideoFrame"));
+  assert.ok(spec.includes("preserveDrawingBuffer: true"));
+  assert.ok(spec.includes("!canvas.isConnected"));
   assert.ok(spec.includes("page.clock.install({ time: showcaseClockStart })"));
   assert.ok(spec.includes("page.clock.pauseAt"));
   assert.ok(spec.includes("measureCaptureProfile"));
@@ -105,6 +111,8 @@ test("renderer creates source-quality reels plus mixed PNG and animated WebP pre
   assert.ok(renderer.includes('"1:a:0"'));
   assert.ok(renderer.includes("anullsrc=channel_layout=stereo:sample_rate=48000"));
   assert.ok(renderer.includes("concat=n="));
+  assert.ok(renderer.includes("atrim=end_sample="));
+  assert.ok(renderer.includes("asetpts=PTS-STARTPTS"));
   assert.ok(renderer.includes(":v=1:a=1[outv][outa]"));
   assert.ok(renderer.includes('"aac"'));
   assert.ok(renderer.includes('"192k"'));
@@ -191,4 +199,45 @@ test("README and docs use animated graphics only for dynamic scenes", async () =
   assert.ok(docs.includes("source-frame-rate probe"));
   assert.ok(docs.includes("source-resolution H.264/AAC MP4"));
   assert.ok(docs.includes("animated WebP"));
+});
+
+test("visibility diagnostics distinguish source and render failures", async (context) => {
+  const dir = await mkdtemp(join(tmpdir(), "showcase-"));
+  context.after(() => rm(dir, { recursive: true, force: true }));
+  const fixture = (name, filter) => {
+    const file = join(dir, name);
+    execFileSync("ffmpeg", [
+      "-loglevel",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "color=c=yellow:s=96x64:r=60:d=1",
+      "-vf",
+      filter,
+      file,
+    ]);
+    return file;
+  };
+  const blank = "drawbox=color=black:t=fill:enable='between(t,0.2,0.8)'";
+  const source = fixture("source.webm", "null");
+  const broken = fixture("broken.mp4", blank);
+  assert.doesNotThrow(() => assertVisuallyPresent(fixture("visible.mp4", "null")));
+  assert.throws(() => assertVisuallyPresent(broken, source), /black_start:.*No sustained/su);
+  const raw = fixture("broken.webm", blank);
+  assert.throws(
+    () => assertVisuallyPresent(broken, raw),
+    /black_start:.*Raw capture.*black_start:/su,
+  );
+});
+
+test("failed diagnostics stay separate from the certified Pages artifact", async () => {
+  const workflow = await read(".github/workflows/showcase.yml");
+  const pages = await read(".github/workflows/pages.yml");
+  assert.ok(workflow.includes("steps.verify.outcome == 'failure'"));
+  assert.ok(workflow.includes("steps.render.outcome == 'failure'"));
+  assert.ok(workflow.includes("name: showcase-diagnostics-"));
+  assert.ok(workflow.includes("steps.verify.outcome == 'success'"));
+  assert.ok(pages.includes("--name lemonade-showcase-latest"));
+  assert.ok(!pages.includes("showcase-diagnostics-"));
 });

@@ -62,6 +62,21 @@ const showcaseClockPause = new Date("2026-01-01T01:00:00.000Z");
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: showcaseClockStart });
   await page.addInitScript(() => {
+    // WebCodecs samples from its own callback after the scene has presented.
+    // Keep that drawing buffer readable in the showcase browser only.
+    const prototype = HTMLCanvasElement.prototype;
+    prototype.getContext = new Proxy(prototype.getContext, {
+      apply(target, canvas: HTMLCanvasElement, args: unknown[]) {
+        const [kind, options] = args;
+        if (canvas.id === "scene-canvas" && (kind === "webgl2" || kind === "webgl")) {
+          const attributes = typeof options === "object" ? options : {};
+          const preserved = { ...attributes, preserveDrawingBuffer: true };
+          return Reflect.apply(target, canvas, [kind, preserved]);
+        }
+        return Reflect.apply(target, canvas, args);
+      },
+    });
+
     const NativeAudioContext = window.AudioContext;
     const captureByContext = new WeakMap<BaseAudioContext, MediaStreamAudioDestinationNode>();
     const audioNodePrototype = AudioNode.prototype as unknown as {
@@ -492,6 +507,15 @@ const startCanvasFrameCapture = async (
           return;
         }
 
+        if (
+          document.hidden ||
+          !canvas.isConnected ||
+          canvas.width !== expectedWidth ||
+          canvas.height !== expectedHeight
+        ) {
+          encoderFailure = `Scene unavailable at frame ${String(state.frameIndex)}`;
+          throw new Error(encoderFailure);
+        }
         const frame = new VideoFrame(canvas, {
           timestamp: Math.round(state.frameIndex * frameDurationUs),
           duration: Math.round(frameDurationUs),
