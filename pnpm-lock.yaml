@@ -268,6 +268,12 @@ importers:
       '@lemonade/simulation':
         specifier: workspace:*
         version: link:../simulation
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26
+      '@ui-sdk/web':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)
     devDependencies:
       vite-plus:
         specifier: 'catalog:'
@@ -740,6 +746,14 @@ packages:
 
   '@types/webxr@0.5.24':
     resolution: {integrity: sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==}
+
+  '@ui-sdk/core@0.1.0-beta.26':
+    resolution: {integrity: sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==}
+
+  '@ui-sdk/web@0.1.0-beta.26':
+    resolution: {integrity: sha512-WM96w0WqTgiIhOnij6vRXypSxcTXPv9daSXoW7TcNim6altojLq9vcJVxHsL/QK87HkORvmN/RJeFq6MnO3CpQ==}
+    peerDependencies:
+      '@ui-sdk/core': ^0.1.0-beta.26
 
   '@vitest/browser-preview@5.1.2':
     resolution: {integrity: sha512-yWYlm5Km1n/0k/NBy9tYO+XP6gqEIGzgcozaQUb2VI5CXFQVFVkmUNbXTgYeDHTn1Wmpry7WGuFJP55ZrvjymA==}
@@ -1606,6 +1620,12 @@ snapshots:
   '@types/trusted-types@2.0.7': {}
 
   '@types/webxr@0.5.24': {}
+
+  '@ui-sdk/core@0.1.0-beta.26': {}
+
+  '@ui-sdk/web@0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.26
 
   '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@24.13.6)(typescript@6.0.3))(vitest@5.1.2)':
     dependencies:

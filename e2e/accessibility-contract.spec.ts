@@ -51,7 +51,7 @@ test("keyboard focus follows the active phase through the daily loop", async ({ 
   await expect(glasses).toBeFocused();
 });
 
-test("native reset dialog contains keyboard focus and restores it on cancel", async ({ page }) => {
+test("reset alert dialog contains keyboard focus and restores it on cancel", async ({ page }) => {
   await page.goto("./?play=1", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toHaveAttribute("data-view", "planning");
 
@@ -63,7 +63,7 @@ test("native reset dialog contains keyboard focus and restores it on cancel", as
   await reset.focus();
   await page.keyboard.press("Enter");
 
-  const dialog = page.getByRole("dialog", { name: "Reset this run?" });
+  const dialog = page.getByRole("alertdialog", { name: "Reset this run?" });
   await expect(dialog).toBeVisible();
 
   const keepRun = page.getByRole("button", { name: "Keep run" });
@@ -72,7 +72,11 @@ test("native reset dialog contains keyboard focus and restores it on cancel", as
   await page.keyboard.press("Shift+Tab");
   await expect(dialog.locator(":focus")).toHaveCount(1);
 
-  await keepRun.focus();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(reset).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(keepRun).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(dialog).toBeHidden();
   await expect(reset).toBeFocused();

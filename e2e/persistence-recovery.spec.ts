@@ -220,7 +220,7 @@ test("reset clears the recovery slot before the fresh run is persisted", async (
   await page.locator(".run-tools-summary").click();
   await page.getByRole("button", { name: "Reset run" }).click();
   await page
-    .getByRole("dialog", { name: "Reset this run?" })
+    .getByRole("alertdialog", { name: "Reset this run?" })
     .getByRole("button", {
       name: "Reset run",
     })
