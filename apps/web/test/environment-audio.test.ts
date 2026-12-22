@@ -1,6 +1,6 @@
 import type { AudioEnvironmentFrame, ProceduralAudioEngine } from "@lemonade/audio";
 import { environmentPresentationFrameAt } from "@lemonade/scene/environment-presentation";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createEnvironmentAudioController } from "../src/environment-audio.js";
 

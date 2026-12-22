@@ -22,7 +22,7 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: `pnpm --filter @lemonade/web exec vite build --base=${basePath} && pnpm --filter @lemonade/web exec vite preview --host 127.0.0.1 --port 4173 --strictPort --base=${basePath}`,
+    command: `pnpm --filter @lemonade/web exec vp build --base=${basePath} && pnpm --filter @lemonade/web exec vp preview --host 127.0.0.1 --port 4173 --strictPort --base=${basePath}`,
     url: `${previewOrigin}${basePath}`,
     reuseExistingServer: !isCi,
   },

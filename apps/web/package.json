@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vp dev",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "build": "vite build",
+    "test": "vp test run",
+    "build": "vp build",
     "verify:pages-bundle": "node ./scripts/verify-pages-bundle.mjs"
   },
   "dependencies": {
@@ -19,7 +19,7 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "vite": "^8.3.0",
-    "vitest": "^5.0.1"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

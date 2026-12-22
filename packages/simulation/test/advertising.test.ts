@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   advertisingBaseReach,
@@ -88,7 +88,6 @@ describe("advertising awareness", () => {
     expect(Number(advertisingFatigueReachPenalty(fatigue))).toBeLessThan(repeatedPenalty);
   });
 
-
   it("preserves the existing organic-awareness baseline at neutral history", () => {
     expect(
       Number(
@@ -126,7 +125,6 @@ describe("advertising awareness", () => {
     expect(trusted - neutral).toBeLessThanOrEqual(500);
   });
 
-
   it("applies bounded customer-type semantics to organic and advertising awareness", () => {
     const withType = (type: CustomerTraits["type"]): CustomerTraits =>
       Object.freeze({
@@ -149,36 +147,16 @@ describe("advertising awareness", () => {
     expect(destinationOrganic).toBeGreaterThan(0);
 
     const impulseAd = Number(
-      effectiveAdvertisingReach(
-        signCount(3),
-        withType("impulse"),
-        "sunny",
-        basisPoints(0),
-      ),
+      effectiveAdvertisingReach(signCount(3), withType("impulse"), "sunny", basisPoints(0)),
     );
     const priceSensitiveAd = Number(
-      effectiveAdvertisingReach(
-        signCount(3),
-        withType("price-sensitive"),
-        "sunny",
-        basisPoints(0),
-      ),
+      effectiveAdvertisingReach(signCount(3), withType("price-sensitive"), "sunny", basisPoints(0)),
     );
     const regularAd = Number(
-      effectiveAdvertisingReach(
-        signCount(3),
-        withType("regular"),
-        "sunny",
-        basisPoints(0),
-      ),
+      effectiveAdvertisingReach(signCount(3), withType("regular"), "sunny", basisPoints(0)),
     );
     const destinationAd = Number(
-      effectiveAdvertisingReach(
-        signCount(3),
-        withType("destination"),
-        "sunny",
-        basisPoints(0),
-      ),
+      effectiveAdvertisingReach(signCount(3), withType("destination"), "sunny", basisPoints(0)),
     );
 
     expect(impulseAd).toBeGreaterThan(priceSensitiveAd);
@@ -206,14 +184,7 @@ describe("advertising awareness", () => {
         ),
       ).toBeLessThanOrEqual(10_000);
       expect(
-        Number(
-          effectiveAdvertisingReach(
-            signCount(40),
-            customer,
-            "hot-and-dry",
-            basisPoints(0),
-          ),
-        ),
+        Number(effectiveAdvertisingReach(signCount(40), customer, "hot-and-dry", basisPoints(0))),
       ).toBeLessThanOrEqual(10_000);
     }
   });

@@ -1,5 +1,5 @@
 import { Group, Scene } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   ambientPopulationFor,
@@ -393,7 +393,6 @@ describe("crowd motion", () => {
     }
   });
 
-
   it("carries authoritative customer identity through sampled passerby poses", () => {
     const beat: PasserbyBeat = Object.freeze({
       pedestrianIndex: 0,
@@ -426,11 +425,8 @@ describe("crowd motion", () => {
       signIndex: -1,
     });
     const sampleFor = (intentKind: "pass-through" | "price-reject" | "stockout") =>
-      createCrowdSimulation(
-        [Object.freeze({ ...baseBeat, intentKind })],
-        1,
-        6000,
-      ).sample(3300).poses[0];
+      createCrowdSimulation([Object.freeze({ ...baseBeat, intentKind })], 1, 6000).sample(3300)
+        .poses[0];
 
     const passThrough = sampleFor("pass-through");
     const priceReject = sampleFor("price-reject");

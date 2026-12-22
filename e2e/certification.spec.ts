@@ -1,6 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 
-test("Pages presentation retains semantic history when the shared project-site bundle is unavailable", async ({ page }) => {
+test("Pages presentation retains semantic history when the shared project-site bundle is unavailable", async ({
+  page,
+}) => {
   await page.route(
     "https://xtreemze.github.io/timeline/project-site/xtreemze-project-site.js",
     (route) => route.abort(),
@@ -10,8 +12,12 @@ test("Pages presentation retains semantic history when the shared project-site b
   await expect(page.getByRole("heading", { name: "Run your lemonade stand." })).toBeVisible();
   await expect(page.locator("xt-project-timeline")).toBeHidden();
   await expect(page.locator("xt-project-graph")).toBeHidden();
-  await expect(page.locator("[data-project-history-fallback]")).toContainText("Bob Jamison and MECC");
-  await expect(page.locator("[data-project-relationship-fallback]")).toContainText(/Charlie Kellner.*Apple II/i);
+  await expect(page.locator("[data-project-history-fallback]")).toContainText(
+    "Bob Jamison and MECC",
+  );
+  await expect(page.locator("[data-project-relationship-fallback]")).toContainText(
+    /Charlie Kellner.*Apple II/i,
+  );
 });
 
 const FORECAST_PRESENTATION_MS = 6000;

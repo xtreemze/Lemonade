@@ -1,12 +1,11 @@
 import { NullEngine } from "@babylonjs/core/Engines/nullEngine";
 import { Scene } from "@babylonjs/core/scene";
 import type { NeighborhoodPropertyTopology } from "@lemonade/scene/neighborhood-topology";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createBabylonPropertyAccessField } from "../src/babylon-property-access-field.js";
 
-const point = (x: number, z: number): Readonly<{ x: number; z: number }> =>
-  Object.freeze({ x, z });
+const point = (x: number, z: number): Readonly<{ x: number; z: number }> => Object.freeze({ x, z });
 
 const property = (
   role: string,

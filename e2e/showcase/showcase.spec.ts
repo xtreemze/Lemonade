@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import process from "node:process";
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
 import manifest from "./manifest.json" with { type: "json" };
 
@@ -61,6 +62,21 @@ const showcaseClockPause = new Date("2026-01-01T01:00:00.000Z");
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: showcaseClockStart });
   await page.addInitScript(() => {
+    // WebCodecs samples from its own callback after the scene has presented.
+    // Keep that drawing buffer readable in the showcase browser only.
+    const prototype = HTMLCanvasElement.prototype;
+    prototype.getContext = new Proxy(prototype.getContext, {
+      apply(target, canvas: HTMLCanvasElement, args: unknown[]) {
+        const [kind, options] = args;
+        if (canvas.id === "scene-canvas" && (kind === "webgl2" || kind === "webgl")) {
+          const attributes = typeof options === "object" ? options : {};
+          const preserved = { ...attributes, preserveDrawingBuffer: true };
+          return Reflect.apply(target, canvas, [kind, preserved]);
+        }
+        return Reflect.apply(target, canvas, args);
+      },
+    });
+
     const NativeAudioContext = window.AudioContext;
     const captureByContext = new WeakMap<BaseAudioContext, MediaStreamAudioDestinationNode>();
     const audioNodePrototype = AudioNode.prototype as unknown as {
@@ -351,10 +367,10 @@ const measureCaptureProfile = async (page: Page): Promise<CaptureProfile> => {
         animationFrame: number | null;
       };
     };
-    const state = {
+    const state: { frames: number; active: boolean; animationFrame: number | null } = {
       frames: 0,
       active: true,
-      animationFrame: null as number | null,
+      animationFrame: null,
     };
     const tick = (): void => {
       if (!state.active) {
@@ -386,7 +402,7 @@ const measureCaptureProfile = async (page: Page): Promise<CaptureProfile> => {
       cancelAnimationFrame(state.animationFrame);
     }
     const frames = state.frames;
-    delete scope.__lemonadeShowcaseFpsProbe;
+    Reflect.deleteProperty(scope, "__lemonadeShowcaseFpsProbe");
     return frames;
   });
 
@@ -491,6 +507,15 @@ const startCanvasFrameCapture = async (
           return;
         }
 
+        if (
+          document.hidden ||
+          !canvas.isConnected ||
+          canvas.width !== expectedWidth ||
+          canvas.height !== expectedHeight
+        ) {
+          encoderFailure = `Scene unavailable at frame ${String(state.frameIndex)}`;
+          throw new Error(encoderFailure);
+        }
         const frame = new VideoFrame(canvas, {
           timestamp: Math.round(state.frameIndex * frameDurationUs),
           duration: Math.round(frameDurationUs),
@@ -749,10 +774,10 @@ const recordFeature = async (
   const targetMs = Math.round(feature.durationSeconds * 1000);
   await page.clock.pauseAt(showcaseClockPause);
   const captureProfile = await measureCaptureProfile(page);
-  console.log(
+  process.stdout.write(
     `Showcase source profile ${formFactor}/${feature.id}: ${String(
       captureProfile.fps,
-    )} fps selected from ${captureProfile.measuredAnimationFrameFps.toFixed(2)} measured rAF fps.`,
+    )} fps selected from ${captureProfile.measuredAnimationFrameFps.toFixed(2)} measured rAF fps.\n`,
   );
   const audioInfo = await startAudioCapture(page);
   const audioStartedAt = Date.now();

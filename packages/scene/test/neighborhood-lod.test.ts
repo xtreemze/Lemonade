@@ -1,5 +1,5 @@
 import { LOD, PerspectiveCamera, Scene } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { populateNeighborhood } from "../src/neighborhood.js";
 import { DEFAULT_RESIDENTIAL_SEED } from "../src/residential-layout.js";
 import { sceneCameraComposition } from "../src/storyboard.js";

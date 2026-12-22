@@ -3,23 +3,24 @@
   "version": "0.0.0",
   "private": true,
   "description": "A modern revival of the classic Lemonade Stand business simulation",
-  "type": "module",
-  "packageManager": "pnpm@12.5.1",
-  "engines": {
-    "node": "24.x",
-    "pnpm": ">=12.5.1 <13"
+  "license": "UNLICENSED",
+  "author": "Carlos Velasco",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xtreemze/Lemonade.git"
   },
+  "type": "module",
   "scripts": {
     "dev": "pnpm --filter @lemonade/web dev",
     "build": "pnpm -r --if-present build",
     "typecheck": "tsc -p tsconfig.json --noEmit && pnpm -r --if-present typecheck",
-    "lint": "pnpm lint:biome && pnpm lint:antipatterns && pnpm lint:mobile-contract",
+    "lint": "pnpm --filter @lemonade/simulation build && pnpm lint:biome && pnpm lint:antipatterns && pnpm lint:mobile-contract",
     "lint:biome": "biome check --error-on-warnings --max-diagnostics=10000 .",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "fix": "biome check --write .",
     "fix:unsafe": "biome check --write --unsafe .",
-    "test": "pnpm -r --if-present test",
+    "test": "pnpm -r --workspace-concurrency=1 --if-present test",
     "test:e2e": "playwright test",
     "certify": "pnpm --filter @lemonade/simulation build && node scripts/certify.mjs",
     "certify:v4": "pnpm --filter @lemonade/simulation build && node scripts/certify-v4.mjs",
@@ -40,13 +41,13 @@
     "@biomejs/biome": "2.5.13",
     "@playwright/test": "^1.63.0",
     "@types/node": "^24.13.6",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.1"
+    "vite-plus": "catalog:"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/xtreemze/Lemonade.git"
+  "engines": {
+    "node": "24.x",
+    "pnpm": ">=12.5.1 <13"
   },
-  "author": "Carlos Velasco",
-  "license": "UNLICENSED"
+  "packageManager": "pnpm@12.5.1"
 }

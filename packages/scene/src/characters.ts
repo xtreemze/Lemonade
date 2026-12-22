@@ -60,9 +60,8 @@ export const characterProfileFor = (seed: number, index: number): CharacterProfi
   });
 };
 
-
 export const characterIdentityIndexForVisualSeed = (visualSeed: number): number =>
-  (Number.isFinite(visualSeed) ? Math.trunc(visualSeed) : 0) >>> 0 & 0x0f_ff;
+  ((Number.isFinite(visualSeed) ? Math.trunc(visualSeed) : 0) >>> 0) & 0x0f_ff;
 
 export const characterProfileForVisualSeed = (visualSeed: number): CharacterProfile => {
   const normalizedSeed = (Number.isFinite(visualSeed) ? Math.trunc(visualSeed) : 0) >>> 0;

@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pnpm --filter @lemonade/web exec vite build --base=/Lemonade/
+          pnpm --filter @lemonade/web exec vp build --base=/Lemonade/
           pnpm --filter @lemonade/web verify:pages-bundle
 
   quality:
@@ -147,14 +147,12 @@ jobs:
           cache: true
           install: false
       - run: pnpm install --frozen-lockfile
-      - name: Install coverage provider
-        run: pnpm add -Dw --lockfile=false --save-exact vitest@5.0.1 @vitest/coverage-v8@5.0.1
       - name: Run test coverage
         shell: bash
         run: |
           set -o pipefail
           mkdir -p artifacts/coverage
-          ./node_modules/.bin/vitest run apps/web/test packages/*/test \
+          pnpm exec vp test run --maxWorkers=2 apps/web/test packages/*/test \
             --coverage.enabled=true \
             --coverage.provider=v8 \
             --coverage.reporter=text \
@@ -200,13 +198,13 @@ jobs:
           install: false
       - run: pnpm install --frozen-lockfile
       - name: Build production Pages bundle
-        run: pnpm --filter @lemonade/web exec vite build --base=/Lemonade/
+        run: pnpm --filter @lemonade/web exec vp build --base=/Lemonade/
       - name: Run Lighthouse audit
         shell: bash
         run: |
           set -o pipefail
           mkdir -p artifacts/lighthouse
-          pnpm --filter @lemonade/web exec vite preview --base=/Lemonade/ --host 127.0.0.1 --port 4173 --strictPort \
+          pnpm --filter @lemonade/web exec vp preview --base=/Lemonade/ --host 127.0.0.1 --port 4173 --strictPort \
             > artifacts/lighthouse/preview.log 2>&1 &
           server_pid=$!
           trap 'kill "${server_pid}" 2>/dev/null || true' EXIT

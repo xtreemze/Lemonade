@@ -1,18 +1,14 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  Group,
+  type Group,
   Mesh,
   MeshStandardMaterial,
   type Object3D,
   SphereGeometry,
 } from "three";
 
-export type CharacterPresentationWeather =
-  | "sunny"
-  | "cloudy"
-  | "hot-and-dry"
-  | "thunderstorm";
+export type CharacterPresentationWeather = "sunny" | "cloudy" | "hot-and-dry" | "thunderstorm";
 
 export type CharacterWeatherPresentation = Readonly<{
   headAccessory: "none" | "sunglasses" | "sun-hat" | "rain-hood";
@@ -110,10 +106,7 @@ const clearRoot = (root: Group): void => {
   }
 };
 
-const addHeadAccessory = (
-  root: Group,
-  presentation: CharacterWeatherPresentation,
-): void => {
+const addHeadAccessory = (root: Group, presentation: CharacterWeatherPresentation): void => {
   if (presentation.headAccessory === "sunglasses") {
     const lensMaterial = material(0x20_2a_31);
     for (const direction of [-1, 1] as const) {
@@ -157,10 +150,7 @@ const addHeadAccessory = (
   }
 };
 
-const addBodyLayer = (
-  root: Group,
-  presentation: CharacterWeatherPresentation,
-): void => {
+const addBodyLayer = (root: Group, presentation: CharacterWeatherPresentation): void => {
   if (presentation.bodyLayer !== "raincoat") {
     return;
   }
@@ -172,10 +162,7 @@ const addBodyLayer = (
   root.add(coat);
 };
 
-const addCarriedAccessory = (
-  root: Group,
-  presentation: CharacterWeatherPresentation,
-): void => {
+const addCarriedAccessory = (root: Group, presentation: CharacterWeatherPresentation): void => {
   if (presentation.carriedAccessory === "umbrella") {
     const handle = mark(
       new Mesh(new CylinderGeometry(0.018, 0.018, 1.25, 8), material(0x38_3d_42)),

@@ -1,5 +1,5 @@
 import { type Object3D, Scene } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createAmbientLife } from "../src/ambient-life.js";
 
@@ -56,24 +56,20 @@ const exerciseDay = (
 };
 
 describe("long-session ambient actor lifecycle certification", () => {
-  it(
-    "reaches a stable renderer-object plateau across repeated days",
-    () => {
-      const scene = new Scene();
-      const ambient = createAmbientLife(scene, 0x5e_ed_12_34, []);
+  it("reaches a stable renderer-object plateau across repeated days", () => {
+    const scene = new Scene();
+    const ambient = createAmbientLife(scene, 0x5e_ed_12_34, []);
 
-      for (let day = 1; day <= 7; day += 1) {
-        exerciseDay(scene, ambient, day);
-      }
-      const plateauChildCount = scene.children.length;
+    for (let day = 1; day <= 7; day += 1) {
+      exerciseDay(scene, ambient, day);
+    }
+    const plateauChildCount = scene.children.length;
 
-      for (let day = 8; day <= 35; day += 1) {
-        exerciseDay(scene, ambient, day);
-        expect(scene.children.length).toBe(plateauChildCount);
-      }
-    },
-    15_000,
-  );
+    for (let day = 8; day <= 35; day += 1) {
+      exerciseDay(scene, ambient, day);
+      expect(scene.children.length).toBe(plateauChildCount);
+    }
+  }, 15_000);
 
   it("reclaims all ambient actor visibility when the scene becomes idle", () => {
     const scene = new Scene();

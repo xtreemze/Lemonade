@@ -1,5 +1,5 @@
 import { Mesh, MeshBasicMaterial, SphereGeometry } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { characterIdentityFor, decorateCharacterHead } from "../src/character-detail.js";
 import { characterProfileFor } from "../src/characters.js";

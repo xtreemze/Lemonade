@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { tallestAdultRenderedHeight, WORLD_SCALE } from "../src/world-scale.js";
 

@@ -151,8 +151,8 @@ const clearDecorationChildren = (root: Object3D): void => {
 export const clearCharacterDecorations = (root: Group, head: Mesh): void => {
   clearDecorationChildren(head);
   clearDecorationChildren(characterBodyDecorationRoot(root));
-  delete root.userData["characterGender"];
-  delete root.userData["characterAgeGroup"];
+  Reflect.deleteProperty(root.userData, "characterGender");
+  Reflect.deleteProperty(root.userData, "characterAgeGroup");
   root.userData["characterDecorated"] = false;
 };
 

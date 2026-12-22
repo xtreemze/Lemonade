@@ -25,7 +25,6 @@ import {
   writeSceneCameraZoomPreference,
 } from "./camera-zoom.js";
 import { type CharacterGeometrySet, createCharacterGeometrySet } from "./character-geometry.js";
-import type { CharacterProfile } from "./characters.js";
 import {
   buyerInteractionPose,
   type CharacterExpressionPose,
@@ -41,11 +40,12 @@ import {
   resetThreeCharacterPose,
   type ThreeCharacterRig,
 } from "./character-rig.js";
-import type { StreetMotion } from "./crowd-motion.js";
 import {
   type CharacterWeatherPresentation,
   syncCharacterWeatherPresentation,
 } from "./character-weather.js";
+import type { CharacterProfile } from "./characters.js";
+import type { StreetMotion } from "./crowd-motion.js";
 import {
   attachLemonadeCupToHand,
   type CupInventory,
@@ -299,13 +299,7 @@ const applyBuyerPose = (
     person.cup.visible = pose.rightHandOccupancy === "cup";
     applyPersonExpression(person, pose.expression, elapsedMs, index);
   } else if (phase === "departing") {
-    applyWalkingPose(
-      person,
-      travelDistance * weatherPresentation.gaitRate,
-      true,
-      elapsedMs,
-      index,
-    );
+    applyWalkingPose(person, travelDistance * weatherPresentation.gaitRate, true, elapsedMs, index);
   }
 
   applyWeatherPosture(person, weatherPresentation);

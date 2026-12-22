@@ -45,15 +45,13 @@ const browserBabylonEnginePreference = (): BabylonEnginePreference => {
   }
 };
 
-const createWebGPUEngine = async (
-  canvas: HTMLCanvasElement,
-): Promise<WebGPUEngine | null> => {
-  const { WebGPUEngine } = await import("@babylonjs/core/Engines/webgpuEngine");
-  if (!(await WebGPUEngine.IsSupportedAsync)) {
+const createWebGpuEngine = async (canvas: HTMLCanvasElement): Promise<WebGPUEngine | null> => {
+  const { WebGPUEngine: EngineConstructor } = await import("@babylonjs/core/Engines/webgpuEngine");
+  if (!(await EngineConstructor.IsSupportedAsync)) {
     return null;
   }
 
-  const engine = new WebGPUEngine(canvas, {
+  const engine = new EngineConstructor(canvas, {
     antialias: true,
     adaptToDeviceRatio: false,
   });
@@ -67,7 +65,7 @@ const createWebGPUEngine = async (
   }
 };
 
-const createWebGLEngine = (canvas: HTMLCanvasElement): Engine | null => {
+const createWebGlEngine = (canvas: HTMLCanvasElement): Engine | null => {
   try {
     return new Engine(
       canvas,
@@ -90,14 +88,14 @@ export const createBabylonEngineBackend = async (
 ): Promise<BabylonEngineBackend | null> => {
   for (const kind of babylonEnginePreferenceOrder(preference)) {
     if (kind === "webgpu") {
-      const engine = await createWebGPUEngine(canvas);
+      const engine = await createWebGpuEngine(canvas);
       if (engine !== null) {
         return Object.freeze({ kind, engine });
       }
       continue;
     }
 
-    const engine = createWebGLEngine(canvas);
+    const engine = createWebGlEngine(canvas);
     if (engine !== null) {
       return Object.freeze({ kind, engine });
     }

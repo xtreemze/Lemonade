@@ -19,13 +19,14 @@ const ORGANIC_CONFIDENCE_STEP_BPS = 100;
 const ORGANIC_SATISFACTION_MAX_ADJUSTMENT_BPS = 250;
 const ORGANIC_HISTORY_MAX_ADJUSTMENT_BPS = 500;
 
-const ORGANIC_TYPE_ADJUSTMENT_BPS: Readonly<Record<CustomerTraits["type"], number>> =
-  Object.freeze({
+const ORGANIC_TYPE_ADJUSTMENT_BPS: Readonly<Record<CustomerTraits["type"], number>> = Object.freeze(
+  {
     impulse: 0,
     "price-sensitive": 50,
     regular: 250,
     destination: 150,
-  });
+  },
+);
 
 const ADVERTISING_TYPE_MULTIPLIER_BPS: Readonly<Record<CustomerTraits["type"], number>> =
   Object.freeze({
@@ -97,10 +98,7 @@ const organicHistoryAdjustment = (context: OrganicAwarenessContext): number => {
     ((satisfaction - 5000) / 5000) * ORGANIC_SATISFACTION_MAX_ADJUSTMENT_BPS;
   return Math.min(
     ORGANIC_HISTORY_MAX_ADJUSTMENT_BPS,
-    Math.max(
-      -ORGANIC_HISTORY_MAX_ADJUSTMENT_BPS,
-      confidenceAdjustment + satisfactionAdjustment,
-    ),
+    Math.max(-ORGANIC_HISTORY_MAX_ADJUSTMENT_BPS, confidenceAdjustment + satisfactionAdjustment),
   );
 };
 

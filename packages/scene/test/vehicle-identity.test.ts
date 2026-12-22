@@ -1,5 +1,5 @@
 import { type Object3D, Scene } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createAmbientLife } from "../src/ambient-life.js";
 

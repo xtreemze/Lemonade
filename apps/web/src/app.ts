@@ -7,9 +7,9 @@ import {
   availableOperatingFunds,
   createInitialState,
   createSeededRandom,
-  dayNumber,
   type DayEnvironment,
   type DayResolution,
+  dayNumber,
   financeRulesForTier,
   type GameState,
   generateEnvironment,
@@ -24,9 +24,9 @@ import {
   predictableFixedObligations,
   type RandomSource,
   type Seed,
+  SIMULATION_RULESET_VERSION,
   seed,
   signCount,
-  SIMULATION_RULESET_VERSION,
   simulateDayV4,
   type V4DayResolution,
 } from "@lemonade/simulation";
@@ -148,9 +148,7 @@ const loadPersistence = (): Promise<PersistenceModule> => {
   return persistenceModulePromise;
 };
 
-const restoreEnvironmentRandom = (
-  snapshot: Pick<RunSnapshot, "seed" | "state">,
-): RandomSource => {
+const restoreEnvironmentRandom = (snapshot: Pick<RunSnapshot, "seed" | "state">): RandomSource => {
   const random = createSeededRandom(snapshot.seed);
   const currentDay = Number(snapshot.state.day);
   for (let day = 1; day <= currentDay; day += 1) {
@@ -1134,10 +1132,9 @@ export class LemonadeApp {
           : scenePhase === "forecast"
             ? WEATHER_FORECAST_DURATION_MS
             : 0,
-      customerOutcomes:
-        phase.kind === "report" && phase.rulesetVersion === SIMULATION_RULESET_VERSION
-          ? phase.resolution.market.outcomes
-          : undefined,
+      ...(phase.kind === "report" && phase.rulesetVersion === SIMULATION_RULESET_VERSION
+        ? { customerOutcomes: phase.resolution.market.outcomes }
+        : {}),
     });
   }
 }
