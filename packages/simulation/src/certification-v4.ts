@@ -1,16 +1,10 @@
 import { advertisingBaseReach } from "./advertising.js";
 import type { MarketMemory } from "./audience.js";
-import { LEGACY_SIGN_COST_CENTS } from "./legacy.js";
-import { neutralMarketMemory, nextMarketMemory } from "./memory.js";
 import { certifyDailyResolution } from "./certification.js";
 import { neutralEnvironment } from "./environment.js";
-import type {
-  DailyLedgerEntry,
-  DayDecision,
-  DayEnvironment,
-  GameState,
-  Weather,
-} from "./model.js";
+import { LEGACY_SIGN_COST_CENTS } from "./legacy.js";
+import { neutralMarketMemory, nextMarketMemory } from "./memory.js";
+import type { DailyLedgerEntry, DayDecision, DayEnvironment, GameState, Weather } from "./model.js";
 import {
   basisPoints,
   dayNumber,
@@ -35,12 +29,7 @@ export const V4_CERTIFICATION_SEEDS = Object.freeze([
 ] as const);
 
 const PRICE_POINTS_CENTS = Object.freeze([50, 100, 150, 200, 250, 299] as const);
-const WEATHER_KINDS = Object.freeze([
-  "sunny",
-  "cloudy",
-  "hot-and-dry",
-  "thunderstorm",
-] as const);
+const WEATHER_KINDS = Object.freeze(["sunny", "cloudy", "hot-and-dry", "thunderstorm"] as const);
 
 export type V4AdvertisingPoint = Readonly<{
   signs: number;
@@ -310,20 +299,19 @@ const bestPoint = (
   if (first === undefined) {
     return fail("price probe is empty");
   }
-  return points.slice(1).reduce(
-    (best, point) =>
-      selector(point) > selector(best) ||
-      (selector(point) === selector(best) && point.priceCents < best.priceCents)
-        ? point
-        : best,
-    first,
-  );
+  return points
+    .slice(1)
+    .reduce(
+      (best, point) =>
+        selector(point) > selector(best) ||
+        (selector(point) === selector(best) && point.priceCents < best.priceCents)
+          ? point
+          : best,
+      first,
+    );
 };
 
-const priceProbe = (
-  weather: Weather["kind"],
-  seeds: readonly number[],
-): V4PriceWeatherProbe => {
+const priceProbe = (weather: Weather["kind"], seeds: readonly number[]): V4PriceWeatherProbe => {
   const state = stateAtScale(1);
   const environment = environmentForWeather(weather);
   const points = Object.freeze(
@@ -457,7 +445,9 @@ const inventoryProbe = (seeds: readonly number[]): V4InventoryProbe => {
       neutralMarketMemory(),
     );
     certifyResolution(overproduction);
-    excessPressureAfterOverproductionBps.push(Number(overproduction.market.memoryAfter.excessPressure));
+    excessPressureAfterOverproductionBps.push(
+      Number(overproduction.market.memoryAfter.excessPressure),
+    );
   }
 
   return Object.freeze({
@@ -531,9 +521,7 @@ export const runV4BalanceCertification = (
   const advertising = Object.freeze(
     ([1, 2, 3, 4] as const).map((level) => advertisingProbe(level, seedValues)),
   );
-  const price = Object.freeze(
-    WEATHER_KINDS.map((weather) => priceProbe(weather, seedValues)),
-  );
+  const price = Object.freeze(WEATHER_KINDS.map((weather) => priceProbe(weather, seedValues)));
 
   return Object.freeze({
     rulesetVersion: SIMULATION_RULESET_VERSION,
@@ -577,11 +565,9 @@ export const assertV4BalanceCertification = (report: V4BalanceCertificationRepor
       const midpoint = Math.ceil(baseMarginals.length / 2);
       const firstHalf = baseMarginals.slice(0, midpoint);
       const secondHalf = baseMarginals.slice(midpoint);
-      const firstAverage =
-        firstHalf.reduce((total, value) => total + value, 0) / firstHalf.length;
+      const firstAverage = firstHalf.reduce((total, value) => total + value, 0) / firstHalf.length;
       const secondAverage =
-        secondHalf.reduce((total, value) => total + value, 0) /
-        Math.max(1, secondHalf.length);
+        secondHalf.reduce((total, value) => total + value, 0) / Math.max(1, secondHalf.length);
       requireInvariant(
         firstAverage >= secondAverage,
         `L${String(level.level)} advertising reach is not generally saturating`,
@@ -651,7 +637,8 @@ export const assertV4BalanceCertification = (report: V4BalanceCertificationRepor
   );
   requireInvariant(
     report.inventory.stockoutPressureAfterRecoveryBps.every(
-      (value, index) => value <= (report.inventory.stockoutPressureAfterShortageBps[index] ?? value),
+      (value, index) =>
+        value <= (report.inventory.stockoutPressureAfterShortageBps[index] ?? value),
     ),
     "stockout pressure failed to recover after a well-supplied day",
   );

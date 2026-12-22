@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import process from "node:process";
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
 import manifest from "./manifest.json" with { type: "json" };
 
@@ -351,10 +352,10 @@ const measureCaptureProfile = async (page: Page): Promise<CaptureProfile> => {
         animationFrame: number | null;
       };
     };
-    const state = {
+    const state: { frames: number; active: boolean; animationFrame: number | null } = {
       frames: 0,
       active: true,
-      animationFrame: null as number | null,
+      animationFrame: null,
     };
     const tick = (): void => {
       if (!state.active) {
@@ -386,7 +387,7 @@ const measureCaptureProfile = async (page: Page): Promise<CaptureProfile> => {
       cancelAnimationFrame(state.animationFrame);
     }
     const frames = state.frames;
-    delete scope.__lemonadeShowcaseFpsProbe;
+    Reflect.deleteProperty(scope, "__lemonadeShowcaseFpsProbe");
     return frames;
   });
 
@@ -749,10 +750,10 @@ const recordFeature = async (
   const targetMs = Math.round(feature.durationSeconds * 1000);
   await page.clock.pauseAt(showcaseClockPause);
   const captureProfile = await measureCaptureProfile(page);
-  console.log(
+  process.stdout.write(
     `Showcase source profile ${formFactor}/${feature.id}: ${String(
       captureProfile.fps,
-    )} fps selected from ${captureProfile.measuredAnimationFrameFps.toFixed(2)} measured rAF fps.`,
+    )} fps selected from ${captureProfile.measuredAnimationFrameFps.toFixed(2)} measured rAF fps.\n`,
   );
   const audioInfo = await startAudioCapture(page);
   const audioStartedAt = Date.now();

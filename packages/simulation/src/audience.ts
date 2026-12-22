@@ -1,7 +1,7 @@
+import type { Weather } from "./model.js";
 import type { BasisPoints, CustomerId, DayNumber, MoneyCents, Seed } from "./primitives.js";
 import { basisPoints, customerId, moneyCents, seed } from "./primitives.js";
 import { createSeededRandom, type RandomSource } from "./rng.js";
-import type { Weather } from "./model.js";
 import type { OperatingScaleLevel } from "./scale.js";
 
 export type CustomerType = "impulse" | "price-sensitive" | "regular" | "destination";
@@ -191,11 +191,7 @@ const STORM_TYPE_SELECTION_BIAS: Readonly<Record<CustomerType, number>> = Object
   destination: -0.1,
 });
 
-const stormSelectionScore = (
-  runSeed: Seed,
-  day: DayNumber,
-  id: CustomerId,
-): number => {
+const stormSelectionScore = (runSeed: Seed, day: DayNumber, id: CustomerId): number => {
   const baseline = createMarketRandom(runSeed, "audience-selection", {
     day,
     customerId: id,

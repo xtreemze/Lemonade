@@ -678,8 +678,7 @@ export const populateNeighborhood = (
       );
       roadSegments += 2;
     }
-    const color =
-      RESIDENTIAL_HOUSE_PALETTE[property.color] ?? RESIDENTIAL_HOUSE_PALETTE[0];
+    const color = RESIDENTIAL_HOUSE_PALETTE[property.color] ?? RESIDENTIAL_HOUSE_PALETTE[0];
     const home = houseLod(
       property.houseX,
       property.houseZ,

@@ -65,7 +65,6 @@ export const createPurchaseFeedbackSchedule = (
   );
 };
 
-
 export const createAuthoritativePurchaseFeedbackSchedule = (
   outcomes: readonly AuthoritativePurchaseFeedbackOutcome[],
   durationValueMs: number,

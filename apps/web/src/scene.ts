@@ -93,10 +93,7 @@ type SceneFactory = (
   canvas: HTMLCanvasElement,
   initialState: LemonsvilleSceneState,
   options?: LemonsvilleSceneOptions,
-) =>
-  | LemonsvilleSceneController
-  | null
-  | Promise<LemonsvilleSceneController | null>;
+) => LemonsvilleSceneController | null | Promise<LemonsvilleSceneController | null>;
 
 type SceneRuntime = Readonly<{
   createLemonsvilleScene: SceneFactory;

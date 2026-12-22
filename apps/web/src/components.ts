@@ -75,7 +75,7 @@ export class LemonadeRunTools extends LitElement {
     }
   };
 
-  #resetPending = false;
+  #resetPending: boolean = false;
 
   async #requestReset(): Promise<void> {
     if (this.#resetPending || !this.model.persistenceEnabled) {

@@ -21,6 +21,7 @@
     .wrap { width:min(1180px,calc(100% - 32px)); margin-inline:auto; }
     header { position:sticky; top:0; z-index:5; padding:1rem 0; border-bottom:2px solid #211d14; background:rgb(255 249 228 / 88%); backdrop-filter:blur(12px); }
     nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1rem; }
+    h1,h2,h3,p,ol,ul { margin-top:0; }
     nav ul { order:3; display:flex; width:100%; min-width:0; flex-wrap:wrap; gap:.55rem .9rem; margin:0; padding:0; list-style:none; font-weight:800; }
     .brand { font-family:ui-monospace,Menlo,monospace; font-weight:950; letter-spacing:-.06em; text-transform:uppercase; text-decoration:none; }
     .play { padding:.7rem 1rem; border:2px solid #211d14; background:#236f5e; color:#fff9e4; box-shadow:4px 4px 0 #211d14; text-decoration:none; font-weight:900; white-space:nowrap; }
@@ -28,7 +29,6 @@
     section { padding:clamp(3.5rem,7vw,6.5rem) 0; }
     .hero { padding-top:clamp(3.5rem,8vw,7rem); display:grid; gap:2rem; }
     .eyebrow { margin:0 0 .65rem; color:#3f5944; font-size:.76rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
-    h1,h2,h3,p,ol,ul { margin-top:0; }
     h1 { max-width:10ch; margin-bottom:1rem; font-family:ui-monospace,Menlo,monospace; font-size:clamp(3rem,10vw,7.2rem); line-height:.85; letter-spacing:-.09em; text-transform:uppercase; }
     h2 { max-width:14ch; font-size:clamp(2rem,5vw,4.5rem); line-height:.92; letter-spacing:-.055em; }
     h3 { font-size:1.2rem; }
@@ -303,23 +303,23 @@
           hidden
           aria-label="Lemonade Stand history overview"
         ></xt-project-timeline>
-        <div class="history" data-project-history-fallback aria-label="Lemonade Stand history timeline">
+        <article class="history" data-project-history-fallback aria-label="Lemonade Stand history timeline">
           <article class="event"><div class="year">1973</div><h3>Bob Jamison and MECC</h3><p>Bob Jamison created the original Lemonade Stand program at the Minnesota Educational Computing Consortium for time-shared computer systems.</p></article>
           <article class="event"><div class="year">1979</div><h3>Apple II adaptation</h3><p>Charlie Kellner adapted the program for the Apple II, bringing the business exercise into the early personal-computer classroom.</p></article>
           <article class="event"><div class="year">1980s</div><h3>Computer-lab learning</h3><p>Apple II computers became familiar school lab machines, where students learned by trying software, comparing results, and taking turns around shared screens.</p></article>
           <article class="event"><div class="year">Today</div><h3>Lemonade</h3><p>The modern revival keeps the small daily decision surface while making the neighborhood, customers, weather, reports, and progression visible around it.</p></article>
-        </div>
+        </article>
         <xt-project-graph
           id="lemonade-history-graph"
           hidden
           aria-label="Lemonade Stand historical relationships"
         ></xt-project-graph>
-        <div class="relationship-fallback" data-project-relationship-fallback aria-label="Historical relationships">
+        <article class="relationship-fallback" data-project-relationship-fallback aria-label="Historical relationships">
           <p><strong>Bob Jamison → MECC:</strong> original educational business simulation.</p>
           <p><strong>Charlie Kellner → Apple II:</strong> 1979 adaptation for classroom microcomputers.</p>
           <p><strong>MECC → school computer labs:</strong> educational software reached shared classroom machines.</p>
           <p><strong>Apple II → modern revival:</strong> the compact decision loop remains the design reference.</p>
-        </div>
+        </article>
         <figure class="lab">
           <img src="/Lemonade/learn/apple-ii-lab.svg" alt="Interpretive late-1970s school Apple II computer lab with students and a foreground machine loading Lemonade Stand from a floppy disk" />
           <figcaption class="caption">An interpretive Apple II-era classroom scene: shared machines, CRT displays, floppy disks, and a short program that turns a few choices into an immediate result.</figcaption>
@@ -350,7 +350,7 @@
     async function hydrateProjectHistory() {
       const timeline = document.querySelector("#lemonade-history-timeline");
       const graph = document.querySelector("#lemonade-history-graph");
-      if (!(timeline instanceof HTMLElement) || !(graph instanceof HTMLElement)) return;
+      if (!((timeline instanceof HTMLElement) && (graph instanceof HTMLElement))) { return; }
 
       try {
         await import(/* @vite-ignore */ projectSiteUrl);
