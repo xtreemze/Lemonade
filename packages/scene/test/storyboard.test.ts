@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Vector3 } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { characterProfileFor } from "../src/characters.js";
 import { SELLER_Z } from "../src/stand-anchors.js";

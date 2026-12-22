@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { STAND_LAYOUT, standCounterBounds } from "../src/stand-layout.js";
 import { tallestAdultRenderedHeight, WORLD_SCALE } from "../src/world-scale.js";

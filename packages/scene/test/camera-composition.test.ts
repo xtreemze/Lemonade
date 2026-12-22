@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { SIMULATION_CAMERA_ZOOM, sceneCameraComposition } from "../src/storyboard.js";
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   blinkAmountAt,
@@ -67,9 +67,9 @@ describe("renderer-neutral character model", () => {
   });
 
   it("models renderer-neutral service interactions without renderer-owned joint mutations", () => {
-    const gardening = serviceInteractionPose("gardening", 1_250);
-    const gardeningLater = serviceInteractionPose("gardening", 1_500);
-    const mailbox = serviceInteractionPose("mailbox", 1_250);
+    const gardening = serviceInteractionPose("gardening", 1250);
+    const gardeningLater = serviceInteractionPose("gardening", 1500);
+    const mailbox = serviceInteractionPose("mailbox", 1250);
 
     expect(gardening.arms[0].shoulder.rotation.x).toBeLessThan(-1);
     expect(gardening.arms[1].elbow.rotation.x).toBeLessThan(-0.5);
@@ -108,14 +108,14 @@ describe("renderer-neutral character model", () => {
 
   it("composes seller breathing and serving through renderer-neutral pose channels", () => {
     const confidence = sellerConfidencePose(3);
-    const staticPose = sellerPresentationPose(3, 2_500, {
+    const staticPose = sellerPresentationPose(3, 2500, {
       animated: false,
       serving: true,
     });
-    const breathing = sellerPresentationPose(3, 2_500, {
+    const breathing = sellerPresentationPose(3, 2500, {
       animated: true,
     });
-    const serving = sellerPresentationPose(3, 2_500, {
+    const serving = sellerPresentationPose(3, 2500, {
       animated: true,
       serving: true,
     });
@@ -139,9 +139,9 @@ describe("renderer-neutral character model", () => {
 
   it("composes deterministic blink and gaze without mutating semantic expression inputs", () => {
     const base = buyerInteractionPose("drinking", 4).expression;
-    const first = characterExpressionAt(base, 0x51_a7, 2_500);
-    const repeated = characterExpressionAt(base, 0x51_a7, 2_500);
-    const later = characterExpressionAt(base, 0x51_a7, 5_500);
+    const first = characterExpressionAt(base, 0x51_a7, 2500);
+    const repeated = characterExpressionAt(base, 0x51_a7, 2500);
+    const later = characterExpressionAt(base, 0x51_a7, 5500);
 
     expect(repeated).toEqual(first);
     expect(base.blink).toBe(0);
@@ -156,8 +156,8 @@ describe("renderer-neutral character model", () => {
 
   it("changes gaze continuously across deterministic target boundaries", () => {
     const base = neutralCharacterPose().expression;
-    const beforeBoundary = characterExpressionAt(base, 0x51_a7, 1_462);
-    const afterBoundary = characterExpressionAt(base, 0x51_a7, 1_464);
+    const beforeBoundary = characterExpressionAt(base, 0x51_a7, 1462);
+    const afterBoundary = characterExpressionAt(base, 0x51_a7, 1464);
 
     expect(Math.abs(afterBoundary.gazeX - beforeBoundary.gazeX)).toBeLessThan(0.01);
     expect(Math.abs(afterBoundary.gazeY - beforeBoundary.gazeY)).toBeLessThan(0.01);

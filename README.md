@@ -263,3 +263,13 @@ The revival uses original presentation and synthesizes the weather melodies proc
 ## License
 
 Lemonade is proprietary software. **All rights reserved.** No permission is granted to use, copy, modify, distribute, host, deploy, or create derivative works without prior express written permission from the copyright holder. See [`LICENSE`](LICENSE) for the controlling terms.
+
+### Workspace tooling
+
+Use Node 24 and the pinned pnpm version. Run `pnpm install --frozen-lockfile`,
+then `pnpm dev`, `pnpm build` or `pnpm test`. These scripts use the workspace
+Vite+ CLI for the web app and Vitest suites. For a focused run use
+`pnpm --filter @lemonade/web exec vp test run`. Import test APIs from
+`vite-plus/test`. Keep the coverage provider aligned with the Vitest version
+bundled by Vite+ when updating the catalog. Biome remains the required formatter
+and linter alongside the repository's custom policy checks.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { BUYER_WALK_SPEED, buyerMotionAt } from "../src/buyer-motion.js";
 import { STAND_WORLD_Z } from "../src/stand-anchors.js";

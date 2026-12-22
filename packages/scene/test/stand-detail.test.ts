@@ -1,6 +1,6 @@
 import type { Mesh } from "three";
 import { Box3, Group } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   populateStand,

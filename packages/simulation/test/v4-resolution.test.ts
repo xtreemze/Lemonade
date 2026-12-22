@@ -1,10 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   basisPoints,
   createInitialState,
-  dayNumber,
+  type DailyLedgerEntry,
+  type DayDecision,
+  type DayEnvironment,
   DecisionOutsideOperatingScaleError,
+  dayNumber,
+  type GameState,
   glassCount,
   moneyCents,
   neutralEnvironment,
@@ -15,10 +19,6 @@ import {
   signedMoneyCents,
   simulateDayV4,
   UnaffordableDecisionError,
-  type DailyLedgerEntry,
-  type DayDecision,
-  type DayEnvironment,
-  type GameState,
 } from "../src/index.js";
 
 const decision = (glasses: number, signs: number, priceCents: number): DayDecision =>
@@ -39,7 +39,6 @@ const stormEnvironment = (): DayEnvironment => {
     event: neutral.event,
   });
 };
-
 
 const stateAtScale = (level: 1 | 2 | 3 | 4): GameState => {
   const initial = createInitialState();
@@ -127,14 +126,18 @@ describe("v4 customer-funnel day resolution", () => {
 
     expect(result.market.summary.purchased).toBeLessThanOrEqual(1);
     expect(Number(result.entry.sold)).toBe(result.market.summary.purchased);
-    expect(result.market.outcomes.filter((outcome) => outcome.fulfillment.kind === "purchased"))
-      .toHaveLength(result.market.summary.purchased);
-    expect(result.market.outcomes.filter((outcome) => outcome.fulfillment.kind === "stockout"))
-      .toHaveLength(result.market.summary.stockout);
+    expect(
+      result.market.outcomes.filter((outcome) => outcome.fulfillment.kind === "purchased"),
+    ).toHaveLength(result.market.summary.purchased);
+    expect(
+      result.market.outcomes.filter((outcome) => outcome.fulfillment.kind === "stockout"),
+    ).toHaveLength(result.market.summary.stockout);
 
     const saleIndices = result.market.outcomes
       .filter((outcome) => outcome.fulfillment.kind === "purchased")
-      .map((outcome) => (outcome.fulfillment.kind === "purchased" ? outcome.fulfillment.saleIndex : -1));
+      .map((outcome) =>
+        outcome.fulfillment.kind === "purchased" ? outcome.fulfillment.saleIndex : -1,
+      );
     expect(saleIndices).toEqual(saleIndices.map((_, index) => index));
   });
 
@@ -144,23 +147,13 @@ describe("v4 customer-funnel day resolution", () => {
     const runSeed = seed(919_191);
     const memory = neutralMarketMemory();
 
-    const sunny = simulateDayV4(
-      state,
-      inputDecision,
-      neutralEnvironment(),
-      runSeed,
-      memory,
-    );
-    const storm = simulateDayV4(
-      state,
-      inputDecision,
-      stormEnvironment(),
-      runSeed,
-      memory,
-    );
+    const sunny = simulateDayV4(state, inputDecision, neutralEnvironment(), runSeed, memory);
+    const storm = simulateDayV4(state, inputDecision, stormEnvironment(), runSeed, memory);
 
     expect(storm.market.summary.audience).toBe(sunny.market.summary.audience);
-    expect(storm.market.audience.customerIds).toHaveLength(sunny.market.audience.customerIds.length);
+    expect(storm.market.audience.customerIds).toHaveLength(
+      sunny.market.audience.customerIds.length,
+    );
   });
 
   it("updates compact market memory from the authoritative funnel", () => {
@@ -182,8 +175,6 @@ describe("v4 customer-funnel day resolution", () => {
     expect(Number(result.market.memoryAfter.satisfaction)).toBeGreaterThanOrEqual(0);
     expect(Number(result.market.memoryAfter.satisfaction)).toBeLessThanOrEqual(10_000);
   });
-
-
 
   it("rejects invalid decisions before resolving the market funnel", () => {
     expect(() =>
@@ -234,9 +225,9 @@ describe("v4 customer-funnel day resolution", () => {
     expect(Number(result.entry.sold)).toBe(0);
     expect(Number(result.entry.revenue)).toBe(0);
     expect(result.market.summary.stockout).toBe(result.market.summary.willing);
-    expect(
-      result.market.outcomes.some((outcome) => outcome.fulfillment.kind === "stockout"),
-    ).toBe(result.market.summary.willing > 0);
+    expect(result.market.outcomes.some((outcome) => outcome.fulfillment.kind === "stockout")).toBe(
+      result.market.summary.willing > 0,
+    );
   });
 
   it("never invents advertising awareness when the player bought no signs", () => {
@@ -249,9 +240,9 @@ describe("v4 customer-funnel day resolution", () => {
     );
 
     expect(result.market.summary.advertisingAware).toBe(0);
-    expect(
-      result.market.outcomes.some((outcome) => outcome.awareness.kind === "advertising"),
-    ).toBe(false);
+    expect(result.market.outcomes.some((outcome) => outcome.awareness.kind === "advertising")).toBe(
+      false,
+    );
   });
 
   it("accepts the exact maximum decision envelope at every operating scale", () => {
@@ -308,7 +299,6 @@ describe("v4 customer-funnel day resolution", () => {
     expect(Number(exactResult.entry.sold)).toBe(exactResult.market.summary.willing);
   });
 
-
   it("carries market memory explicitly across consecutive v4 days", () => {
     const runSeed = seed(0x55_aa_55_aa);
     const first = simulateDayV4(
@@ -351,7 +341,9 @@ describe("v4 customer-funnel day resolution", () => {
       first.market.memoryAfter,
     );
 
-    const firstById = new Map(first.market.outcomes.map((outcome) => [Number(outcome.id), outcome]));
+    const firstById = new Map(
+      first.market.outcomes.map((outcome) => [Number(outcome.id), outcome]),
+    );
     const recurring = second.market.outcomes.filter((outcome) => firstById.has(Number(outcome.id)));
 
     expect(recurring.length).toBeGreaterThan(0);

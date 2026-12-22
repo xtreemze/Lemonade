@@ -7,7 +7,7 @@ import {
   signCount,
   signedMoneyCents,
 } from "@lemonade/simulation";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { projectLedger, sellThroughBasisPoints } from "../src/ledger.js";
 

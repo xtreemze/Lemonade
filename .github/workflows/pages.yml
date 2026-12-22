@@ -84,7 +84,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build project-page bundle
-        run: pnpm --filter @lemonade/web exec vite build --base=/Lemonade/
+        run: pnpm --filter @lemonade/web exec vp build --base=/Lemonade/
 
       - name: Restore certified showcase artifact
         env:

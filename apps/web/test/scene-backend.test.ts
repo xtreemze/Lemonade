@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { SCENE_BACKEND_STORAGE_KEY, sceneBackendFromStorage } from "../src/scene-backend.js";
 

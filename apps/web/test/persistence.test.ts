@@ -15,7 +15,7 @@ import {
   simulateDay,
   simulateDayV4,
 } from "@lemonade/simulation";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   createRunSaveDocument,
@@ -223,7 +223,6 @@ describe("run persistence", () => {
     expect(restored.state).toEqual(createDecidingFixture().state);
   });
 
-
   it("migrates schema version 2 deciding saves to an explicit neutral v4 boundary", () => {
     const legacy = createLegacyReportFixture();
     const legacyNext =
@@ -369,7 +368,6 @@ describe("run persistence", () => {
       }),
     ).toThrow(/requires/);
   });
-
 
   it("rejects unknown current ruleset metadata", () => {
     const document = createRunSaveDocument(createDecidingFixture());

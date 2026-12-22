@@ -4,7 +4,7 @@ import {
   generateEnvironment,
   seed,
 } from "@lemonade/simulation";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createLemonsvilleSceneState } from "../src/scene.js";
 

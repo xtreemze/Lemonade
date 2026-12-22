@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   createAuthoritativePurchaseFeedbackSchedule,
@@ -33,7 +33,6 @@ describe("purchase feedback schedule", () => {
   });
 });
 
-
 describe("authoritative purchase feedback schedule", () => {
   const outcome = (
     id: number,
@@ -66,10 +65,7 @@ describe("authoritative purchase feedback schedule", () => {
   it("samples dense authoritative purchase days across the full sale span", () => {
     const outcomes = Object.freeze(
       Array.from({ length: 400 }, (_, saleIndex) =>
-        outcome(
-          1000 + saleIndex,
-          Object.freeze({ kind: "purchased" as const, saleIndex }),
-        ),
+        outcome(1000 + saleIndex, Object.freeze({ kind: "purchased" as const, saleIndex })),
       ),
     );
 

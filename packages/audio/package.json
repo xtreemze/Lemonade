@@ -9,10 +9,10 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
+    "test": "vp test run",
     "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
-    "vitest": "^5.0.1"
+    "vite-plus": "catalog:"
   }
 }

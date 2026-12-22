@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   assertCustomerOutcomeConsistency,
@@ -91,7 +91,6 @@ describe("audience identity and selection", () => {
   });
 });
 
-
 describe("weather-conditioned audience selection", () => {
   it("keeps audience size and neighborhood size independent from weather", () => {
     const runSeed = seed(0x44_33_22_11);
@@ -115,9 +114,9 @@ describe("weather-conditioned audience selection", () => {
       weather: "thunderstorm" as const,
     });
 
-    expect(
+    expect(dayAudienceForWeather(input.runSeed, input.day, input.level, input.weather)).toEqual(
       dayAudienceForWeather(input.runSeed, input.day, input.level, input.weather),
-    ).toEqual(dayAudienceForWeather(input.runSeed, input.day, input.level, input.weather));
+    );
   });
 
   it("keeps storm selection bounded instead of replacing the whole audience", () => {
@@ -146,14 +145,12 @@ describe("weather-conditioned audience selection", () => {
 
       for (const id of sunny.customerIds) {
         const traits = customerTraitsFor(runSeed, id);
-        sunnyPreferred +=
-          traits.type === "regular" || traits.type === "destination" ? 1 : 0;
+        sunnyPreferred += traits.type === "regular" || traits.type === "destination" ? 1 : 0;
         sunnyImpulse += traits.type === "impulse" ? 1 : 0;
       }
       for (const id of storm.customerIds) {
         const traits = customerTraitsFor(runSeed, id);
-        stormPreferred +=
-          traits.type === "regular" || traits.type === "destination" ? 1 : 0;
+        stormPreferred += traits.type === "regular" || traits.type === "destination" ? 1 : 0;
         stormImpulse += traits.type === "impulse" ? 1 : 0;
       }
     }

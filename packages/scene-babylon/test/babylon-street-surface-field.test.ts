@@ -4,18 +4,13 @@ import type {
   NeighborhoodRoadSegment,
   NeighborhoodSidewalkSegment,
 } from "@lemonade/scene/neighborhood-topology";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createBabylonStreetSurfaceField } from "../src/babylon-street-surface-field.js";
 
-const point = (x: number, z: number): Readonly<{ x: number; z: number }> =>
-  Object.freeze({ x, z });
+const point = (x: number, z: number): Readonly<{ x: number; z: number }> => Object.freeze({ x, z });
 
-const road = (
-  streetId: string,
-  segmentIndex: number,
-  x: number,
-): NeighborhoodRoadSegment =>
+const road = (streetId: string, segmentIndex: number, x: number): NeighborhoodRoadSegment =>
   Object.freeze({
     id: `road:${streetId}:${String(segmentIndex)}`,
     streetId,
@@ -28,11 +23,7 @@ const road = (
     rotationY: 0.2,
   });
 
-const sidewalk = (
-  streetId: string,
-  segmentIndex: number,
-  x: number,
-): NeighborhoodSidewalkSegment =>
+const sidewalk = (streetId: string, segmentIndex: number, x: number): NeighborhoodSidewalkSegment =>
   Object.freeze({
     id: `sidewalk:${streetId}:${String(segmentIndex)}`,
     streetId,

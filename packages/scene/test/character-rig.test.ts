@@ -1,5 +1,5 @@
 import { Group, Vector3 } from "three";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { decorateCharacter } from "../src/character-detail.js";
 import { createCharacterGeometrySet } from "../src/character-geometry.js";
@@ -60,7 +60,6 @@ describe("shared Three procedural character rig", () => {
       rig.root.children.some((child) => child.userData["sceneRole"] === "garment-detail"),
     ).toBe(false);
   });
-
 
   it("rebinds a composed person wrapper using its stable root and live profile", () => {
     const geometries = createCharacterGeometrySet();

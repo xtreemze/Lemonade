@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   createNeighborhoodMobilitySystem,
@@ -137,7 +137,7 @@ describe("unified neighborhood mobility", () => {
       const displacement = Math.hypot(current.x - previous.x, current.z - previous.z);
       expect(displacement).toBeLessThanOrEqual(0.07);
       expect(current.speed).toBeLessThanOrEqual(1.32);
-      expect((current.travelDistance ?? 0) + 0.000001).toBeGreaterThanOrEqual(
+      expect((current.travelDistance ?? 0) + 0.000_001).toBeGreaterThanOrEqual(
         previous.travelDistance ?? 0,
       );
     }
@@ -375,7 +375,7 @@ describe("unified neighborhood mobility", () => {
       }
       const displacement = Math.hypot(current.x - previous.x, current.z - previous.z);
       expect(displacement).toBeLessThanOrEqual(0.075);
-      expect((current.travelDistance ?? 0) + 0.000001).toBeGreaterThanOrEqual(
+      expect((current.travelDistance ?? 0) + 0.000_001).toBeGreaterThanOrEqual(
         previous.travelDistance ?? 0,
       );
     }
