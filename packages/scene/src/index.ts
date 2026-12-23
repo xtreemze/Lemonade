@@ -74,6 +74,7 @@ import type {
   SceneWeather,
 } from "./scene-state.js";
 import { createAdvertisingSignField } from "./sign-field.js";
+import { signGlanceYaw } from "./sign-glance.js";
 import { SELLER_Z, STAND_WORLD_Z } from "./stand-anchors.js";
 import type { StandDetailController } from "./stand-detail.js";
 import {
@@ -829,6 +830,28 @@ export const createLemonsvilleScene = (
     applyCameraShot(state.phase === "forecast" ? "forecast" : "stand");
   };
 
+  const headShare = 0.75;
+  const applySignGlance = (
+    person: PersonRig,
+    beat: Readonly<{ seesAdvertisement?: boolean; signIndex?: number }>,
+  ): void => {
+    if (!beat.seesAdvertisement || beat.signIndex === undefined || state.reducedMotion) {
+      return;
+    }
+    const sign = signs[beat.signIndex]?.root;
+    if (sign?.visible !== true) {
+      return;
+    }
+    const yaw = signGlanceYaw(
+      person.root.position,
+      person.root.rotation.y,
+      sign.position,
+      state.weather === "thunderstorm",
+    );
+    person.headPivot.rotation.y += yaw * headShare;
+    person.chest.rotation.y += yaw * (1 - headShare);
+  };
+
   const animateBuyers = (elapsedMs: number): number => {
     const activeBuyerPositions: { x: number; z: number }[] = [];
 
@@ -906,6 +929,9 @@ export const createLemonsvilleScene = (
         elapsedMs,
         weatherPresentation,
       );
+      if (motion.phase === "approaching") {
+        applySignGlance(buyer, sale);
+      }
       activeBuyerCount += 1;
     }
     return activeBuyerCount;
@@ -943,6 +969,7 @@ export const createLemonsvilleScene = (
         rebindThreeCharacterRig(customer, pose.visualSeed);
       }
 
+      customer.root.userData["authoritativeCustomerId"] = pose.customerId;
       const weatherPresentation = syncPersonWeather(customer, state.weather);
       customer.root.position.set(pose.x, personGroundY(customer), pose.z);
       customer.root.rotation.y = pose.heading;
@@ -954,6 +981,7 @@ export const createLemonsvilleScene = (
         index,
       );
       applyWeatherPosture(customer, weatherPresentation);
+      applySignGlance(customer, pose);
     });
   };
 
