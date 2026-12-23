@@ -80,6 +80,7 @@ test("schema 2 deciding storage migrates to an explicit v4 neutral-memory bounda
 }) => {
   await page.goto("./?play=1");
   await expect(page.getByRole("main")).toHaveAttribute("data-view", "planning");
+  await expect(page.locator("#run-status")).toHaveText("Run saved locally.");
 
   const current = await readStoredRun(page, "current");
   if (current === null) {
