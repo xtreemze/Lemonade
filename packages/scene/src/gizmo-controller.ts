@@ -426,21 +426,38 @@ export const createGizmoController = (options: GizmoOptions): GizmoController =>
     container.style.cursor = "default";
   };
 
-  const onKeyDown = (event: KeyboardEvent) => {
-    const updateMode = (mode: TransformMode) => {
-      currentMode = mode;
-      transformControls.setMode(mode);
+  const updateMode = (mode: TransformMode) => {
+    if (currentMode === mode) return;
+    currentMode = mode;
+    transformControls.setMode(mode);
 
-      // Update gizmo visuals if an object is selected
-      if (selectedObject) {
-        const oldGizmo = selectedObject.getObjectByName("GizmoVisuals");
-        if (oldGizmo) {
-          selectedObject.remove(oldGizmo);
-        }
-        const newGizmo = createGizmoForMode(mode);
-        selectedObject.add(newGizmo);
+    // Update gizmo visuals if an object is selected
+    if (selectedObject) {
+      const oldGizmo = selectedObject.getObjectByName("GizmoVisuals");
+      if (oldGizmo) {
+        selectedObject.remove(oldGizmo);
       }
-    };
+      const newGizmo = createGizmoForMode(mode);
+      selectedObject.add(newGizmo);
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.repeat ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.composedPath().some(
+        (node) =>
+          node instanceof HTMLElement &&
+          (node.isContentEditable || node.matches("input, textarea, select, [role=textbox], dialog")),
+      )
+    ) {
+      return;
+    }
 
     if (event.key === "g" || event.key === "G") {
       updateMode("translate");
@@ -552,20 +569,7 @@ export const createGizmoController = (options: GizmoOptions): GizmoController =>
     exportAsJSON: exportAsJson,
     exportAsCode,
     getState,
-    setMode: (mode: TransformMode) => {
-      currentMode = mode;
-      transformControls.setMode(mode);
-
-      // Update gizmo visuals if an object is selected
-      if (selectedObject) {
-        const oldGizmo = selectedObject.getObjectByName("GizmoVisuals");
-        if (oldGizmo) {
-          selectedObject.remove(oldGizmo);
-        }
-        const newGizmo = createGizmoForMode(mode);
-        selectedObject.add(newGizmo);
-      }
-    },
+    setMode: updateMode,
     getMode: () => currentMode,
     getSelectedObject: () => selectedObject,
     dispose: () => {
